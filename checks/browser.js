@@ -12,16 +12,15 @@
   const taskModels = models.filter(model => metricValue(model,'tasks') !== null);
   const bugModels = models.filter(model => metricValue(model,'bugs') !== null);
   const defaultTasks = taskModels.filter(model => model.engineering >= 47);
-  const familyMatch = model => /Haiku|Luna|DeepSeek/.test(model.model);
-  const goTasks = taskModels.filter(model => model.provider === 'OpenCode Go');
-  const goBugs = bugModels.filter(model => model.provider === 'OpenCode Go');
+  const familyMatch = model => /Haiku|Luna|Hydrogen/.test(model.model);
+  const museTasks = taskModels.filter(model => model.provider === 'Muse Standard');
+  const museBugs = bugModels.filter(model => model.provider === 'Muse Standard');
   assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '47', 'Engineering and its default floor are selected on load');
   assertRows(defaultTasks, 'Default Engineering task configurations');
   assert(get('budget').options[0].value === 'best' && get('budget').value === 'best' && budget === 'best' && estimate(shown[0]) === metricValue(shown[0],'tasks') / 20, 'Best is the first and default cost option, with values per subscription dollar');
-  assert(get('task-sort-label').textContent.includes('Tasks / $1 subscription spend'), 'Default throughput labels use one dollar');
+  assert(get('task-sort-label').textContent.includes('Tasks per $1'), 'Default throughput labels use one dollar');
   assert(!get('provider'), 'The separate subscription picker is removed');
   const bestCases = [
-    ['deepseek-flash-1017-max',10,10],['go-glm-5-3-max',10,20],
     ['antigravity-neon-high',199.99,52.2],['antigravity-carbon-high',199.99,17.4],
     ['sol-medium',100,21.2],
     [models.find(model => model.provider === 'ChatGPT' && model.model.includes('Astra')).id,100,25.7],
@@ -30,8 +29,7 @@
     [models.find(model => model.provider === 'Muse Contributor').id,50,137],
     [models.find(model => model.provider === 'Claude' && !model.model.includes('Fable')).id,20,73.3],
     [models.find(model => model.provider === 'Claude' && model.model.includes('Fable')).id,100,30.2],
-    [models.find(model => model.model === 'Claude Opus 5.5').id,20,73.3],
-    [models.find(model => model.provider === 'Kimi').id,19,11]
+    [models.find(model => model.model === 'Claude Opus 5.5').id,20,73.3]
   ];
   for(const [id,price,multiplier] of bestCases){
     const model = models.find(model => model.id === id);
@@ -40,11 +38,11 @@
   const rangeRating = bugScore(models.find(model => model.id === 'sol-medium'));
   const knownRangeMatch = (model,amount) => {
     if(amount === 5) return model.provider.startsWith('Muse ') || model.model === 'Gemini 4 Hydrogen';
-    if(amount === 15) return ['Muse Standard','Muse Contributor','OpenCode Go'].includes(model.provider);
-    if(amount === 30) return ['ChatGPT','X Subscription','Claude','Kimi','Antigravity'].includes(model.provider) && model.model !== 'Claude Fable 5.2';
-    if(amount === 60) return ['Muse Standard','Muse Contributor','OpenCode Go','Kimi'].includes(model.provider);
-    if(amount === 100) return ['ChatGPT','X Subscription','Antigravity','Claude','Kimi'].includes(model.provider);
-    return ['ChatGPT','X Subscription','Muse Standard','Muse Contributor','Claude','Kimi','Antigravity'].includes(model.provider);
+    if(amount === 15) return ['Muse Standard','Muse Contributor'].includes(model.provider);
+    if(amount === 30) return ['ChatGPT','X Subscription','Claude','Antigravity'].includes(model.provider) && model.model !== 'Claude Fable 5.2';
+    if(amount === 60) return ['Muse Standard','Muse Contributor'].includes(model.provider);
+    if(amount === 100) return ['ChatGPT','X Subscription','Antigravity','Claude'].includes(model.provider);
+    return ['ChatGPT','X Subscription','Muse Standard','Muse Contributor','Claude','Antigravity'].includes(model.provider);
   };
   for(const metric of ['tasks','bugs']){
     mode(metric);
@@ -54,7 +52,7 @@
       change('budget',String(amount));
       const expected = (metric === 'tasks' ? taskModels : bugModels).filter(model => knownRangeMatch(model,amount));
       assertRows(expected, 'Strict known-price membership in ' + metric + ' range ' + amount);
-      change('search','pareto,chatgpt,claude,kimi,antigravity,opencode go,muse,cursor','input');
+      change('search','pareto,chatgpt,claude,antigravity,muse,cursor','input');
       assert(shown.every(model => expected.includes(model)), 'Pareto and OR search cannot escape ' + metric + ' range ' + amount);
       assert(frontier.every(model => expected.includes(model)) && bugScore(models.find(model => model.id === 'sol-medium')) === rangeRating, 'Range restricts frontier without recalibrating bug ratings');
       get('frontier-only').click();
@@ -72,17 +70,17 @@
       assert(selectedTier(model)?.price === price && effectiveMultiplier(model) === (model.model.includes('Fable') ? 30.2 : 73.3), 'Claude tiers retain each model multiplier: ' + model.id + ' at ' + price);
     }
   }
-  const kimiProbe = bugModels.find(model => model.provider === 'Kimi');
-  change('search','kimi','input');
+  const tierProbe4 = bugModels.find(model => model.provider === 'Muse Standard');
+  change('search','muse standard','input');
   for(const metric of ['tasks','bugs']){
     mode(metric);
-    for(const [amount,price,name,multiplier] of [[30,19,'Plus',11],[60,39,'Pro',11 * 2 * 19 / 39],[100,99,'Max',11 * 5 * 19 / 99],[500,199,'Ultra',11 * 10 * 19 / 199],['best',19,'Plus',11]]){
+    for(const [amount,price,name,multiplier] of [[5,5,'Everyday',5.6],[15,15,'High Usage',9.3],[60,50,'Power Usage',11.1],[500,200,'Maximum',11.1],['best',50,'Power Usage',11.1]]){
       change('budget',String(amount));
-      selectModel(kimiProbe.id);
-      assert(shown.includes(kimiProbe) && selectedTier(kimiProbe)?.price === price && Math.abs(effectiveMultiplier(kimiProbe) - multiplier) < 1e-10, 'Kimi ' + name + ' multiplier in ' + metric);
-      assert(get('detail').textContent.includes(name) && get('detail').textContent.includes('$' + price + '/mo') && get('detail').textContent.includes(number(multiplier) + '×'), 'Kimi tier and multiplier appear in ' + metric + ' details');
-      const expected = metric === 'tasks' ? Math.round(multiplier / kimiProbe.benchmarkCost * 10) / 10 : kimiProbe.bugHunt.cost_usd * (kimiProbe.bugHunt.price_factor ?? 1) / multiplier / kimiProbe.bugHunt.fixed;
-      assert(Math.abs(estimate(kimiProbe) - expected) < 1e-10, 'Kimi ' + name + ' updates ' + metric + ' values');
+      selectModel(tierProbe4.id);
+      assert(shown.includes(tierProbe4) && selectedTier(tierProbe4)?.price === price && Math.abs(effectiveMultiplier(tierProbe4) - multiplier) < 1e-10, 'Muse ' + name + ' multiplier in ' + metric);
+      assert(get('detail').textContent.includes(name) && get('detail').textContent.includes('$' + price + '/mo') && get('detail').textContent.includes(number(multiplier) + '×'), 'Muse tier and multiplier appear in ' + metric + ' details');
+      const expected = metric === 'tasks' ? Math.round(multiplier / tierProbe4.benchmarkCost * 10) / 10 : tierProbe4.bugHunt.cost_usd * (tierProbe4.bugHunt.price_factor ?? 1) / multiplier / tierProbe4.bugHunt.fixed;
+      assert(Math.abs(estimate(tierProbe4) - expected) < 1e-10, 'Muse ' + name + ' updates ' + metric + ' values');
     }
   }
   get('reset').click();
@@ -151,40 +149,37 @@
   assertRows(argonModels, 'Argon High and Medium have bug results');
   assert(get('detail').textContent.includes('not halved again'), 'Argon details explain the separate task and bug price bases');
   mode('tasks');
-  change('search','haiku,luna,deepseek','input');
+  change('search','haiku,luna,hydrogen','input');
   assertRows(taskModels.filter(familyMatch), 'Comma-separated search matches any requested model family');
-  change('search',' , HaIkU ,, LuNa, deepseek, ','input');
+  change('search',' , HaIkU ,, LuNa, hydrogen, ','input');
   assertRows(taskModels.filter(familyMatch), 'OR search ignores case, whitespace, and empty terms');
   mode('bugs');
   assertRows(bugModels.filter(familyMatch), 'OR search also filters bug results');
-  change('search','chatgpt,deepseek','input');
-  assertRows(bugModels.filter(model => model.provider === 'ChatGPT' || model.model.includes('DeepSeek')), 'Subscription and model terms combine using OR');
+  change('search','chatgpt,hydrogen','input');
+  assertRows(bugModels.filter(model => model.provider === 'ChatGPT' || model.model.includes('Hydrogen')), 'Subscription and model terms combine using OR');
   change('search','luna,no-such-configuration','input');
   assertRows(bugModels.filter(model => model.model.includes('Luna')), 'An unmatched alternative does not hide matching terms');
   get('reset').click();
-  change('search','haiku,luna,deepseek','input');
+  change('search','haiku,luna,hydrogen','input');
   assertRows(defaultTasks.filter(familyMatch), 'Intelligence floor still applies to OR searches');
   change('floor','0');
   change('search',' , , ','input');
   assertRows(taskModels, 'Only empty terms means no text filter');
-  const chinaTasks = models.filter(model => model.country === 'China' && model.tasks20 !== null).map(model => model.id).sort().join(',');
   const usTasks = models.filter(model => model.country === 'United States' && model.tasks20 !== null).map(model => model.id).sort().join(',');
-  change('search',' ChInA ','input');
-  assert(shown.map(model => model.id).sort().join(',') === chinaTasks, 'Country search matches every Chinese developer, including Go models');
   for(const query of ['us','USA','United States']){
     change('search',query,'input');
     assert(shown.map(model => model.id).sort().join(',') === usTasks, 'US country alias matches exactly: ' + query);
   }
-  change('search','china,haiku','input');
-  assert(shown.some(model => model.country === 'China') && shown.some(model => model.model.includes('Haiku')) && shown.every(model => model.country === 'China' || model.model.includes('Haiku')), 'Country and model terms combine with OR');
+  change('search','grok,haiku','input');
+  assert(shown.some(model => model.model.includes('Grok')) && shown.some(model => model.model.includes('Haiku')) && shown.every(model => model.model.includes('Grok') || model.model.includes('Haiku')), 'Model terms combine with OR');
   mode('bugs');
-  change('search','china','input');
-  assert(shown.length > 0 && shown.every(model => model.country === 'China'), 'Country search applies in bugs mode');
-  change('search','opencode go','input');
-  assertRows(goBugs, 'Subscription search includes all matching bug configurations');
+  change('search','grok','input');
+  assert(shown.length > 0 && shown.every(model => model.model.includes('Grok')), 'Model search applies in bugs mode');
+  change('search','muse standard','input');
+  assertRows(museBugs, 'Subscription search includes all matching bug configurations');
   get('reset').click();
-  change('search','china','input');
-  assert(shown.length > 0 && shown.every(model => model.country === 'China' && model.engineering >= 47), 'Country search respects the intelligence floor');
+  change('search','sol','input');
+  assert(shown.length > 0 && shown.every(model => model.model.includes('Sol') && model.engineering >= 47), 'Model search respects the intelligence floor');
   get('reset').click();
   const unfilteredTaskFrontier = pareto(models.filter(model => metricValue(model,'tasks') !== null));
   const unfilteredTaskIds = unfilteredTaskFrontier.map(model => model.id).sort().join(',');
@@ -203,14 +198,14 @@
   const aboveRaisedFloor = unfilteredTaskFrontier.filter(model => model.engineering >= 50);
   assert(shown.map(model => model.id).sort().join(',') === aboveRaisedFloor.map(model => model.id).sort().join(','), 'Global frontier respects a raised intelligence floor');
   assert(document.querySelector('#chart > polyline:not(.effort-line)').getAttribute('points').split(' ').length === aboveRaisedFloor.length, 'Frontier line includes only points above the intelligence floor');
-  assert(get('chart-status').textContent.includes('frontier for this cost range'), 'Cost-range frontier scope is visible');
+  assert(get('chart-status').textContent.includes('best tradeoffs for this price range'), 'Cost-range frontier scope is visible');
   get('reset').click();
   change('search','','input');
   assertRows(defaultTasks, 'Clearing the keyword restores all matches');
   assert(!get('frontier-only').checked, 'Clearing the keyword preserves checkbox state');
-  change('search','china,haiku','input');
+  change('search','grok,haiku','input');
   const ordinaryMatches = shown.map(model => model.id);
-  change('search','china,haiku,pareto','input');
+  change('search','grok,haiku,pareto','input');
   assert(shown.map(model => model.id).sort().join(',') === [...new Set([...ordinaryMatches,...aboveDefaultFloor.map(model => model.id)])].sort().join(','), 'Pareto adds global frontier points above the floor to other OR matches');
   assert(frontier.map(model => model.id).sort().join(',') === aboveDefaultIds, 'Other search terms do not recalculate global frontier membership');
   mode('bugs');
@@ -261,7 +256,7 @@
     change('budget',String(amount));
     assert(Math.abs(effectiveMultiplier(shown[0]) - multiplier) < 1e-10, 'X tier updates its multiplier');
     assert(get('detail').textContent.includes(tier + ' (provisional)'), 'X tier is visibly provisional');
-    assert(get('task-sort-label').textContent.includes('Tasks / $1'), 'X budget keeps task units normalized');
+    assert(get('task-sort-label').textContent.includes('Tasks per $1'), 'X budget keeps task units normalized');
   }
   get('reset').click();
   change('floor','0');
@@ -287,7 +282,7 @@
   assertRows([], 'ChatGPT Plus is excluded from the $39–$60 range');
   change('budget','100');
   assert(effectiveMultiplier(tierProbe) === 21.2 && costPerBug(tierProbe) === lowTierBugs / 2, 'Pro threshold doubles multiplier and halves bug cost');
-  assert(get('detail').textContent.includes('Pro $100'), 'Details show selected tier');
+  assert(get('detail').textContent.includes('ChatGPT Pro · $100/mo'), 'Details show selected tier');
   mode('bugs');
   change('budget','30');
   assert(effectiveMultiplier(tierProbe) === 10.6 && !get('budget').closest('label').hidden, 'Budget affects bugs mode');
@@ -305,13 +300,13 @@
   mode('bugs');
   assertRows(bugModels, 'Bug mode includes all rated configurations');
   assert(get('floor').value === '-Infinity', 'Bug mode defaults to no floor');
-  assert(!get('penalty').closest('label').hidden && get('penalty').value === '0' && penaltyStrength === 0, 'Penalty strength is visible in bugs mode and defaults to zero');
+  assert(!get('penalty').closest('.option').hidden && get('penalty').value === '0' && penaltyStrength === 0, 'Penalty strength is visible in bugs mode and defaults to zero');
   assert(shown.every(model => bugScore(model) >= 0 && bugPenalty(model) === 0 && bugScore(model) === bugCredit(model)), 'Default ratings are unpenalized difficulty credit');
   assert(get('detail').textContent.includes('Difficulty credit') && get('detail').textContent.includes('Miss penalty'), 'Details explain the rating deduction');
   assert(get('bug-weights').querySelector('tr').cells.length === 4, 'The method table includes field fix rates, weights, and miss penalties');
   assert(get('chart').textContent.includes('Difficulty-weighted bug-fix rating') && !get('chart').textContent.includes('exponential'), 'Bug rating axis is linear');
   const probe = models.find(model => model.id === 'sol-medium'), plantedCost = costPerBug(probe), unchangedRating = bugScore(probe);
-  assert(!get('include-extras').closest('label').hidden && !get('include-extras').checked, 'Extras toggle is visible in bugs mode and off by default');
+  assert(!get('include-extras').closest('.option').hidden && !get('include-extras').checked, 'Extras toggle is visible in bugs mode and off by default');
   assert(Math.abs(plantedCost - probe.bugHunt.cost_usd / effectiveMultiplier(probe) / probe.bugHunt.fixed) < 1e-15 && get('chart').textContent.includes('planted bug fixed'), 'Default cost counts planted fixes only');
   get('include-extras').click();
   assert(Math.abs(costPerBug(probe) - probe.bugHunt.cost_usd / effectiveMultiplier(probe) / (probe.bugHunt.fixed + probe.bugHunt.extras)) < 1e-15 && bugScore(probe) === unchangedRating, 'Counting extras changes cost only');
@@ -356,7 +351,7 @@
   change('penalty','50','input');
   assert(get('floor').value === highFloor && shown.length === 0, 'Changing strength preserves a selected floor outside the new range');
   mode('tasks');
-  assert(get('penalty').closest('label').hidden && get('include-extras').closest('label').hidden && penaltyStrength === 50, 'Tasks mode hides bug controls and remembers their settings');
+  assert(get('penalty').closest('.option').hidden && get('include-extras').closest('.option').hidden && penaltyStrength === 50, 'Tasks mode hides bug controls and remembers their settings');
   mode('bugs');
   assert(get('penalty').value === '50' && get('floor').value === highFloor, 'Returning to bugs preserves strength and floor');
   change('floor','-Infinity');
@@ -405,43 +400,26 @@
   get('rows').querySelector('[data-id="terra-max"]').click();
   assert(get('detail').textContent.includes('40.7 / 105') && get('detail').textContent.includes('(25 in every run)') && get('detail').textContent.includes('long-context'), 'Terra Max shows its every-run fixes and cost caveat');
   get('reset').click();
-  change('search','kimi','input');
-  const kimiTasks = taskModels.filter(model => model.model.toLowerCase().includes('kimi'));
-  const kimiBugs = bugModels.filter(model => model.model.toLowerCase().includes('kimi'));
-  assertRows(kimiTasks.filter(model => model.engineering >= 47), 'Kimi search respects the default floor');
-  change('floor', '0');
-  assertRows(kimiTasks, 'Kimi search includes all matching subscription configurations');
-  assert(document.querySelectorAll('.chart-point').length === kimiTasks.length, 'Each matching Kimi configuration has a chart point');
-  mode('bugs');
-  assertRows(kimiBugs, 'Kimi bug search includes all matching subscription configurations');
-  get('rows').querySelector('[data-id="kimi-k3-1-pro-max"]').click();
-  assert(get('detail').textContent.includes('36 / 105') && get('detail').textContent.includes('(25 in every run)') && get('detail').textContent.includes('verified source API bill'), 'K3.1 Pro coverage and bill provenance');
   get('reset').click();
-  change('search','opencode go','input');
-  assertRows(goTasks.filter(model => model.engineering >= 47), 'Go task rows respect the default floor');
+  change('search','muse standard','input');
+  assertRows(museTasks.filter(model => model.engineering >= 47), 'Muse task rows respect the default floor');
   change('floor','0');
-  assert(get('rows').querySelector('[data-id="deepseek-flash-1017-max"]'), 'Flash task row appears without a floor');
-  get('rows').querySelector('[data-id="deepseek-flash-1017-max"]').click();
-  assert(get('detail').textContent.includes('OpenCode Go') && get('detail').textContent.includes('not measured consumption'), 'Flash subscription and allowance assumption are explicit');
+  assertRows(museTasks, 'Subscription search includes all matching task configurations');
+  get('rows').querySelector('[data-id="muse-standard-max"]').click();
+  assert(get('detail').textContent.includes('Muse Standard') && get('detail').textContent.includes('Power Usage'), 'Muse subscription and plan are explicit');
   mode('bugs');
-  assertRows(goBugs, 'Go bug search includes all matching configurations');
-  assert(get('detail').textContent.includes('37.6 / 105') && get('detail').textContent.includes('(21 in every run)') && get('detail').textContent.includes('5 runs'), 'Flash repeated-run coverage is visible');
-  get('rows').querySelector('[data-id="go-glm-5-3-max"]').click();
-  assert(get('detail').textContent.includes('19 / 105 planted bugs fixed per run (19 in every run)') && get('detail').textContent.includes('1 run') && get('detail').textContent.includes('repeatability unverified'), 'Any complete single run is included with a repeatability warning');
-  assert(get('rows').querySelector('[data-id="go-glm-5-3-max"] .caveat').textContent === 'single run', 'Single-run table label is visible');
+  assertRows(museBugs, 'Muse bug search includes all matching configurations');
+  for(const id of ['muse-wonder-standard-high','muse-ember-standard-max','muse-ember-standard-xhigh']) assert(!get('rows').querySelector('[data-id="' + id + '"]'), 'Missing bug evidence is omitted: ' + id);
+  get('reset').click();
+  mode('bugs');
+  change('search','luna','input');
+  get('rows').querySelector('[data-id="luna-low"]').click();
+  assert(get('detail').textContent.includes('4 / 105 planted bugs fixed per run (4 in every run)') && get('detail').textContent.includes('1 run') && get('detail').textContent.includes('repeatability unverified'), 'Any complete single run is included with a repeatability warning');
+  assert(get('rows').querySelector('[data-id="luna-low"] .caveat').textContent === 'single run', 'Single-run table label is visible');
   assert(get('metric-context').textContent.includes('Single-run results are included'), 'Single-run policy is visible above the plot');
-  for(const id of ['go-minimax-m3-1-flash','go-step-5-preview','go-qwen3-8-max-0902']) assert(!get('rows').querySelector('[data-id="' + id + '"]'), 'Missing bug evidence is omitted: ' + id);
-  mode('tasks');
-  change('floor','0');
-  assertRows(goTasks, 'Subscription search includes all matching task configurations');
-  assert(shown.filter(model => model.reasoning === 'Default').length === goTasks.filter(model => model.reasoning === 'Default').length, 'Unnamed reasoning configurations retain Default labels');
   get('reset').click();
   mode('bugs');
   const effortsFor = model => shown.filter(other => other.model === model.model && other.provider === model.provider);
-  const singleEffort = shown.find(model => effortsFor(model).length === 1 && shown.some(other => other.model === model.model && other.provider !== model.provider));
-  assert(singleEffort, 'Test data includes a single-effort model shared across subscriptions');
-  selectModel(singleEffort.id);
-  assert(!document.querySelector('.effort-line:not(.hidden-line)'), 'A single-effort model never connects to another subscription');
   const multiEffort = shown.find(model => effortsFor(model).length > 1);
   assert(multiEffort, 'Test data includes a model with multiple reasoning levels');
   selectModel(multiEffort.id);
@@ -450,25 +428,25 @@
   assert(visibleEffortLines.every(line => line.dataset.model === multiEffort.model && line.dataset.provider === multiEffort.provider), 'Selected effort lines stay within the selected model and subscription');
   get('reset').click();
   change('floor','0');
-  for(const subscription of ['ChatGPT','X Subscription','OpenCode Go','Muse Standard','Muse Contributor']){
+  for(const subscription of ['ChatGPT','X Subscription','Muse Standard','Muse Contributor','Antigravity','Claude']){
     change('search',subscription,'input');
     const expected = models.filter(model => model.provider === subscription && metricValue(model,'tasks') !== null).map(model => model.id).sort().join(',');
     assert(shown.map(model => model.id).sort().join(',') === expected, 'Subscription names are searchable: ' + subscription);
   }
-  change('search','chatgpt,opencode go','input');
-  assert(shown.some(model => model.provider === 'ChatGPT') && shown.some(model => model.provider === 'OpenCode Go') && shown.every(model => ['ChatGPT','OpenCode Go'].includes(model.provider)), 'Multiple subscription terms use OR');
+  change('search','chatgpt,muse standard','input');
+  assert(shown.some(model => model.provider === 'ChatGPT') && shown.some(model => model.provider === 'Muse Standard') && shown.every(model => ['ChatGPT','Muse Standard'].includes(model.provider)), 'Multiple subscription terms use OR');
   mode('bugs');
-  assert(get('search').value === 'chatgpt,opencode go' && shown.every(model => ['ChatGPT','OpenCode Go'].includes(model.provider)), 'Subscription text persists across modes');
+  assert(get('search').value === 'chatgpt,muse standard' && shown.every(model => ['ChatGPT','Muse Standard'].includes(model.provider)), 'Subscription text persists across modes');
   get('reset').click();
   change('search','chatgpt','input');
   const subscriptionMatches = shown.map(model => model.id);
   const globalMatches = pareto(models.filter(model => metricValue(model,'tasks') !== null)).filter(model => model.engineering >= 47).map(model => model.id);
   change('search','chatgpt,pareto','input');
   assert(shown.map(model => model.id).sort().join(',') === [...new Set([...subscriptionMatches,...globalMatches])].sort().join(','), 'Subscription terms combine with the global Pareto frontier using OR');
-  change('search','opencode go','input');
-  assert(shown.length > 0 && shown.every(model => model.provider === 'OpenCode Go'), 'Removing pareto leaves only the subscription text matches');
-  change('search','opencode go,haiku','input');
-  assert(shown.length > 0 && shown.every(model => model.provider === 'OpenCode Go' || model.model.includes('Haiku')), 'Subscription and model terms share the text filter');
+  change('search','muse standard','input');
+  assert(shown.length > 0 && shown.every(model => model.provider === 'Muse Standard'), 'Removing pareto leaves only the subscription text matches');
+  change('search','muse standard,haiku','input');
+  assert(shown.length > 0 && shown.every(model => model.provider === 'Muse Standard' || model.model.includes('Haiku')), 'Subscription and model terms share the text filter');
   get('reset').click();
   assertRows(defaultTasks, 'Reset clears all subscription filtering');
   assert(get('search').value === '', 'Reset clears the search input');
@@ -517,7 +495,7 @@
   assert(shown.filter(model => bugScore(model) < 0).length === bugModels.filter(model => bugScore(model) < 0).length, 'Engineering preserves all negative ratings');
   const engineeringScore = bugScore(probeBasis);
   change('search','haiku','input');
-  assert(bugScore(probeBasis) === engineeringScore && calibration().evidenceSets === 75, 'Calibration uses the full dataset despite search');
+  assert(bugScore(probeBasis) === engineeringScore && calibration().evidenceSets === 151, 'Calibration uses the full dataset despite search');
   change('search','','input');
   change('floor','10');
   mode('tasks');
@@ -556,7 +534,7 @@
       assert(Number(row[column('Bug-fix rating')]) === bugScore(model), 'CSV retains full signed rating precision');
       assert(Number(row[column('Difficulty credit')]) === bugCredit(model) && Number(row[column('Miss penalty')]) === bugPenalty(model), 'CSV rating components agree with calculations');
       assert(Number(row[column('General Intelligence')]) === model.intelligence && Number(row[column('Engineering Index')]) === model.engineering && row[column('Intelligence basis')] === 'Engineering Intelligence' && row[column('AA index version')] === '5.0.2', 'CSV records both scores and active basis');
-      assert(Number(row[column('Calibration evidence sets')]) === 75 && row[column('Extras counted in cost')] === 'No' && Number(row[column('Fixes counted in cost')]) === model.bugHunt.fixed, 'CSV records calibration and the planted-only cost basis');
+      assert(Number(row[column('Calibration evidence sets')]) === 151 && row[column('Extras counted in cost')] === 'No' && Number(row[column('Fixes counted in cost')]) === model.bugHunt.fixed, 'CSV records calibration and the planted-only cost basis');
       assert(Number(row[column('AA General Intelligence exact')]) === model.aaIntelligenceExact && Number(row[column('AA Engineering Intelligence exact')]) === model.aaEngineeringExact && Number(row[column('Task benchmark cost used (USD)')]) === model.benchmarkCost, 'CSV preserves raw AA provenance and converted task cost');
       assert(Number(row[column('Penalty strength')]) === 3, 'CSV records the selected nondefault penalty strength');
     }
@@ -574,6 +552,303 @@
     URL.revokeObjectURL = revokeURL;
     HTMLAnchorElement.prototype.click = click;
   }
+  get('reset').click();
+  // Plan ratings: whole models that touch the frontier, every effort level, weighted areas under each plan's curve.
+  // Recomputed here by brute force: sample the score axis and take the best value reachable at or above each score.
+  const bruteRatings = metric => {
+    const touching = new Set(frontier.map(model => model.model)), pool = eligible.filter(model => touching.has(model.model)), plans = [];
+    const worthAt = (model,tier) => {const m = multiplierForTier(model,tier);return metric === 'bugs' ? 1 / (model.bugHunt.cost_usd * (model.bugHunt.price_factor ?? 1) / m / model.bugHunt.fixed) : Math.round(m / model.benchmarkCost * 10) / 10;};
+    for(const [provider,tiers] of Object.entries(subscriptionTiers)) for(const tier of tiers){
+      const configs = pool.filter(model => model.provider === provider && (!tier.reasoning || tier.reasoning.includes(model.reasoning)) && !tier.excludedModels?.includes(model.model));
+      if(configs.length) plans.push({name:provider + ' ' + tier.name,price:tier.price,points:configs.map(model => ({score:rating(model,metric),worth:Math.log(worthAt(model,tier))}))});
+    }
+    const all = plans.flatMap(plan => plan.points), sLo = Math.min(...all.map(p => p.score)), sHi = Math.max(...all.map(p => p.score)), lLo = Math.min(...all.map(p => p.worth)), lHi = Math.max(...all.map(p => p.worth));
+    const steps = 20000;
+    return plans.map(plan => {
+      const sums = {throughput:0,intelligence:0,overall:0};
+      for(let i = 0; i < steps; i++){
+        const s = (i + .5) / steps, reach = plan.points.filter(p => (p.score - sLo) / (sHi - sLo) >= s - 1e-12).map(p => (p.worth - lLo) / (lHi - lLo));
+        const f = reach.length ? Math.max(...reach) : 0;
+        sums.overall += f / steps;sums.throughput += f * (2 - 2 * s) / steps;sums.intelligence += f * 2 * s / steps;
+      }
+      return {...plan,...sums};
+    });
+  };
+  const cardPlans = () => [...get('picks').querySelectorAll('.pick')].map(card => card.querySelector('.pick-name').textContent);
+  for(const metric of ['tasks','bugs']){
+    mode(metric);
+    const brute = bruteRatings(metric), app = planRatings();
+    for(const plan of app){
+      const match = brute.find(item => item.name === plan.provider + ' ' + plan.tier.name);
+      assert(match && ['throughput','intelligence','overall'].every(lens => Math.abs(match[lens] - plan[lens]) < 2e-3), 'Plan rating matches brute-force integration: ' + metric + ' ' + match?.name);
+      assert(plan.configs.every(model => frontier.some(point => point.model === model.model)), 'Plans count only models that touch the frontier: ' + metric);
+    }
+    const ids = app.map(plan => plan.provider + ' ' + plan.tier.name);
+    const wholeModels = app.every(plan => plan.configs.every(model => eligible.filter(other => other.model === model.model && other.provider === plan.provider && !plan.tier.excludedModels?.includes(other.model)).every(other => plan.configs.includes(other))));
+    assert(wholeModels, 'A touching model brings all of its filtered effort levels: ' + metric);
+    const leader = lens => app.reduce((a,b) => b[lens] > a[lens] + 1e-12 ? b : a);
+    const shownNames = cardPlans();
+    assert(shownNames.length === Math.min(3,app.length) && new Set(shownNames).size === shownNames.length, 'Cards show distinct plans: ' + metric);
+    for(const lens of ['throughput','intelligence','overall']){
+      const name = planName(leader(lens).provider,leader(lens).tier).replace(' $' + leader(lens).tier.price,'');
+      const card = [...get('picks').querySelectorAll('.pick')].find(item => item.querySelector('.pick-name').textContent === name);
+      assert(card && card.classList.contains('pick-' + lens), 'The ' + lens + ' leader is labelled on its card: ' + metric);
+    }
+    assert(ids.length > 0, 'Plans are rated: ' + metric);
+  }
+  mode('tasks');
+  assert(get('picks-title').textContent.includes('Engineering score ≥47'), 'Picks name the capability they assume');
+  change('floor','60');
+  assert(planRatings().every(plan => plan.configs.every(model => model.engineering >= 60)), 'Raising the minimum score rates plans on qualifying settings only');
+  const showPlan = get('picks').querySelector('[data-plan-provider]');
+  const cardName = showPlan.closest('.pick').querySelector('.pick-name').textContent;
+  showPlan.click();
+  assert(shown.length > 0 && shown.every(model => planName(model.provider,selectedTier(model)).replace(' $' + selectedTier(model).price,'') === cardName), 'Show only this plan filters to that exact plan');
+  assert(document.activeElement === get('filter-note') && get('filter-note').textContent.includes('Only ' + cardName) && !get('scope-chart').hidden && get('scope-chart').textContent.includes(cardName), 'Show only this plan names the active plan and keeps focus in view');
+  get('reset').click();
+  change('search','chatgpt pro $500','input');
+  assert([...get('picks').querySelectorAll('.pick')].every(card => card.querySelector('.pick-price').textContent === '$500/mo'), 'An exact plan search rates only that plan');
+  assert(get('picks').querySelector('.pick-kind').textContent === 'Only plan shown' && get('picks-hint').textContent.includes('Compared across 1 eligible plan'), 'A single qualifying plan is labelled without a rank');
+  get('reset').click();
+  change('budget','500');
+  change('search','chatgpt pro','input');
+  const appliedPlans = [...new Set(shown.map(planText))];
+  assert(appliedPlans.length === 1 && get('filter-note').textContent.includes('Plan: ' + appliedPlans[0]), 'The status line names the plan the results actually use');
+  // Every card action, in every price range, metric and common search: no exceptions, and never an empty view.
+  const pageErrors = [], recordError = event => pageErrors.push(event.message);
+  addEventListener('error',recordError);
+  try {
+    for(const metric of ['tasks','bugs']) for(const range of ['best','5','30','100']) for(const query of ['','pro','pareto']){
+      const setup = () => {get('reset').click();mode(metric);change('budget',range);change('floor',metric === 'bugs' ? '-Infinity' : '0');if(query) change('search',query,'input');};
+      setup();
+      const targets = [...get('picks').querySelectorAll('[data-plan-provider], .pick-line')].filter(button => !button.matches('.pick-line') || button.querySelector('.pick-scope')).map(button => button.matches('.pick-line') ? '.pick-line[data-pick="' + button.dataset.pick + '"][data-tier="' + button.dataset.tier + '"]' : '[data-plan-provider="' + button.dataset.planProvider + '"][data-plan-tier="' + button.dataset.planTier + '"]');
+      for(const selector of targets){
+        setup();
+        const button = get('picks').querySelector(selector), id = button.dataset.pick;
+        button.click();
+        const where = metric + ' ' + range + ' "' + query + '" ' + selector;
+        assert(!pageErrors.length, 'Card actions never throw: ' + where + ' — ' + pageErrors[0]);
+        assert(shown.length > 0 && (!id || shown.some(model => model.id === id)), 'Card actions never empty the view or hide their setting: ' + where);
+        assert(get('filter-note').textContent.startsWith('Showing ' + shown.length + ' of'), 'The status line matches the results after a card action: ' + where);
+      }
+    }
+  } finally { removeEventListener('error',recordError); }
+  get('reset').click();
+  planFilter = {provider:'Antigravity',name:'Pro'};render();
+  assert(get('provider-legend').textContent === 'Antigravity', 'The legend lists only subscriptions on the chart');
+  get('reset').click();
+  get('search').focus();
+  change('search','chxatgpt','input');
+  get('search').value = 'chaxatgpt';get('search').setSelectionRange(3,3);get('search').dispatchEvent(new Event('input'));
+  assert(get('search').selectionStart === 3 && get('search').selectionEnd === 3, 'Recovery simulations keep the caret where the visitor is typing');
+  get('reset').click();
+  planFilter = {provider:'ChatGPT',name:'Pro $100'};render();
+  change('search','gpt-6.2 sol','input');
+  assert(get('filter-note').querySelector('[data-widen="plan"]')?.textContent === 'Remove plan pin' && get('scope-chart').querySelector('[data-widen="plan"]'), 'A pinned plan always keeps its undo');
+  get('reset').click();
+  change('search','GPT-6.2 Sol · Medium','input');
+  assert(shown.length > 0 && shown.every(model => model.model === 'GPT-6.2 Sol' && model.reasoning === 'Medium'), 'Pasted model labels with a middle dot match');
+  get('reset').click();change('floor','0');
+  change('search','antigravity plus, antigravity pro','input');
+  document.querySelector('[data-sort="provider"]').click();
+  const planOrder = shown.map(planText).filter((plan,index,list) => index === 0 || plan !== list[index - 1]);
+  assert(new Set(planOrder).size === planOrder.length && planOrder.length > 1, 'Sorting by plan groups each plan together');
+  // "Show only this plan" appears only when pinning changes the rows or the plans they are valued on.
+  const resultSignature = () => shown.map(model => model.id + '@' + selectedTier(model)?.name).sort().join('|');
+  for(const query of ['','chatgpt plus','chatgpt pro','pro']){
+    get('reset').click();if(query) change('search',query,'input');
+    for(const selector of [...get('picks').querySelectorAll('[data-plan-provider]')].map(button => '[data-plan-provider="' + button.dataset.planProvider + '"][data-plan-tier="' + button.dataset.planTier + '"]')){
+      get('reset').click();if(query) change('search',query,'input');
+      const before = resultSignature();
+      get('picks').querySelector(selector).click();
+      assert(resultSignature() !== before, 'Show only this plan always changes what is shown: "' + query + '" ' + selector);
+    }
+  }
+  get('reset').click();
+  change('search','chatgpt plus','input');
+  assert(![...get('picks').querySelectorAll('[data-plan-provider]')].some(button => button.dataset.planTier === 'Plus'), 'No pin button when the results already show only that plan');
+  change('search','chatgpt pro','input');
+  assert(get('picks').querySelector('.pick-kind').textContent === 'Only plan shown' && get('picks').textContent.includes('Same value on Pro $200 and Pro $500'), 'Grouped equivalent tiers are named on the card');
+  get('reset').click();
+  mode('bugs');
+  document.querySelector('[data-sort="model"]').click();
+  document.querySelector('[data-sort="tasks20"]').click();
+  assert(sortDirection === 1 && shown.every((model,index) => index === 0 || metricValue(shown[index - 1],'bugs') <= metricValue(model,'bugs')), 'Switching to the bug cost column sorts cheapest first');
+  // Every recovery button the status line offers must bring results back; stated counts must match what appears.
+  const scenarios = {
+    'pareto + pinned Antigravity Pro':() => {change('search','pareto','input');planFilter = {provider:'Antigravity',name:'Pro'};render();},
+    'pinned Ultra 20x + Best tradeoffs only':() => {get('frontier-only').click();planFilter = {provider:'Antigravity',name:'Ultra 20x (interpolated)'};render();},
+    'pinned Claude Pro + claude fable':() => {planFilter = {provider:'Claude',name:'Pro'};render();change('search','claude fable','input');},
+    'haiku at $8–$15':() => {change('budget','15');change('search','haiku','input');},
+    'chatgpt plus at $99–$100':() => {change('budget','100');change('search','chatgpt plus','input');},
+    'floor 65 at $19–$30':() => {change('budget','30');change('floor','65');},
+    'zzz':() => change('search','zzz','input'),
+    'chatgpt plus at $19–$30':() => {change('budget','30');change('search','chatgpt plus','input');},
+    'pinned Antigravity Plus + Engineering ≥65 + zzz':() => {planFilter = {provider:'Antigravity',name:'Plus (interpolated)'};render();change('floor','65');change('search','zzz','input');},
+    'pinned Claude Max + Best tradeoffs only':() => {get('frontier-only').click();planFilter = {provider:'Claude',name:'Max $100'};render();}
+  };
+  for(const [name,setup] of Object.entries(scenarios)){
+    get('reset').click();setup();
+    const keys = [...get('filter-note').querySelectorAll('[data-widen]')].map(button => button.dataset.widen);
+    assert(keys.length > 0 || shown.length > 0, 'An empty view always offers a way out: ' + name);
+    for(const key of keys){
+      get('reset').click();setup();
+      const signature = () => shown.map(model => model.id + '@' + selectedTier(model)?.name).sort().join('|');
+      const before = new Set(shown.map(model => model.id)), beforeSignature = signature(), wasEmpty = !shown.length, part = get('filter-note').querySelector('[data-widen="' + key + '"]').closest('.note-part').textContent;
+      get('filter-note').querySelector('[data-widen="' + key + '"]').click();
+      const gained = shown.filter(model => !before.has(model.id)).length;
+      if(key === 'plan') assert(planFilter === null, 'Remove plan pin always removes the pin: ' + name);
+      else assert(signature() !== beforeSignature && (!wasEmpty || shown.length > 0), 'Recovery button changes the results, and fills an empty view: ' + name + ' → ' + key);
+      const more = part.match(/(\d+) (more|hidden)/), totalAfter = part.match(/(\d+) results/);
+      if(more) assert(Number(more[1]) === gained, 'Recovery count matches what appears: ' + name + ' → ' + key + ' (' + more[1] + ' vs ' + gained + ')');
+      if(totalAfter) assert(Number(totalAfter[1]) === shown.length, 'Recovery total matches what appears: ' + name + ' → ' + key);
+    }
+  }
+  get('reset').click();
+  get('frontier-only').click();
+  const hiddenByTradeoffs = [...get('picks').querySelectorAll('.pick-line')].find(line => !shown.some(model => model.id === line.dataset.pick));
+  assert(hiddenByTradeoffs && hiddenByTradeoffs.querySelector('.pick-scope')?.textContent.includes('urns off Best tradeoffs only'), 'A card line discloses that opening it turns off Best tradeoffs only');
+  get('reset').click();
+  change('search','pareto','input');
+  planFilter = {provider:'Antigravity',name:'Pro'};render();
+  assert(shown.length > 0 && shown.every(model => model.provider === 'Antigravity' && selectedTier(model).name === 'Pro'), 'Pareto finds the best tradeoffs within a pinned plan');
+  get('reset').click();
+  change('search','antigravity plus (interpolated) · $4.99/mo','input');
+  assert(shown.length > 0 && shown.every(model => selectedTier(model).name === 'Plus (interpolated)'), 'A pasted display name with qualifiers finds its plan');
+  get('reset').click();
+  assert(get('picks').querySelector('.pick-label').textContent === 'Most tasks / $1 among rated models', 'Card value lines say which models they cover');
+  change('search','pareto','input');
+  const scopedLines = [...get('picks').querySelectorAll('.pick-line')].filter(line => line.querySelector('.pick-scope'));
+  assert(scopedLines.length > 0, 'Pareto cards include lines that pin another plan');
+  for(const line of scopedLines){
+    const id = line.dataset.pick;
+    get('reset').click();change('search','pareto','input');
+    get('picks').querySelector('.pick-line[data-pick="' + id + '"][data-tier="' + line.dataset.tier + '"]').click();
+    assert(shown.some(model => model.id === id) && selected === id && !get('detail').textContent.includes('No matching models'), 'A card line keeps its setting visible after pinning, even with pareto: ' + id);
+  }
+  get('reset').click();
+  planFilter = {provider:'Claude',name:'Pro'};render();
+  change('search','claude fable','input');
+  assert(rowCount() === 0 && get('filter-note').querySelector('[data-widen="plan"]')?.textContent === 'Remove plan pin' && !get('filter-note').querySelector('[data-widen="all"]'), 'When unpinning restores matches, recovery leads with Search all plans');
+  get('filter-note').querySelector('[data-widen="plan"]').click();
+  assert(shown.length > 0 && shown.every(model => model.model.includes('Fable')), 'Search all plans restores the blocked matches');
+  get('reset').click();
+  change('search','claude pro,fable','input');
+  assert(!get('filter-note').querySelector('[data-widen="broaden"]') && get('filter-note').textContent.includes('Plan'), 'A typed plan whose broadening changes nothing names the plan without a no-op button');
+  change('search','chatgpt pro $200,fable','input');
+  get('filter-note').querySelector('[data-widen="broaden"]').click();
+  assert(get('search').value === 'chatgpt, fable' && shown.some(model => model.model.includes('Fable')) && shown.some(model => model.provider === 'ChatGPT' && selectedTier(model).name !== 'Pro $200'), 'Show all plans broadens a typed plan to its provider and keeps other terms');
+  get('reset').click();
+  change('search','zzz','input');
+  assert(get('picks-hint').hidden && get('picks').textContent.includes('Nothing matches'), 'No ratings summary when no plan qualifies');
+  get('reset').click();
+  change('search','claude $20','input');
+  assert(shown.length > 0 && shown.every(model => selectedTier(model).price === 20) && [...get('picks').querySelectorAll('.pick-price')].every(price => price.textContent === '$20/mo'), 'An explicit price matches exactly, not as a prefix of $200');
+  for(const query of ['claude pro,fable','chatgpt plus,haiku','antigravity pro,claude']){
+    get('reset').click();change('floor','0');
+    change('search',query,'input');
+    const resultPlans = new Set(shown.map(planText));
+    const namedPlans = planRatings().filter(plan => subscriptionTiers[plan.provider].some(tier => tierNamed(plan.provider,tier)));
+    assert(namedPlans.length > 0 && namedPlans.every(plan => plan.configs.every(model => selectedTier(model) === plan.tier && resultPlans.has(planText(model)))), 'Cards rate each setting of a named provider on the plan the results use: ' + query);
+  }
+  get('reset').click();
+  planFilter = {provider:'Antigravity',name:'Pro'};render();
+  change('search','chatgpt','input');
+  assert(rowCount() === 0 && get('filter-note').textContent.includes('more on other plans') && get('filter-note').querySelector('[data-widen="plan"]').textContent === 'Remove plan pin', 'A pin that blocks matches offers to search all plans');
+  get('filter-note').querySelector('[data-widen="plan"]').click();
+  assert(planFilter === null && shown.length > 0 && shown.every(model => model.provider === 'ChatGPT'), 'Search all plans keeps the search and drops the pin');
+  get('reset').click();
+  mode('bugs');
+  assert([...get('picks').querySelectorAll('.pick-line')].every(line => (selectedTier(models.find(model => model.id === line.dataset.pick)).name !== line.dataset.tier) === !!line.querySelector('.pick-scope')), 'Card lines disclose when opening them narrows the comparison to one plan');
+  get('reset').click();
+  planFilter = {provider:'Claude',name:'Max $100'};render();
+  rows.querySelector('.model-button').click();
+  get('rows').querySelector('.row-detail [data-widen="plan"]').click();
+  const focusedRow = document.activeElement.getBoundingClientRect();
+  assert(document.activeElement.classList.contains('model-button') && focusedRow.top >= 0 && focusedRow.bottom <= innerHeight, 'Undo from a row keeps the focused row on screen');
+  get('reset').click();
+  change('budget','100');
+  change('search','chatgpt pro $200,chatgpt','input');
+  assert(shown.length > 0 && get('picks').querySelectorAll('.pick').length > 0 && [...get('picks').querySelectorAll('.pick-price')].every(price => price.textContent === '$100/mo'), 'Cards use the same in-range plan as the results');
+  get('reset').click();
+  planFilter = {provider:'ChatGPT',name:'Pro $100'};render();
+  change('search','claude pro $20','input');
+  const widenButton = key => get('filter-note').querySelector('[data-widen="' + key + '"]');
+  assert(rowCount() === 0 && widenButton('plan')?.textContent === 'Remove plan pin' && !widenButton('range-30'), 'A conflicting plan search leads with dropping the pin, which alone restores results');
+  widenButton('plan').click();
+  assert(planFilter === null && shown.length > 0 && shown.every(model => model.provider === 'Claude' && selectedTier(model).price === 20), 'Search all plans clears the conflicting pin and finds the named plan');
+  get('reset').click();
+  change('budget','100');
+  planFilter = {provider:'ChatGPT',name:'Pro $100'};render();
+  change('search','claude pro $20','input');
+  assert(widenButton('range-30'), 'When unpinning alone is not enough, the named plan’s price is offered');
+  widenButton('range-30').click();
+  assert(planFilter === null && shown.length > 0 && shown.every(model => model.provider === 'Claude' && selectedTier(model).price === 20), 'Applying the suggested price clears a conflicting plan pin');
+  get('reset').click();
+  mode('bugs');
+  assert(get('picks').querySelectorAll('.pick-line[aria-pressed="true"]').length <= 1, 'Only one card line is active, matching setting and plan');
+  get('reset').click();
+  for(const query of ['claude pro 20','claude pro $20/mo','claude pro · $20/mo']){
+    change('search',query,'input');
+    assert(shown.length > 0 && shown.every(model => model.provider === 'Claude' && selectedTier(model).price === 20), 'Pasted plan labels and bare prices are recognised: ' + query);
+  }
+  get('reset').click();
+  get('picks').querySelector('[data-plan-provider]').click();
+  get('scope-chart').querySelector('[data-widen="plan"]').click();
+  assert(get('chart').contains(document.activeElement), 'Undoing scope beside the chart keeps focus in the chart');
+  get('reset').click();
+  change('search','claude pro $20','input');
+  assert(shown.length > 0 && shown.every(model => model.provider === 'Claude' && selectedTier(model).price === 20), 'Displayed plan names with prices are searchable');
+  get('reset').click();
+  change('floor','0');
+  for(const button of [...get('picks').querySelectorAll('[data-plan-provider]')]){
+    const provider = button.dataset.planProvider, tierName = button.dataset.planTier;
+    get('reset').click();change('floor','0');
+    get('picks').querySelector('[data-plan-provider="' + provider + '"][data-plan-tier="' + tierName + '"]').click();
+    assert(shown.every(model => model.provider === provider && selectedTier(model).name === tierName) && [...get('picks').querySelectorAll('.pick')].length === 1, 'Show only this plan leaves one plan everywhere: ' + provider + ' ' + tierName);
+    get('scope-chart').querySelector('[data-widen="plan"]').click();
+    assert(get('scope-chart').hidden && shown.some(model => model.provider !== provider), 'Show all plans beside the chart undoes the plan scope');
+  }
+  get('reset').click();
+  mode('bugs');
+  const crossTier = [...get('picks').querySelectorAll('.pick-line')].find(line => selectedTier(models.find(model => model.id === line.dataset.pick)).name !== line.dataset.tier);
+  assert(crossTier, 'Bug cards include a setting valued on a different tier from its best plan');
+  const crossValue = crossTier.querySelector('.pick-value').textContent;
+  crossTier.click();
+  assert(selected === crossTier.dataset.pick && selectedTier(models.find(model => model.id === selected)).name === crossTier.dataset.tier && crossValue.startsWith(get('detail').querySelector('.detail-value').textContent), 'A card line opens its setting on that card’s plan');
+  get('reset').click();
+  get('frontier-only').click();
+  const hiddenLine = [...get('picks').querySelectorAll('.pick-line')].find(line => !shown.some(model => model.id === line.dataset.pick));
+  assert(hiddenLine, 'Best tradeoffs only hides a setting a card still lists');
+  hiddenLine.click();
+  assert(!get('frontier-only').checked && selected === hiddenLine.dataset.pick && get('chart').querySelector('[tabindex="0"]'), 'A card line reveals a hidden setting instead of showing no details');
+  get('reset').click();
+  mode('bugs');
+  change('search','grok','input');
+  assert(get('picks').textContent.includes('≥ $') && get('picks').textContent.includes('lower-bound'), 'Cards keep lower-bound bug costs marked');
+  get('reset').click();
+  const widen = key =>get('filter-note').querySelector('[data-widen="' + key + '"]');
+  for(const [query,provider,tier,price] of [['chatgpt pro $500','ChatGPT','Pro $500',500],['antigravity ultra 5x','Antigravity','Ultra 5x',99.99],['muse standard power','Muse Standard','Power Usage',50]]){
+    change('search',query,'input');
+    assert(shown.length > 0 && shown.every(model => model.provider === provider && selectedTier(model).name === tier && selectedTier(model).price === price), 'Searching a plan name values matches on that exact plan: ' + query);
+  }
+  get('reset').click();
+  change('budget','100');
+  change('search','chatgpt plus','input');
+  assert(rowCount() === 0 && widen('range-30'), 'A plan name outside the price setting offers its price range');
+  widen('range-30').click();
+  assert(get('budget').value === '30' && shown.length > 0 && shown.every(model => model.provider === 'ChatGPT' && selectedTier(model).name === 'Plus'), 'Plan-name search finds the plan at its price');
+  get('reset').click();
+  change('budget','15');
+  change('search','haiku','input');
+  assert(rowCount() === 0 && widen('all'), 'Matches blocked by price and score offer one combined fix');
+  widen('all').click();
+  assert(get('budget').value === 'best' && get('floor').value === '0' && shown.length > 0 && shown.every(model => model.model.includes('Haiku')), 'Combined fix keeps the search and widens price and score');
+  change('search','zzz','input');
+  assert(widen('search'), 'A search with no matches anywhere offers to clear it');
+  widen('search').click();
+  assert(get('search').value === '' && shown.length > 0, 'Clear search restores results');
+  get('reset').click();
   document.querySelector('[data-open-method]').click();
   assert(get('method').open, 'Method shortcut opens disclosure');
   get('method').open = false;

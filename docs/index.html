@@ -195,47 +195,157 @@ td.tasks-cell{white-space:nowrap}
 }
 
     .penalty-field input{width:110px;max-width:100%}
+    /* First-run clarity: three plain controls, a status line that explains what is hidden, and top picks before the chart. */
+    .hero-meta{margin:8px 0 0;font-size:13px;color:var(--muted)}
+    #metric-intro{margin:4px 0 0;font-size:14px;color:var(--muted);max-width:82ch}
+    .controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px 16px;padding:18px 24px 16px}
+    .budget-field,.floor-field{flex:0 1 230px;min-width:0}
+    .budget-field select,.floor-field select{width:100%}
+    .search-row{flex:1 1 340px;display:flex;align-items:end;gap:12px;min-width:0}
+    .search-row .search-field{flex:1;min-width:0}
+    .more-toggle{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;font-size:14px;white-space:nowrap}
+    .more-toggle::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+    .more-toggle[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+    .more-body{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start;gap:10px 28px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#101722}
+    .more-body > *{margin:0}
+    .more-body .option-help{margin:0}
+    .more-body .frontier-toggle{min-height:36px;white-space:normal}
+    .option{display:grid;gap:6px;align-content:start}
+    .option-help strong{color:#d3dbe8;font-weight:600}
+    .option-help{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+    .filter-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px 24px;border-bottom:1px solid var(--line);background:#141b28}
+    .filter-note{margin:0;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.5;color:#c9d2e0}
+    .filter-note strong{font-weight:600;color:var(--text)}
+    .filter-note .note-part{margin-left:10px}
+    .filter-note button{min-height:30px;padding:2px 10px;margin-left:6px;font-size:13px;color:var(--purple);background:transparent;border:1px solid #bba7ff55;border-radius:6px}
+    .filter-note button:hover{background:#bba7ff1a}
+    .filter-bar .reset{min-height:36px;padding:4px 12px;flex-shrink:0}
+    .picks{padding:18px 24px 18px;border-bottom:1px solid var(--line)}
+    .picks-title{margin:0;font-size:15px;font-weight:600;letter-spacing:0}
+    .picks-hint{margin:2px 0 12px;font-size:13px;color:var(--muted)}
+    .picks-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .pick{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;min-height:0;padding:14px 16px;text-align:left;border:1px solid var(--line);border-radius:10px;background:#101722}
+    .pick:hover{background:#161e2c}
+    .pick[aria-pressed="true"]{border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}
+    .pick-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .pick-kind{font-size:12px;font-weight:650;letter-spacing:.8px;text-transform:uppercase;color:var(--purple)}
+    .pick-map{width:96px;height:58px;flex-shrink:0}
+    .pick-map-frame{fill:#0c111c;stroke:var(--line)}
+    .pick-map-dot{fill:#5d6a80}
+    .pick-map-mark{stroke:#f2edff;stroke-width:1.4}
+    .pick-map-ideal{fill:none;stroke:var(--mint);stroke-width:1.2}
+    .pick-map-reach{stroke:var(--mint);stroke-width:1;stroke-dasharray:2 2}
+    .pick-head{display:flex;align-items:center;gap:8px;min-width:0}
+    .pick-name{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.3}
+    .pick-price{font-size:14px;font-weight:600;color:#d3dbe8;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .pick-model{font-size:13px;color:#c3ccda;margin-top:-4px}
+    .pick-stats{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px}
+    .pick-stats span{display:flex;flex-direction:column;font-size:11px;color:var(--muted);line-height:1.3}
+    .pick-stats b{font-size:20px;font-weight:650;letter-spacing:-.3px;color:var(--text);font-variant-numeric:tabular-nums}
+    .pick-why{font-size:12px;line-height:1.45;color:var(--muted)}
+    .pick-stats .stats-note{justify-content:flex-end;font-size:11px;color:var(--muted)}
+    .pick-scope{grid-column:1/-1;font-size:11px;color:#e6c094}
+    .pick-stats span.won b{color:var(--purple)}
+    .pick-meta{margin:0;font-size:12px;color:var(--muted)}
+    .pick-line{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label value" "model value";align-items:center;gap:0 12px;width:100%;min-height:0;padding:8px 10px;text-align:left;border:1px solid transparent;border-radius:8px;background:#151d2b}
+    .pick-line:hover{background:#1c2536}
+    .pick-line[aria-pressed="true"]{border-color:var(--purple);background:#bba7ff14}
+    .pick-label{grid-area:label;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+    .pick-line .pick-model{grid-area:model;display:flex;flex-direction:column;margin:0;font-size:13px;line-height:1.35;color:var(--text)}
+    .pick-score{font-size:12px;color:var(--muted)}
+    .pick-value{grid-area:value;text-align:right;font-size:14px;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .pick-show{min-height:36px;margin-top:auto;font-size:13px;color:var(--purple);background:transparent;border-color:#bba7ff55}
+    .pick-show:hover{background:#bba7ff1a}
+    .pick-caveat{font-size:12px;line-height:1.45;color:#e6c094}
+    .picks-all{margin:10px 0 0;font-size:13px;color:var(--muted)}
+    .picks-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+    .picks-jump{margin:0;font-size:13px;color:var(--muted);white-space:nowrap}
+    .scope-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;padding:8px 12px;font-size:13px;color:#d3dbe8;border:1px solid #bba7ff55;border-radius:8px;background:#bba7ff12}
+    .scope-note button{min-height:30px;padding:2px 10px;font-size:13px;color:var(--purple);background:transparent;border:1px solid #bba7ff55;border-radius:6px}
+    .scope-wrap{margin:0 14px 0 26px}
+    .picks-empty{margin:0;font-size:13px;color:var(--muted)}
+    .plan-name{display:flex;flex-direction:column;line-height:1.35;min-width:130px;max-width:190px;white-space:normal}
+    .plan-tier{font-size:12px;color:var(--muted)}
+    .row-chev{display:inline-block;width:7px;height:7px;margin-left:10px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg);flex-shrink:0}
+    .model-button[aria-expanded="true"] .row-chev{transform:translateY(2px) rotate(-135deg)}
+    .row-detail td{padding:2px 16px 14px;overflow-wrap:anywhere}
+    .row-detail dl div{min-width:0}
+    .row-detail dl{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0 0 8px;font-size:13px}
+    .row-detail dl div{display:flex;flex-direction:column;padding:4px 0}
+    .row-detail dt{font-size:12px;color:var(--muted)}
+    .row-detail dd{margin:0;font-variant-numeric:tabular-nums}
+    .row-detail .source-notes{margin-top:6px;padding-top:8px}
+    @media(max-width:680px){.hero-meta{font-size:12px;margin-top:6px}
+#metric-intro{font-size:13px}
+.controls{padding:14px 16px;gap:12px}
+.budget-field,.floor-field{flex:1 1 calc(50% - 6px)}
+.search-row{flex-basis:100%;gap:8px}
+.more-toggle{padding:0 12px;font-size:13px}
+.filter-bar{padding:8px 16px}
+.filter-note{font-size:12px}
+.filter-note .note-part{display:inline;margin-left:6px}
+.picks{padding:14px 16px}
+.picks-hint{font-size:12px;margin-bottom:10px}
+.hint-extra,.lede-more,.intro-more{display:none}
+.picks-list{grid-template-columns:minmax(0,1fr);gap:8px}
+.pick{padding:12px;gap:4px}
+.pick-name{font-size:14px}
+.pick-map{width:52px;height:30px}
+.search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.search-row{align-items:stretch}
+.pick-line{padding:6px 10px}
+.picks-hint{margin-bottom:8px}
+.pick-top{align-items:center}
+.pick-stats b{font-size:18px}
+.row-detail td{padding:2px 12px 12px}
+.row-detail dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+}
+    @media(min-width:681px){th,td{padding-left:14px;padding-right:14px}}
+    @media(min-width:681px) and (max-width:1300px){th,td{padding-left:10px;padding-right:10px}}
+    @media(max-width:1300px){.wide-col{display:none}
+#sort-tasks20 button{white-space:normal;max-width:9em;text-align:right}
+}
+    @media print{.filter-bar,.more-toggle,.more-body,.picks-all{display:none}}
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to report</a>
   <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="hero-title"><div><h1 id="hero-title">Subscription value</h1><p id="lede" class="lede">Compare AI coding capability for your subscription dollar.</p></div><a class="method-link" href="#method" data-open-method>Method &amp; sources ↓</a></section>
+    <section class="hero" aria-labelledby="hero-title"><div><h1 id="hero-title">Subscription value</h1><p id="lede" class="lede">Which AI coding plan gets you the most work for your money?<span class="lede-more"> Each estimate starts from what a <strong>$1 subscription fee</strong> buys at API prices, then counts how many benchmark tasks or bug fixes that covers.</span></p><p class="hero-meta"><span id="data-date">Data checked recently</span> · <a href="#gpt-6-2-launch" data-open-method>GPT-6.2 launch notes</a></p></div><a class="method-link" href="#method" data-open-method>Method &amp; sources ↓</a></section>
     <noscript>The interactive explorer needs JavaScript. The <a href="../README.md">original comparison table</a> is also available.</noscript>
-    <section id="explorer" aria-labelledby="explorer-title"><div class="section-title explorer-head"><div class="metric-switch" role="group" aria-label="Comparison metric"><button type="button" data-metric="tasks" aria-pressed="true">Task throughput</button><button type="button" data-metric="bugs" aria-pressed="false">Bug-fixing value</button></div><div class="explorer-heading"><h2 id="explorer-title">The value frontier</h2><p id="floor-context">Default floors: General ≥43 and Engineering ≥47. Adjust them to suit your comparison.</p></div></div>
+    <section id="explorer" aria-labelledby="explorer-title"><div class="section-title explorer-head"><div class="metric-switch" role="group" aria-label="Comparison metric"><button type="button" data-metric="tasks" aria-pressed="true">Tasks per $1</button><button type="button" data-metric="bugs" aria-pressed="false">Cost per bug fix</button></div><div class="explorer-heading"><h2 id="explorer-title">Benchmark tasks per $1</h2><p id="metric-intro"></p></div></div>
       <div class="panel">
-        <div class="controls"><label class="field" hidden>Metric<select id="metric"><option value="tasks">Tasks / $</option><option value="bugs">Subscription $ / bug fixed</option></select></label><label class="field search-field">Search configurations<input id="search" type="search" placeholder="e.g. opus, china, pareto" aria-describedby="search-help" autocomplete="off"></label><label class="field basis-field">Intelligence basis<select id="intelligence-basis"><option value="intelligence">General</option><option value="engineering" selected>Engineering</option></select></label><label class="field floor-field"><span id="floor-label">AA engineering intelligence floor</span><select id="floor"><option value="0">No floor</option><option value="47" selected>≥47 (default)</option></select></label><label class="field budget-field">Monthly cost range<select aria-describedby="subscription-budget-help budget-error" id="budget" required><option value="best" selected>Best</option><option value="5">$5</option><option value="15">$8–$15</option><option value="30">$19–$30</option><option value="60">$39–$60</option><option value="100">$99–$100</option><option value="500">$199–$500</option></select></label><label class="field penalty-field" hidden>Miss penalty (×)<input id="penalty" type="number" min="0" step="any" value="0" required aria-describedby="penalty-error"></label><label class="frontier-toggle extras-toggle" hidden><input id="include-extras" type="checkbox">Count extras in cost</label><div class="control-actions"><label class="frontier-toggle"><input id="frontier-only" type="checkbox" aria-describedby="frontier-help">Frontier only</label><button id="reset" class="reset" type="button">Reset all</button></div><p class="controls-help"><span class="help-short" aria-hidden="true">Commas match any term. Add <code>pareto</code> for the cost-range frontier.</span><span id="search-help">Separate terms with commas to match any of them: model, effort, subscription, or country (<code>us</code>, <code>china</code>). Add <code>pareto</code> to include the frontier for the selected cost range.</span> <span id="frontier-help"><strong>Frontier only</strong> hides matches that another match beats on one axis without losing on the other.</span></p></div>
+        <div class="controls"><label class="field" hidden>Metric<select id="metric"><option value="tasks">Tasks / $</option><option value="bugs">Subscription $ / bug fixed</option></select></label><label class="field budget-field">Monthly plan price<select aria-describedby="budget-help" id="budget" required><option value="best" selected>Any price</option><option value="5">$5</option><option value="15">$8–$15</option><option value="30">$19–$30</option><option value="60">$39–$60</option><option value="100">$99–$100</option><option value="500">$199–$500</option></select></label><label class="field floor-field"><span id="floor-label">Minimum Engineering score</span><select id="floor"><option value="0">Any score</option><option value="47" selected>≥47 (default)</option></select></label><div class="search-row"><label class="field search-field"><span class="search-label">Search</span><input id="search" type="search" placeholder="Claude, ChatGPT, Gemini…" aria-describedby="search-help" autocomplete="off"></label><button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-panel">More options</button></div><div class="more-body" id="more-panel" role="group" aria-label="More options" hidden><div class="option"><label class="field basis-field">Score type<select id="intelligence-basis" aria-describedby="basis-help"><option value="intelligence">General</option><option value="engineering" selected>Engineering (coding)</option></select></label><p id="basis-help" class="option-help">Changes the capability score only. Task counts always use the same benchmark workload.</p></div><div class="option"><label class="frontier-toggle"><input id="frontier-only" type="checkbox" aria-describedby="frontier-help">Best tradeoffs only</label><p id="frontier-help" class="option-help">Hides configurations that another one beats on both score and value.</p></div><div class="option bug-option" hidden><label class="field penalty-field">Penalty for missed easy bugs (×)<input id="penalty" type="number" min="0" step="any" value="0" required aria-describedby="penalty-help penalty-error"></label><p id="penalty-help" class="option-help">0 rates bugs by difficulty only. Higher values reward fixing the bugs most configurations fix.</p></div><div class="option bug-option" hidden><label class="frontier-toggle extras-toggle"><input id="include-extras" type="checkbox" aria-describedby="extras-help">Count unplanned extra fixes in cost</label><p id="extras-help" class="option-help">Bug Hunt also records fixes to bugs it did not plant. They have no answer key, so they never change the rating.</p></div><div class="option"><p id="search-help" class="option-help"><strong>Search tips:</strong> match a model, effort or plan. Name a plan, such as <code>chatgpt pro $200</code>, to value models on it. Separate terms with commas to match any of them; when terms name several plans from one provider, each setting uses the better-value plan. Add <code>pareto</code> to include the best tradeoffs for the selected price.</p></div></div></div>
+        <div class="filter-bar"><p id="filter-note" class="filter-note" tabindex="-1"></p><button id="reset" class="reset" type="button">Reset all</button></div>
+        <p id="budget-help" class="sr-only">Any price compares each configuration on its best-value plan. A price range keeps only plans in that range.</p>
+        <section class="picks" aria-labelledby="picks-title"><div class="picks-head"><h3 id="picks-title" class="picks-title">Best plans</h3><p class="picks-jump"><a href="#chart-anchor">Chart ↓</a> · <a href="#table-title">All results ↓</a></p></div><p id="picks-hint" class="picks-hint"></p><div id="picks" class="picks-list"></div></section>
         <p id="penalty-error" class="budget-error" role="status" hidden>Enter a finite number of 0 or more that can be calculated. Ratings still use your last valid setting.</p>
         <p id="budget-error" class="budget-error" role="status" hidden>Choose one of the listed cost ranges. The chart still uses your last valid range.</p>
-        <div class="scenario-bar"><label class="frontier-toggle" hidden><input id="early-resets" type="checkbox" aria-describedby="early-resets-help">Assume ChatGPT limits reset every 3 days</label><span id="early-resets-state" class="scenario-state" hidden>On: ChatGPT costs ×3/7, tasks ×7/3</span><p id="metric-context" class="scenario-warning" hidden>Single-run results are included and labeled; repeatability is unverified.</p>
-          <details class="assumptions" id="assumptions"><summary>Assumptions &amp; caveats</summary><div class="assumptions-body"><p>Best compares each configuration at its highest recorded multiplier. A monthly cost range shows only configurations with a recorded plan price in that range, using their best multiplier within it. The graph stays per subscription dollar. Task throughput and task costs use the AA General Intelligence workload in either basis. Bug costs use Bug Hunt run evidence.</p><p id="early-resets-help">Early resets: assumes Tibo from OpenAI resets limits every 3 days on average instead of 7 (supplied assumption). When enabled, ChatGPT costs ×3/7 and tasks ×7/3; other subscriptions are unchanged.</p><p id="subscription-budget-help">Best uses the highest multiplier across recorded price points; ties use the cheapest plan. Specific ranges show only matching plans and use the best multiplier within that range. The ranges include Kimi’s $19/$39/$99/$199 plans and Antigravity’s $4.99/$19.99/$99.99/$199.99 plans. Values stay per subscription dollar. Subscription fees only; excludes API credits and on-demand charges.</p><p class="assumption" id="fable-normalization">Fable uses allocated subscription dollars for both graphs (full-plan equivalent). It is included on Max/Ultra up to half the weekly limit; Pro’s paid-credit access is excluded.</p><p id="bug-method-note" hidden>Rating: planted bugs fixed, each weighted by how rarely Bug Hunt configurations fix it and by the share of this configuration’s runs that fixed it. Cost: subscription $ per planted bug fixed; extras are optional. Single-run results are included and labeled; repeatability is unverified. <a href="#method" data-open-method>How this is calculated</a> · <a href="https://bughunt.productcompass.pm/">Source and run details ↗</a></p></div></details></div><div class="chart-layout"><div class="chart-main"><div class="legend" aria-label="Chart legend"><span id="provider-legend" class="legend-group"></span><span><i class="line-sample"></i>Pareto frontier</span><span><i class="line-sample" style="border-top-style:dotted"></i><span id="effort-legend">Model effort levels</span></span></div><div id="point-chooser" class="point-chooser" role="dialog" aria-label="Overlapping configurations" hidden></div><div class="chart-scroll"><svg id="chart" viewBox="0 0 1000 540" role="group" aria-labelledby="chart-title chart-desc"><title id="chart-title">Intelligence versus tasks per $1 of subscription spend</title><desc id="chart-desc">Explore configurations and their Pareto frontier. Use Tab to focus a point or select a model in the table.</desc></svg></div></div><aside id="detail" class="detail" aria-label="Selected configuration details"></aside></div>
+        <div class="scenario-bar"><label class="frontier-toggle" hidden><input id="early-resets" type="checkbox">Assume ChatGPT limits reset every 3 days</label><span id="early-resets-state" class="scenario-state" hidden>On: ChatGPT costs ×3/7, tasks ×7/3</span><p id="metric-context" class="scenario-warning" hidden>Single-run results are included and labeled; repeatability is unverified.</p>
+          <details class="assumptions" id="assumptions"><summary>Assumptions &amp; caveats</summary><div class="assumptions-body"><p id="subscription-budget-help"><strong>Prices.</strong> Any price uses each configuration’s highest-value plan, with ties going to the cheaper plan. A price range keeps only plans in that range and uses the best one within it. Values are per $1 of subscription fee, excluding API credits and on-demand charges.</p><p><strong>Workloads.</strong> Task counts use AA’s General Intelligence workload for either score type. Bug costs use Bug Hunt run costs at each plan’s multiplier.</p><p class="assumption" id="fable-normalization"><strong>Fable.</strong> Fable can use up to half of a Max or Ultra plan’s weekly limit, so its values are per $1 allocated to it. Pro’s paid-credit access is excluded.</p><p id="bug-method-note" hidden>Rating: planted bugs fixed, each weighted by how rarely Bug Hunt configurations fix it and by the share of this configuration’s runs that fixed it. Cost: subscription $ per planted bug fixed; extras are optional. Single-run results are included and labeled; repeatability is unverified. <a href="#method" data-open-method>How this is calculated</a> · <a href="https://bughunt.productcompass.pm/">Source and run details ↗</a></p></div></details></div><div class="chart-layout"><div class="chart-main" id="chart-anchor"><div id="scope-chart" class="scope-wrap" hidden></div><div class="legend" aria-label="Chart legend"><span id="provider-legend" class="legend-group"></span><span><i class="line-sample"></i>Best tradeoffs</span><span><i class="line-sample" style="border-top-style:dotted"></i><span id="effort-legend">Same model at other effort levels</span></span></div><div id="point-chooser" class="point-chooser" role="dialog" aria-label="Overlapping configurations" hidden></div><div class="chart-scroll"><svg id="chart" viewBox="0 0 1000 540" role="group" aria-labelledby="chart-title chart-desc"><title id="chart-title">Intelligence versus tasks per $1 of subscription spend</title><desc id="chart-desc">Explore configurations and their best tradeoffs. Use Tab to focus a point or select a model in the table.</desc></svg></div></div><aside id="detail" class="detail" aria-label="Selected configuration details"></aside></div>
         <div class="chart-foot"><span id="selection-status" class="sr-only" role="status" aria-live="polite"></span><span id="chart-status" role="status" aria-live="polite">Loading configurations…</span></div>
       </div>
       <p id="chart-caption" class="caption"></p>
     </section>
-    <section class="table-section" aria-labelledby="table-title"><div class="section-title"><div><h2 id="table-title">Compare configurations</h2><p><a href="#gpt-6-2-launch" data-open-method>GPT-6.2 launch data</a></p><p id="table-meta" class="table-meta">Sorted by tasks per $1 of subscription spend · descending</p></div><button class="export" id="export" type="button">Export filtered CSV ↓</button></div><div class="panel table-scroll" role="region" aria-label="Configuration comparison" tabindex="0"><table><caption class="sr-only">Filtered model, subscription, and reasoning configurations. Column buttons change sort order. Model buttons select chart points.</caption><thead><tr><th scope="col">#</th><th scope="col" id="sort-model" aria-sort="none"><button data-sort="model" type="button">Model ↕</button></th><th scope="col" class="sub-col" id="sort-provider" aria-sort="none"><button data-sort="provider" type="button">Subscription ↕</button></th><th scope="col" class="opt-col" id="sort-reasoning" aria-sort="none"><button data-sort="reasoning" type="button">Reasoning ↕</button></th><th scope="col" class="num opt-col" id="sort-intelligence" aria-sort="none"><button data-sort="intelligence" type="button">Intelligence ↕</button></th><th scope="col" class="num opt-col" id="sort-multiplier" aria-sort="none"><button data-sort="multiplier" type="button">Multiplier ↕</button></th><th scope="col" class="num opt-col" id="sort-bugScore" aria-sort="none" hidden><button data-sort="bugScore" type="button">Bug-fix rating ↕</button></th><th scope="col" class="num" id="sort-tasks20" aria-sort="descending"><button data-sort="tasks20" type="button" id="task-sort-label">Tasks / $1 subscription spend ↓</button></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+    <section class="table-section" aria-labelledby="table-title"><div class="section-title"><div><h2 id="table-title">All results</h2><p id="table-meta" class="table-meta">Sorted by tasks per $1 of subscription spend · descending</p></div><button class="export" id="export" type="button">Download CSV ↓</button></div><div class="panel table-scroll" role="region" aria-label="Configuration comparison" tabindex="0"><table><caption class="sr-only">Filtered model, subscription, and reasoning configurations. Column buttons change sort order. Model buttons select chart points.</caption><thead><tr><th scope="col">#</th><th scope="col" id="sort-model" aria-sort="none"><button data-sort="model" type="button">Model ↕</button></th><th scope="col" class="sub-col" id="sort-provider" aria-sort="none"><button data-sort="provider" type="button">Plan ↕</button></th><th scope="col" class="opt-col" id="sort-reasoning" aria-sort="none"><button data-sort="reasoning" type="button">Effort ↕</button></th><th scope="col" class="num opt-col" id="sort-intelligence" aria-sort="none"><button data-sort="intelligence" type="button">Intelligence ↕</button></th><th scope="col" class="num opt-col wide-col" id="sort-multiplier" aria-sort="none"><button data-sort="multiplier" type="button" title="API-priced usage each $1 of subscription fee buys">Usage multiplier ↕</button></th><th scope="col" class="num opt-col" id="sort-bugScore" aria-sort="none" hidden><button data-sort="bugScore" type="button">Bug-fix rating ↕</button></th><th scope="col" class="num opt-col wide-col" id="sort-fixed" aria-sort="none" hidden><button data-sort="fixed" type="button">Bugs fixed / run ↕</button></th><th scope="col" class="num" id="sort-tasks20" aria-sort="descending"><button data-sort="tasks20" type="button" id="task-sort-label">Tasks per $1 ↓</button></th></tr></thead><tbody id="rows"></tbody></table></div></section>
     <details class="method" id="method"><summary>Method, assumptions &amp; sources</summary><div class="method-grid"><div>
-<h3>Current intelligence snapshot</h3><p>Artificial Analysis v5.0.2 inputs: 86 ranked configurations with both General Intelligence and Engineering Intelligence scores. Of those, 78 have matching Bug Hunt results. Every AA input was rechecked on 29 November, after AA replaced Terminal-Bench 4.0 with 4.1 and regraded FrontierCode-AA 2.0; most scores moved by under 0.3 points, and six task costs changed. Configurations without published matching scores are excluded. Scores are rounded to whole numbers. <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">General Intelligence methodology</a> · <a href="https://artificialanalysis.ai/indexes/engineering">Engineering Index</a>. Engineering combines seven evaluations across broad engineering work; it is not solely a software engineering score.</p>
-<h3 id="gpt-6-2-launch">GPT-6.2 launch</h3><p><a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">OpenAI released Astra and Sol on 17 November</a> for ChatGPT Work, Codex and the API. Standard API rates per million input, cached input and output tokens are $8 / $0.40 / $40 for Astra and $2 / $0.10 / $10 for Sol. <a href="https://learn.chatgpt.com/docs/pricing#included-usage">OpenAI estimates 6–50 local messages per five-hour window on Plus for Astra and 17–180 for Sol</a>. Those ranges vary by workload.</p>
-<p>Sol starts from the <a href="https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/">community Plus estimate</a> of 12.85×, measured during the launch period. On 26 November <a href="https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/">OpenAI said a billing bug had discounted GPT-6.2 usage</a>: Sol now reaches limits 25% faster and Astra 40% faster. Sol therefore uses 12.85 ÷ 1.25 = 10.28× on Plus and 20.56× under the existing Pro scaling. Astra uses a provisional 9.15× on Plus and 18.3× on Pro across all five efforts. Starting from GPT-6 Astra’s 12.85× on Plus, the estimate uses 50 ÷ 45, the smaller of the two proportional increases in <a href="https://learn.chatgpt.com/docs/pricing#included-usage">OpenAI’s local message estimates</a>, as a proxy for task capacity. It then applies $4.00 ÷ $6.24, the ratio of the rounded AA Max costs per task. That derivation uses OpenAI’s message estimates rather than usage observed during the bug, so it is not reduced. Pro uses the existing 2× scaling. Both models now have Bug Hunt means of three, or five for Astra High and XHigh, run through Codex CLI 0.166.0 on a ChatGPT account and judged by Grok 4.7. Those runs flattened file timestamps on Linux cloud machines, unlike the earlier OpenAI rows. The benchmark table below gives the inputs for each effort.</p>
+<h3>Data snapshot</h3><p>74 configurations from OpenAI, Anthropic, Google, Meta and xAI subscriptions, each with an Artificial Analysis v5.0.2 General Intelligence and Engineering Intelligence score and an AA task cost matched to its model, effort and route. 70 also have complete Bug Hunt results; the four Muse Wonder High and Ember rows are tasks-only. Every AA input was rechecked on 29 November 2026, and Bug Hunt’s 25 November update was checked the same day. Scores are rounded to whole numbers; task costs to cents, or four decimals below a cent. Configuration details and CSV exports keep the exact AA inputs, source links and each row’s assumptions. <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">General Intelligence methodology</a> · <a href="https://artificialanalysis.ai/indexes/engineering">Engineering Index</a></p>
+<h3>Scores</h3><p><strong>Score type</strong> chooses the capability axis: Engineering (the default) combines seven evaluations across broad engineering work, so it is not solely a software engineering score; General is AA’s Intelligence Index. It changes scores, minimums, sorting and best tradeoffs only. Task counts always use AA’s General Intelligence workload, and bug ratings come from Bug Hunt in either case. The default minimums, Engineering 47 and General 43, match GPT-6.1 Terra High. Each tab and score type remembers its own minimum; bug ratings default to any rating.</p>
+<h3>Tasks per $1</h3><div class="formula">Tasks per $1 = round(plan multiplier ÷ AA cost per task, 1 decimal)</div><p>The multiplier is the API-priced usage a plan’s fee buys per $1. <strong>Any price</strong> uses each configuration’s highest-value plan, with ties going to the cheaper plan; a price range keeps only plans in that range and uses the best one within it. Values stay per $1 of subscription fee, excluding API credits and on-demand charges. Gemini Argon and Carbon task costs are converted to their launch API prices (factor 0.5); Neon and Hydrogen have no launch discount. Conversions use AA’s token-cost breakdown at identical token use and caching, and the displayed cost already includes them.</p>
+<h3>Bug-fix rating and cost</h3><div class="formula">Fix rate = share of a configuration’s runs that fixed the bug<br>Field fix rate = mean fix rate across Bug Hunt evidence sets<br>Bug weight = 1 − field fix rate<br>Difficulty credit = sum(fix rate × bug weight)<br>Miss penalty = strength × sum((1 − fix rate) × field fix rate)<br>Bug-fix rating = difficulty credit − miss penalty<br>Cost per fix = run cost × price factor ÷ multiplier ÷ planted fixes (+ extras if counted)</div><p>Each planted bug earns partial credit for the share of runs that fixed it, so single and repeated runs are scored alike. A bug few configurations fix is worth up to 1; one nearly all fix is worth close to 0. Field fix rates are calibrated once from every current Bug Hunt result with complete per-bug coverage, 151 evidence sets including the many models not compared here, so bug difficulty reflects the whole field. Superseded rows are skipped, shared evidence counts once, and filters never recalibrate it. 19 bugs no run has fixed earn nothing and cost nothing. Penalty strength defaults to 0. At 1× the rating equals mean planted fixes minus the field average; higher values favour fixing the bugs most configurations fix. Extras have no answer key, so they never affect the rating and count toward cost only when selected. Repeated runs use published means; partial and claimed-only fixes are excluded. Single runs are included and labelled. This empirical difficulty proxy is not an official benchmark score.</p>
+<details><summary>Difficulty weights for all 105 bugs</summary><p>Weights come from Bug Hunt fix rates and are the same for both score types. Penalties use the selected strength.</p><div class="table-scroll"><table><thead><tr><th>Bug</th><th id="bug-weight-basis">Field fix rate</th><th>Weight if fixed</th><th>Penalty if missed</th></tr></thead><tbody id="bug-weights"></tbody></table></div></details>
+<h3>Best tradeoffs</h3><p>A configuration is a best tradeoff when nothing shown has at least its score and value with one strictly better: more tasks per $1 on the Tasks tab, or a lower cost per fix and an equal or higher rating on the Bugs tab. The line normally covers the configurations that pass the price, minimum and search filters. Adding <code>pareto</code> to a search includes the best tradeoffs for the selected price alongside the matches; a pinned plan applies first.</p>
+<h3 id="balance-method">How plans are rated</h3><p>The cards above the chart rate plans, not single settings. A model counts if any of its settings is on the best-tradeoff line for the configurations shown. It then counts at every effort level that passes the filters, on every plan that offers it, valued at that plan’s multiplier. Score is scaled linearly to 0–1 across the rated plans. Value, tasks per $1 or fixes per $1, is scaled to 0–1 on a log scale because it spans two orders of magnitude. A plan’s own best tradeoffs form a step curve: f(s) is the best value it reaches at a score of at least s. <strong>Overall</strong> is the area under that curve; <strong>throughput</strong> (cost efficiency on the Bugs tab) weights it by 2 − 2s, and <strong>intelligence</strong> (bug-fixing) by 2s. Each weight integrates to 1, so a plan with the top value at every score would rate 100. The cards show three different plans; a lens whose leader already has a card shows the next plan. A pricier tier with the same curve, such as ChatGPT Pro $200 beside Pro $100, is grouped with the cheaper one.</p>
+</div><div>
+<h3>Subscription multipliers</h3><p>Multipliers are comparison assumptions, not live quotas. Each is an API-dollar allowance per $1 of fee from a measurement, published allowance or stated scenario, and transfers across a model’s effort levels by assumption. Five-hour windows are excluded where the estimate is weekly, and actual account limits still apply. The optional ChatGPT early-reset scenario assumes limits reset every 3 days rather than 7: costs ×3/7 and tasks ×7/3.</p>
+<h3>Anthropic: Claude</h3><p><a href="https://claude.com/pricing">Claude plans</a> are Pro $20, Max $100 and Ultra $200; <a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan">Ultra replaces Max 20x</a>. Opus uses 73.3× and Fable 30.2× from <a href="https://x.com/theo/status/2119960608816988596">Theo’s 10 November usage estimates</a> (<a href="https://herald.jaaaames.com/">reproduced charts</a>): $14,662 / $200 for Opus and $3,021 / ($200 × 50%) for Fable, one-account Ultra estimates with temporary launch resets excluded. Fable is capped at half the plan, so its values are per $1 allocated to Fable; it is offered on Max and Ultra only. Sonnet and Haiku use 73.3× inferred from Opus by API-price ratios, following a <a href="https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json">community derivation</a>, not separate measurements. Each multiplier transfers across eligible tiers by user direction. <a href="https://raw.githubusercontent.com/phuryn/experiments/main/subscription-multipliers/README.md">October experiments</a> measured Pro at 42.0× and the former Max 20x at 45.3× on Opus; neither measures current Ultra.</p>
+<h3 id="gpt-6-2-launch">OpenAI: ChatGPT and GPT-6.2</h3><p>Plus is $20; Pro is $100, $200 or $500. Pro tiers use twice Plus’s value per dollar by user direction. <a href="https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/">Community Plus estimates</a> give Terra 6.85×, Luna 8.35× and GPT-6 Astra 12.85×, so Pro is 13.7×, 16.7× and 25.7×; GPT-6.1 Sol keeps 10.6× / 21.2×. These are one-account five-hour tests extrapolated to six windows a week and a 30-day month. <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">GPT-6.2 Astra and Sol launched on 17 November</a> at $8 / $0.40 / $40 and $2 / $0.10 / $10 per million input, cached and output tokens. Sol starts from a 12.85× launch-period Plus estimate; after <a href="https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/">OpenAI fixed a billing bug</a> that had discounted usage, Sol reaches limits 25% faster, so it uses 10.28× on Plus and 20.56× on Pro. Astra uses 9.15× / 18.3×: GPT-6 Astra’s 12.85× × 50/45, the smaller rise in <a href="https://learn.chatgpt.com/docs/pricing#included-usage">OpenAI’s local-message estimates</a>, × $4.00/$6.24, the ratio of AA Max task costs. That derivation does not depend on usage during the bug, so it is not reduced. GPT-6.2 Bug Hunt means are of three runs, five for Astra High and XHigh, through Codex CLI 0.166.0, judged by Grok 4.7. Terra Max includes long-context pricing.</p>
 <div class="table-scroll"><table><caption class="sr-only">GPT-6.2 Astra benchmark results</caption><thead><tr><th scope="col">Astra effort</th><th scope="col" class="num">General</th><th scope="col" class="num">Engineering</th><th scope="col" class="num">AA API cost / task</th></tr></thead><tbody><tr><th scope="row"><a href="https://artificialanalysis.ai/models/gpt-6-2-astra-low">Low</a></th><td class="num">46</td><td class="num">51</td><td class="num">$0.66</td></tr><tr><th scope="row"><a href="https://artificialanalysis.ai/models/gpt-6-2-astra-medium">Medium</a></th><td class="num">57</td><td class="num">60</td><td class="num">$1.62</td></tr><tr><th scope="row"><a href="https://artificialanalysis.ai/models/gpt-6-2-astra-high">High</a></th><td class="num">60</td><td class="num">64</td><td class="num">$2.07</td></tr><tr><th scope="row"><a href="https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh">XHigh</a></th><td class="num">62</td><td class="num">65</td><td class="num">$2.52</td></tr><tr><th scope="row"><a href="https://artificialanalysis.ai/models/gpt-6-2-astra">Max</a></th><td class="num">62</td><td class="num">67</td><td class="num">$4.00</td></tr></tbody></table></div>
-<p>The selector changes task capability, task floors, sorting, and Pareto frontiers. Bug ratings come from Bug Hunt fix rates and do not depend on the basis. Task throughput and task costs continue to use the General Intelligence benchmark workload; bug costs use Bug Hunt run evidence. Each metric and basis remembers its own floor. The default task floors are General ≥43 and Engineering ≥47. Bugs default to No floor.</p>
-<h3>A common spending denominator</h3><div class="formula">Tasks / subscription $ = multiplier ÷ matched benchmark cost / task<br>Displayed tasks / $1 = round(tier multiplier ÷ matched task cost, 1 decimal)</div><p>Task cost is rounded to cents, or four decimals for sub-cent values; tasks per dollar are rounded to one decimal. Best selects each configuration’s highest recorded multiplier; a specific monthly cost range filters plans and selects the best multiplier within that range for both graphs, without scaling task values, and uses subscription fees only, excluding API credits and on-demand charges. CSV preserves exact AA inputs and the task-price conversion factor. MiMo and Qwen task costs are repriced to OpenCode Go; Gemini Argon and Carbon task costs are repriced to launch API prices for Antigravity; Neon and Hydrogen use their standard API prices, which have no launch discount. Each uses AA’s weighted token-cost breakdown under the same-cache assumption; the displayed benchmark cost already includes that conversion. DeepSeek task inputs use peak prices and Bug Hunt bills use off-peak prices, each matched to Go rates.</p>
-<h3>Bug-fix capability</h3><div class="formula">Fix rate = share of a configuration’s runs that fixed the bug<br>Field fix rate = mean fix rate across Bug Hunt evidence sets<br>Bug weight = 1 − field fix rate<br>Difficulty credit = sum(fix rate × bug weight)<br>Miss penalty = strength × sum((1 − fix rate) × field fix rate)<br>Bug-fix rating = difficulty credit − miss penalty<br>Subscription $ / bug fixed = source cost × price factor<br>÷ multiplier ÷ planted fixes (+ extra fixes if counted)</div><p>Each planted bug earns partial credit for the share of runs that fixed it, so repeated and single runs are scored on the same footing. A bug fixed by few configurations is worth up to 1; one fixed by nearly every configuration is worth close to 0. Field fix rates are calibrated once from every configuration with complete per-bug coverage, counting shared evidence once; search, floors, and penalty strength do not recalibrate them. Bugs no configuration has fixed earn nothing and cost nothing. Configurations without per-bug coverage are unrated. Extras never affect the rating and count toward cost only when selected, because they have no answer key.</p>
-<p>Penalty strength defaults to 0, so the rating is difficulty-weighted fixes. At 1×, the rating equals mean planted fixes minus the field average, with no difficulty bonus. Higher strengths increasingly favor coverage of easier bugs. Negative ratings remain included under No floor. This empirical difficulty proxy is not an official benchmark score. Repeated runs use published mean costs and fixes; partial and claimed-only fixes are excluded. Observed reliability does not guarantee future performance. Changing the cost range leaves ratings fixed and applies the selected plan multipliers to unit costs.</p>
-<details><summary>Difficulty weights for all 105 bugs</summary><p>Weights come from Bug Hunt fix rates and are the same in both bases. Penalties use the selected strength.</p><div class="table-scroll"><table><thead><tr><th>Bug</th><th id="bug-weight-basis">Field fix rate</th><th>Weight if fixed</th><th>Penalty if missed</th></tr></thead><tbody id="bug-weights"></tbody></table></div></details>
-<h3>What counts as Pareto optimal?</h3><p>Task dominance means at least as high a selected intelligence score and throughput; bug dominance means at least as high a rating and at most as much cost per fix. One dimension must improve strictly. The frontier normally uses matches to cost range, search, and floor. Add <code>pareto</code> to include the frontier for the selected cost range alongside search matches, still applying the floor to displayed points and line. The active basis and early-reset scenario apply throughout.</p>
-</div><div><h3>Subscription and source caveats</h3><p>Research checked 4 November 2026. Public <a href="https://raw.githubusercontent.com/phuryn/experiments/main/subscription-multipliers/07-supergrok-no-x/README.md">SuperGrok measurements</a> report 18.0× ±0.3 on an unlinked legacy account. The <a href="https://raw.githubusercontent.com/phuryn/experiments/main/subscription-multipliers/01-supergrok/README.md">linked X Premium+ experiment</a> yields 80× against the combined $70 fee. These are legacy subscriptions with account and workload caveats, not measurements of the new X plans, so neither replaces the provisional X multipliers.</p><p>Multipliers are comparison assumptions, not live quotas. Sonnet and Haiku use 73.3× inferred from the adopted Opus anchor by user direction, following the <a href="https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json">community price-ratio derivation</a>. This assumes their quota weights follow API prices and does not independently measure their allowances. Opus uses 73.3× and Fable uses 30.2× per allocated subscription dollar by user direction from <a href="https://x.com/theo/status/2119960608816988596">Theo’s 10 November usage estimates</a> (<a href="https://herald.jaaaames.com/">reproduced charts</a>): $14,662 / $200 for Opus and $3,021 / ($200 × 50%) for Fable. These are one-account Ultra estimates, with Fable extrapolated from 47% of one allowance and about ±10% estimated uncertainty; temporary launch resets are excluded. GPT-6.1 Sol retains 10.6× on Plus and 21.2× on Pro. The <a href="https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/">community Plus estimates</a> checked 10 November give Terra 6.85×, Luna 8.35×, and Astra 12.85×. By user direction, the $100/$200/$500 tiers scale Plus API value by 2 × (tier fee / $20), giving Terra 13.7×, Luna 16.7×, and Astra 25.7× per subscription dollar. These are provisional one-account estimates based on five-hour tests extrapolated to six windows per week and a 30-day month; Luna and Astra were carried forward without fresh retests. Fable’s actual allowance remains capped at half the plan. By user direction, Claude’s $20 Pro, $100 Max and $200 Ultra tiers retain the supplied per-model multipliers. Fable is included only on Max and Ultra; Pro requires separately paid usage credits and is excluded for Fable. Tier estimates transfer across displayed model configurations; availability of other model/tier combinations is not independently measured. Multipliers transfer across displayed efforts; the new OpenAI Pro estimates are scaled from Plus, not independently measured on each Pro tier. Optional ChatGPT early resets assume limits reset every 3 days rather than 7: costs ×3/7 and tasks ×7/3.</p>
-<p>X Subscription estimates are provisional: Plus $8 uses 20.7×, Premium $30 uses 22.08×, Super $100 uses 24.84×, and Ultra $200 uses 41.4×. Cursor maps legacy Pro+ $60 to Super $100 and promises at least twice the Cursor-model coding usage. Using 2× as the scenario anchor gives Super = legacy 20.7 × $60 × 2 / $100; the other tiers follow quota ratios 1/4/15/50. These are inferred values, not measured new-plan allowances. Official prices and 1/4/15/50 quota ratios were rechecked 4 November 2026. The 2× migration claim compares coding usage over a comparable period, distributed in weekly shares; it is not a 2× weekly grant or a measurement of API-dollar allowance. New token-only anecdotes and November usage-meter reports do not provide a controlled model/cache/price basis for recalibration. Existing Cursor plans still continue unless changed or cancelled. The legacy 20.7× combines Grok and Claude usage; assigning it entirely to the first-party pool is retained as a comparison assumption. If only fraction f of the old API-dollar value belonged to that pool, every estimate should be multiplied by f. Plus fixes Grok 4.7 at Medium effort, Fast off and 256k context; no matching current AA Medium configuration is published, so the Low/High/XHigh rows are excluded from Plus. Premium and higher allow effort selection. Third-party usage is now separately billed, and full monthly value assumes consuming the weekly allocations with the same model, cache behavior, and product metering. <a href="https://prod.cursor.com/docs/account/pricing/legacy-cursor-plans">Official legacy-to-new comparison</a>. <a href="https://forum.cursor.com/t/introducing-the-x-subscription/174450/191">Staff clarification of the 2× comparison</a> · <a href="https://docs.x.ai/x-subscription/pricing">Current X pricing</a> · <a href="https://docs.x.ai/x-subscription/usage-limits">Quota terms</a> · <a href="https://cursor.com/docs/models-and-pricing">Model settings by plan</a>. Grok Bug Hunt costs are reconstructed lower bounds. Source costs elsewhere are bills or list-rate estimates. First-party harness performance is assumed transferable; no Grok Build versus Cursor adjustment is made.</p>
-<p>Muse tiers are Everyday $5, High $15, Power $50, and Maximum $200 with relative quotas 1/5/20/80. Standard multipliers are 5.6×/9.3×/11.1×/11.1× and Contributor 68.4×/114×/137×/137× at Standard API prices. Only High was measured; other tiers are derived as High multiplier × (relative quota / 5) × ($15 / fee), with rounding from the experiment. The recorded baseline values, Standard 11.1× ±0.5 and Contributor 137× ±39, describe the $50 Power plan, derived by scaling measured High Usage multipliers by 1.2 (4× allowance for 3.33× price). They use Standard API prices without an additional Contributor discount. Contributor permits Meta to train on submitted content and inherits Standard benchmark results by assumption. Workload mixes differ; weekly allowance was measured and five-hour limits may bind first. Max combines harness versions, including split-version runs; replication configuration is unverified. Muse Wonder and Muse Ember have no measured multiplier and inherit Spark’s tier values by inference: Meta includes both on every plan, and its usage terms point to metering at API-price weight. Wonder Contributor assumes Spark’s Contributor uplift; Ember is Standard only. Wonder Full has no API price and is excluded. <a href="https://github.com/phuryn/experiments/tree/main/subscription-multipliers/04-muse-code">Measurements and logs</a> · <a href="https://dev.meta.ai/docs/muse-code/subscriptions">Muse subscription terms</a> · <a href="https://dev.meta.ai/products/muse-code">Current Muse plans</a>.</p>
-<p><a href="https://claude.com/pricing">Current Claude plans</a> are Pro $20, Max $100 and Ultra $200. <a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan">Ultra replaces Max 20x</a>, with 10× Pro weekly usage and no five-hour cap for verified accounts. Max has 5× Pro weekly and five-hour usage. Separate API credits are excluded from this comparison. <a href="https://raw.githubusercontent.com/phuryn/experiments/main/subscription-multipliers/README.md">Public October experiments</a> measured Pro at 42.0× ±4.5 and the former Max 20x at 45.3× ±1.0 on Opus 5.5; neither is a measurement of current Ultra. The app uses Theo’s newer 73.3× Opus and 30.2× Fable estimates by user direction, infers 73.3× for Sonnet/Haiku from Opus using API-price-proportional quota weights, and transfers each per-model multiplier across eligible Claude tiers as an assumption; these are not separate current measurements for every tier.</p><p>OpenCode Go is a $10/month plan. Its model-specific multipliers are derived from published allowances, not measured consumption; five-hour and weekly limits may bind first. Direct benchmark performance transfers to Go by assumption. Reused benchmark rows across subscriptions are not independent runs. MiMo runs use default effort; MiMo Pro has mixed judges. GLM Max has one run with repeatability unverified; GLM Flash Max has three runs, but its source labels replication configuration unverified and cost as a list estimate. Qwen’s undated Go alias is assumed to serve AA’s 0902 revision, but Bug Hunt receipts cannot establish that revision, so it remains tasks-only alongside MiniMax and Step. <a href="https://opencode.ai/v2/docs/console/go/">Go allowances and token prices</a>. Current Go / Go Plus multipliers are DeepSeek Flash 10× / 5×, GLM Flash 6× / 4.5×, GLM Max and Low 20× / 10×, MiMo Flash 6× / 3×, MiniMax Flash 2× / 2×, and 1.5× / 1.5× for the other included Go models. DeepSeek’s Go allowance is now $100/month; Go Plus is $200/month. GLM Flash and MiMo Flash have matching three-run Bug Hunt means; GLM Low is tasks-only. These are published monthly model allowances divided by the plan fee. GLM-5.3’s allowance rose from $15 / $120 to $200 / $400 by the 29 November check; the page does not mark it as a promotion. Bug Hunt now shows only labs’ own harnesses, so DeepSeek’s OpenCode means come from its harness comparison data (High) or the 20 November snapshot (Max). Go Teams is a separate per-seat product and is not selected by a personal plan budget.</p>
-<p>Antigravity has four paid tiers in this comparison, valued from one shared weekly Gemini pool. <a href="https://subvalue.app/plans/google-ai-ultra-5x/">Ultra 5x ($99.99)</a> is the measured anchor: $600/week at API price for Neon and Hydrogen, drawn at 3× by Argon and Carbon, or $200/week of either. $600 × (30.4375 / 7) / $99.99 = 26.1× and $200 gives 8.7×. <a href="https://subvalue.app/plans/google-ai-pro/">Paid Pro ($19.99)</a> measured $105/week plus a separate $15/week Argon bucket on 19 November; Google <a href="https://x.com/_mohansolo/status/2124971131312734707">merged that bucket into the Gemini pool on 23 November</a>, and a <a href="https://discuss.ai.google.dev/t/205982">27 November Neon High A/B</a> prices the merged pool at about $120/week, or 26.1×, the same per dollar as Ultra 5x. Pro’s quota rate for Argon and Carbon is unmeasured and assumed to match Ultra’s 3×. Ultra 20x ($199.99) has no measurement. It is interpolated at 4× Ultra 5x from Google’s 5×/20× labels, the same 1:5:20 ratio Pro and Ultra 5x already follow: $2,400/week, 52.2× on Neon and Hydrogen and 17.4× on Argon and Carbon. Free and Google AI Plus share an unpublished “meaningful quota” with Hydrogen as the only Gemini 4 model. Plus ($4.99) is interpolated linearly by price from Pro’s $120/week, about $30/week or 26.1×, and Free has no fee to divide by. Best therefore selects the interpolated Ultra 20x for every Gemini configuration; choose a cost range to see a measured tier. Only weekly usage enters the monthly estimate; five-hour windows are excluded. Custom and plugin agents <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890">draw quota at 4× by design</a>; these estimates assume the default agent. No verified allocation share is published, so the full fee is used without an allocation uplift, and separate Claude/GPT usage is not valued. <a href="https://antigravity.google/docs/plans">Antigravity plans</a> · <a href="https://antigravity.google/docs/models">Models by plan</a> · <a href="https://one.google.com/intl/en/about/google-ai-plans/?gl=US">Plan prices</a>.</p>
-<p>Argon and Carbon task costs include a 0.5× conversion from AA standard to launch API prices, which <a href="https://ai.google.dev/gemini-api/docs/pricing">Google confirms</a> run through 30 November 2026 before rising to $4 / $20 / $0.20. The measured 3× rate charges quota at $6 / $30; if Google keeps that rate, moving to standard prices doubles both the multiplier and the task cost, leaving throughput unchanged. Google has not said how quota will respond. Bug Hunt already uses launch API prices and is not halved again. <a href="https://www.reddit.com/r/google_antigravity/comments/1xfnvds/measured_antigravity_bills_gemini_4_argon_at_3x/">Argon token/quota measurement</a> · <a href="https://discuss.ai.google.dev/t/gemini-4-argon-draws-antigravity-quota-at-3x-gemini-3-8-flash-per-published-dollar-clean-a-b-same-bucket/196351">Carbon and Hydrogen rate check</a>. Antigravity retires Argon on 30 November; its High and Medium rows remain until then. AA’s Argon High task cost fell from $9.95 to $7.06 in the v5.0.2 check, so its launch-price cost is $3.53. Argon High and Medium each have an Antigravity CLI/API-gateway mean of three; transfer to the subscription route is assumed. Argon Low lacks a matching AA score. Carbon Low, Medium and High score 54 / 60, 58 / 64 and 60 / 65 (General / Engineering), with launch-price task costs of $3.59, $3.29 and $3.88. Antigravity users <a href="https://discuss.ai.google.dev/t/ultra-feedback-telemetry-0-cache-hit-rate-on-carbon-argon-120k-tokens-21s-interval-vs-98-on-neon-unacceptable-quota-drain-for-long-context-workflows/203048">report 0% cache hits</a> on Carbon and Argon at 120K+ token contexts; AA task costs assume normal API caching, so subscription throughput may read high. Bug Hunt means of three give 46 / 18 / $7.67 (Low), 56 / 46.7 / $24.95 (Medium) and 57.3 / 25 / $31.32 (High) planted fixes / extras / run cost. Medium and High ran through an API-key gateway with Grok 4.7 as judge; Low ran on an Ultra subscription sign-in with Codex gpt-6.1-sol as judge. <a href="https://artificialanalysis.ai/models/gemini-4-carbon">Carbon AA evidence</a>.</p>
-<p>Gemini 4 Neon’s rate was measured directly. The <a href="https://subvalue.app/plans/google-ai-ultra-5x/">19 November per-call measurement</a> read Antigravity CLI 1.5.12’s <code>/quota</code> before and after 109 calls on one Ultra 5x account; all 21 Neon calls, including nine solved High coding tasks and cached-read probes, price the pool at $599–$601/week, and cached reads bill at the cached rate. It is one account on one day, measured hours after an upgrade from Pro reset its limits; XHigh was not run. Neon’s $3 / $15 / $0.15 API price has no launch discount, so its AA task costs are used unconverted: $0.88, $1.90, $3.74 and $6.44 for Low, Medium, High and XHigh, with General / Engineering scores of 44 / 52, 55 / 61, 60 / 65 and 62 / 67. Bug Hunt’s 25 November reruns on Antigravity CLI 1.5.16 supersede the 19 November rows: means of three on an Ultra sign-in and Linux cloud machines give 29.7 / 6.7 / $4.36, 48.3 / 20.7 / $11.10, 56 / 36.3 / $20.33 and 61 / 42 / $34.42, judged by Grok 4.7. Their list costs price the CLI’s own token counts, sub-agents included, and may read low. <a href="https://artificialanalysis.ai/models/gemini-4-neon">Neon AA evidence</a> · <a href="https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/">Antigravity launch post</a>.</p>
-<p>Gemini 4 Hydrogen is on every Antigravity plan and draws the pool at its API price, like Neon: both the 19 November per-call measurement and a 13 November single-turn check found 1.00×. Its $1.50 / $7.50 / $0.075 API price has no launch discount. AA v5.0.2 scores Low, Medium, High and XHigh at 27 / 36, 41 / 49, 51 / 57 and 54 / 60, with task costs of $0.37, $0.80, $1.87 and $3.16. Bug Hunt means of three on Antigravity CLI 1.5.8 with a subscription sign-in give 10.3 / 6 / $0.43, 24.7 / 17.7 / $2.10, 28.3 / 12.7 / $4.42 and 32.7 / 34.3 / $7.07. Codex gpt-6.1-sol judged them, not Grok 4.7. XHigh’s first run was on Pro and scored 43; the other two ran on Ultra and scored 27 and 28. Costs come from the CLI’s own token counts and likely read low. <a href="https://artificialanalysis.ai/models/gemini-4-hydrogen">Hydrogen AA evidence</a>.</p>
-<p>Kimi uses a user-directed tier scenario: the existing 11× estimate is anchored to Plus $19. Pro $39, Max $99, and Ultra $199 use the supplied relative-credit ratios 2/5/10, giving multipliers of 11 × relative credits × $19 / plan price (about 10.72×/10.56×/10.50×). These are scaled estimates, not separate quota measurements. <a href="https://www.kimi.com/code/docs/en/kimi-code/membership.html">Current membership terms</a>. K3.1 Pro’s AA metadata explicitly specifies Max, consistent with its documented default, with direct API performance transferred to Kimi Code by assumption; plan context limits apply. Its three-run Bug Hunt mean reran one failed attempt; counting the failure as zero lowers mean planted fixes from 36 to 32. <a href="https://www.kimi.com/code/docs/en/third-party-tools/opencode.html">Kimi model and effort defaults</a>. Terra now has complete three-run Bug Hunt means at all five efforts; Max includes long-context pricing and is below the account’s Ultra tier.</p>
-<p>Configuration details and exported CSV retain exact AA configuration links and individual assumptions. Bug Hunt’s 25 November 2026 update was checked on 29 November. It adds Neon reruns on Antigravity CLI 1.5.16, Gemini 4 Hydrogen at four efforts and GPT-6.2 Astra and Sol at five, and every other recorded row still matches. The five Fable rows use their own Claude Code means of two or three runs with list costs at Fable 5.2 rates. Fable 5.2 and GPT-6.2 use Grok 4.7 as their blind judge, which differs from many earlier runs. New coverage updates the field fix rates behind bug weights. Both Muse Wonder Max rows use the published Muse Code mean of three. See the <a href="https://bughunt.productcompass.pm/">results and run details</a> · <a href="https://bughunt.productcompass.pm/data/benchmark.json">source data</a> · <a href="https://bughunt.productcompass.pm/method">method and caveats</a> · <a href="https://github.com/phuryn/bug-hunt-bench/blob/main/results/repo1-metrics.csv">token-price receipts</a>. These are workload estimates, not usage guarantees.</p>
-<p>Additional research sources: <a href="https://slopalytics.com/">Theo's Slopalytics</a>, its <a href="https://slopalytics.com/usage">T3 Code usage data</a>, and <a href="https://x.com/theo/status/2119960608816988596">Theo's subscription usage analyses</a>. Slopalytics' benchmark views use Artificial Analysis data; its T3 telemetry adds observed model/harness usage, token mix, and estimated API-equivalent costs. Subscription measurements depend on the account, plan, workload, and quota method. These sources are available for future refreshes; the recorded multipliers are unchanged.</p>
+<h3>Google: Antigravity</h3><p>All four paid tiers draw one shared weekly Gemini pool; only weekly usage enters the monthly estimate (weekly × 30.4375 / 7). <a href="https://subvalue.app/plans/google-ai-ultra-5x/">Ultra 5x ($99.99)</a> is measured: a 19 November per-call reading of <code>/quota</code> over 109 calls on one account found $600/week at API price for Neon and Hydrogen, or 26.1×, and $200/week of Argon or Carbon, which draw at 3× their launch price, or 8.7×. <a href="https://subvalue.app/plans/google-ai-pro/">Pro ($19.99)</a> prices at about $120/week, also 26.1×, after Google <a href="https://x.com/_mohansolo/status/2124971131312734707">merged its Argon bucket into the pool on 23 November</a>, confirmed by a <a href="https://discuss.ai.google.dev/t/205982">27 November Neon High A/B</a>; its Argon and Carbon rate is assumed to match Ultra’s 3×. Ultra 20x ($199.99) is interpolated at 4× Ultra 5x from Google’s 1:5:20 ratios: 52.2× and 17.4×. Plus ($4.99), with Hydrogen as its only Gemini 4 model, is interpolated by price from Pro at 26.1×. Any price therefore picks the interpolated Ultra 20x for every Gemini row. Estimates assume the default agent; custom and plugin agents <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890">draw quota at 4×</a>. <a href="https://antigravity.google/docs/plans">Plans</a> · <a href="https://antigravity.google/docs/models">Models by plan</a> · <a href="https://one.google.com/intl/en/about/google-ai-plans/?gl=US">Prices</a></p>
+<p>Argon and Carbon use launch API prices, which <a href="https://ai.google.dev/gemini-api/docs/pricing">Google confirms</a> run through 30 November 2026 before rising to $4 / $20 / $0.20. If the 3× quota rate stays, standard prices double both the multiplier and the task cost, leaving throughput unchanged. Argon is retired from Antigravity on 30 November; its rows remain until the next data refresh. Users <a href="https://discuss.ai.google.dev/t/ultra-feedback-telemetry-0-cache-hit-rate-on-carbon-argon-120k-tokens-21s-interval-vs-98-on-neon-unacceptable-quota-drain-for-long-context-workflows/203048">report 0% cache hits</a> on Carbon and Argon at long contexts, so their subscription throughput may read high. Neon uses Bug Hunt’s 25 November reruns on Antigravity CLI 1.5.16, judged by Grok 4.7; Hydrogen’s runs on CLI 1.5.8 were judged by Codex gpt-6.1-sol. CLI-reported token costs may read low. <a href="https://www.reddit.com/r/google_antigravity/comments/1xfnvds/measured_antigravity_bills_gemini_4_argon_at_3x/">Argon quota measurement</a> · <a href="https://discuss.ai.google.dev/t/gemini-4-argon-draws-antigravity-quota-at-3x-gemini-3-8-flash-per-published-dollar-clean-a-b-same-bucket/196351">Carbon and Hydrogen rate check</a> · <a href="https://artificialanalysis.ai/models/gemini-4-neon">Neon</a>, <a href="https://artificialanalysis.ai/models/gemini-4-hydrogen">Hydrogen</a> and <a href="https://artificialanalysis.ai/models/gemini-4-carbon">Carbon</a> AA evidence</p>
+<h3>Meta: Muse</h3><p>Muse plans are Everyday $5, High $15, Power $50 and Maximum $200 with relative quotas 1/5/20/80. Only High was <a href="https://github.com/phuryn/experiments/tree/main/subscription-multipliers/04-muse-code">measured</a>; the other tiers scale from it. Standard uses 5.6× / 9.3× / 11.1× / 11.1× and Contributor 68.4× / 114× / 137× / 137× at Standard API prices. Contributor lets Meta train on submitted content and inherits Standard’s benchmark results by assumption. Wonder and Ember have no measured multiplier and inherit Spark’s tier values; Ember is Standard only, and Wonder Full has no API price, so it is excluded. <a href="https://dev.meta.ai/docs/muse-code/subscriptions">Subscription terms</a> · <a href="https://dev.meta.ai/products/muse-code">Plans</a></p>
+<h3>xAI: X Subscription</h3><p>X estimates are provisional: Plus $8 at 20.7×, Premium $30 at 22.08×, Super $100 at 24.84× and Ultra $200 at 41.4×. Cursor maps legacy Pro+ $60 to Super $100 with at least twice the coding usage, so Super = 20.7 × $60 × 2 / $100, and the other tiers follow X’s 1/4/15/50 quota ratios. The legacy 20.7× mixed Grok and Claude usage and is assigned entirely to Grok as an assumption. Plus fixes Grok 4.7 at Medium effort, which AA does not publish, so Plus has no rows. Grok Bug Hunt costs are reconstructed lower bounds. <a href="https://prod.cursor.com/docs/account/pricing/legacy-cursor-plans">Legacy-to-new comparison</a> · <a href="https://forum.cursor.com/t/introducing-the-x-subscription/174450/191">2× clarification</a> · <a href="https://docs.x.ai/x-subscription/pricing">Pricing</a> · <a href="https://docs.x.ai/x-subscription/usage-limits">Quota terms</a></p>
+<h3>Bug Hunt sources</h3><p>Fable 5.2 and GPT-6.2 runs use Grok 4.7 as their blind judge, unlike many earlier runs. Costs are list-rate estimates from token counts unless marked as lower bounds. These are workload estimates, not usage guarantees. <a href="https://bughunt.productcompass.pm/">Results and run details</a> · <a href="https://bughunt.productcompass.pm/data/benchmark.json">Source data</a> · <a href="https://bughunt.productcompass.pm/method">Method and caveats</a> · <a href="https://github.com/phuryn/bug-hunt-bench/blob/main/results/repo1-metrics.csv">Token-price receipts</a></p>
 </div></div></details>
   </main>
   <script id="comparison-data" type="application/json">
@@ -3221,438 +3331,6 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1
   },
   {
-    "id": "kimi-k3-1-pro-max",
-    "model": "Kimi K3.1 Pro",
-    "short": "K3.1 Pro",
-    "provider": "Kimi",
-    "country": "China",
-    "reasoning": "Max",
-    "intelligence": 47,
-    "multiplier": 11,
-    "benchmarkCost": 3.68,
-    "tasks20": 60.0,
-    "aaSource": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Kimi K3.1 Pro. User-supplied 11× legacy-plan estimate for Kimi Code, not a measured current allowance. AA now explicitly specifies Max, consistent with the documented default. One failed repo-2 Bug Hunt attempt was rerun; counting it as zero lowers mean planted fixes from 36 to 32. API performance is transferred to the subscription route by assumption; context limits apply.",
-    "bugHunt": {
-      "id": "Kimi K3.1 Pro (max effort, Moonshot API) - mean of 3",
-      "fixed": 36,
-      "extras": 29.3,
-      "cost_usd": 13.76,
-      "cost_kind": "bill",
-      "n_runs": 3,
-      "date": "2026-10-23",
-      "source_effort": "max",
-      "coverage_runs": 3,
-      "bug_hits": {
-        "13": 3,
-        "16": 3,
-        "20": 3,
-        "21": 1,
-        "22": 3,
-        "23": 1,
-        "25": 3,
-        "26": 2,
-        "27": 3,
-        "28": 2,
-        "29": 2,
-        "30": 3,
-        "33": 2,
-        "34": 2,
-        "39": 3,
-        "40": 3,
-        "41": 3,
-        "43": 3,
-        "44": 3,
-        "45": 3,
-        "46": 1,
-        "47": 2,
-        "49": 3,
-        "50": 3,
-        "51": 2,
-        "59": 1,
-        "60": 2,
-        "62": 3,
-        "69": 2,
-        "71": 3,
-        "76": 3,
-        "77": 3,
-        "78": 1,
-        "79": 1,
-        "80": 1,
-        "81": 1,
-        "83": 3,
-        "84": 3,
-        "91": 2,
-        "92": 2,
-        "96": 1,
-        "97": 3,
-        "98": 3,
-        "99": 3,
-        "100": 2,
-        "102": 3
-      }
-    },
-    "engineering": 51,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 46.553633775429,
-    "aaEngineeringExact": 50.9695286255411,
-    "aaTaskCostExact": 3.6812002895742055,
-    "taskPriceFactor": 1
-  },
-  {
-    "id": "deepseek-flash-1017-max",
-    "model": "DeepSeek V4.1 Flash 1017",
-    "short": "Flash 1017",
-    "provider": "OpenCode Go",
-    "country": "China",
-    "reasoning": "Max",
-    "intelligence": 32,
-    "multiplier": 10,
-    "benchmarkCost": 0.6,
-    "tasks20": 334.0,
-    "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for DeepSeek V4.1 Flash 1017 (Max). OpenCode Go ($10/month), not a DeepSeek subscription. The $100 monthly Flash allowance gives a derived 10× multiplier, not measured consumption; five-hour and weekly limits are 20% and 50% of monthly allowance. AA task costs use peak prices and the Bug Hunt bill uses off-peak prices. The Go alias serving the same 1017 model and Max effort is assumed. On 23 November Bug Hunt began showing only each lab's own harness, so the OpenCode means moved to its harness comparison data. No max-effort OpenCode figure is published there; this row keeps the 20 November snapshot.",
-    "bugHunt": {
-      "id": "DeepSeek V4.1 Flash 1017 (max effort, OpenCode) - mean of 5",
-      "fixed": 37.6,
-      "extras": 36.2,
-      "cost_usd": 0.96,
-      "cost_kind": "bill",
-      "n_runs": 5,
-      "date": "2026-10-18",
-      "coverage_runs": 5,
-      "bug_hits": {
-        "13": 5,
-        "16": 5,
-        "17": 1,
-        "20": 5,
-        "21": 2,
-        "22": 4,
-        "23": 1,
-        "25": 5,
-        "26": 2,
-        "27": 3,
-        "28": 4,
-        "29": 5,
-        "30": 5,
-        "32": 2,
-        "33": 3,
-        "34": 3,
-        "37": 1,
-        "39": 5,
-        "40": 3,
-        "41": 2,
-        "43": 5,
-        "44": 5,
-        "45": 3,
-        "46": 1,
-        "47": 3,
-        "49": 3,
-        "50": 5,
-        "51": 1,
-        "55": 1,
-        "56": 1,
-        "59": 4,
-        "60": 2,
-        "61": 1,
-        "62": 5,
-        "66": 1,
-        "69": 1,
-        "70": 5,
-        "71": 5,
-        "76": 5,
-        "77": 4,
-        "78": 4,
-        "79": 4,
-        "80": 3,
-        "81": 2,
-        "82": 5,
-        "83": 5,
-        "84": 5,
-        "87": 2,
-        "91": 4,
-        "92": 5,
-        "95": 1,
-        "96": 3,
-        "97": 5,
-        "98": 5,
-        "99": 5,
-        "100": 2,
-        "102": 1
-      }
-    },
-    "engineering": 37,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 32.4041772319906,
-    "aaEngineeringExact": 37.4664703463203,
-    "aaTaskCostExact": 0.60210514783598,
-    "taskPriceFactor": 1
-  },
-  {
-    "id": "go-mimo-v2-6-pro",
-    "model": "MiMo-V2.6-Pro",
-    "short": "MiMo Pro",
-    "provider": "OpenCode Go",
-    "country": "China",
-    "reasoning": "Default",
-    "intelligence": 30,
-    "multiplier": 1.5,
-    "benchmarkCost": 0.26,
-    "tasks20": 116.0,
-    "aaSource": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for MiMo-V2.6-Pro. OpenCode Go ($10/month); $15 monthly allowance gives 1.5×, derived rather than measured. Five-hour and weekly limits are 20% and 50% of monthly allowance. Default is the published reasoning configuration, not a graduated effort. Bug Hunt effort field was inert; three-run mean with mixed judges. The source OpenRouter bill remains route-specific evidence; performance transfers to Go by assumption. Task costs are repriced from AA’s weighted token-cost breakdown to Go rates at identical usage (factor 1.00115438413), then rounded. Equivalent cache behavior is assumed. The AA cache-write rate is inferred as the input rate from complete token/cost accounting.",
-    "bugHunt": {
-      "id": "MiMo-V2.6-Pro - mean of 3",
-      "fixed": 22.7,
-      "extras": 5.3,
-      "cost_usd": 0.86,
-      "cost_kind": "bill",
-      "n_runs": 3,
-      "date": "2026-09-22",
-      "source_effort": "default",
-      "coverage_runs": 3,
-      "bug_hits": {
-        "13": 2,
-        "16": 1,
-        "20": 3,
-        "21": 2,
-        "22": 1,
-        "23": 1,
-        "25": 3,
-        "26": 1,
-        "27": 1,
-        "30": 3,
-        "32": 2,
-        "33": 3,
-        "34": 3,
-        "39": 2,
-        "40": 1,
-        "43": 3,
-        "45": 2,
-        "47": 2,
-        "49": 3,
-        "50": 2,
-        "60": 2,
-        "62": 1,
-        "70": 3,
-        "71": 3,
-        "76": 3,
-        "77": 1,
-        "79": 1,
-        "83": 3,
-        "84": 1,
-        "92": 3,
-        "99": 3,
-        "100": 3
-      }
-    },
-    "engineering": 34,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 29.9402883598371,
-    "aaEngineeringExact": 34.3080531926407,
-    "aaTaskCostExact": 0.25718036275876155,
-    "taskPriceFactor": 1.0011543841255415
-  },
-  {
-    "id": "go-minimax-m3-1-flash",
-    "model": "MiniMax M3.1 Flash",
-    "short": "MiniMax Flash",
-    "provider": "OpenCode Go",
-    "country": "China",
-    "reasoning": "Max",
-    "intelligence": 29,
-    "multiplier": 2.0,
-    "benchmarkCost": 0.49,
-    "tasks20": 82.0,
-    "aaSource": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for MiniMax-M3.1-Flash. OpenCode Go ($10/month); $20 monthly allowance gives 2×, derived rather than measured. Five-hour and weekly limits are 20% and 50% of monthly allowance. AA explicitly labels its configuration Max. No matching Bug Hunt run is published; tasks only. Route equivalence is assumed.",
-    "engineering": 34,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 29.0595214290458,
-    "aaEngineeringExact": 34.2839878787879,
-    "aaTaskCostExact": 0.4920322621418618,
-    "taskPriceFactor": 1
-  },
-  {
-    "id": "go-step-5-preview",
-    "model": "Step 5 Preview",
-    "short": "Step 5",
-    "provider": "OpenCode Go",
-    "country": "China",
-    "reasoning": "Default",
-    "intelligence": 29,
-    "multiplier": 1.5,
-    "benchmarkCost": 3.94,
-    "tasks20": 8.0,
-    "aaSource": "https://artificialanalysis.ai/models/step-5-preview",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Step 5 Preview. OpenCode Go ($10/month); $15 monthly allowance gives 1.5×, derived rather than measured. Five-hour and weekly limits are 20% and 50% of monthly allowance. AA publishes one unnamed configuration; its page moved to step-5-preview and its task cost rose from $2.35 to $3.94 in the v5.0.2 update. No matching Bug Hunt run is published; tasks only. Route equivalence is assumed.",
-    "engineering": 37,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 28.5161663448339,
-    "aaEngineeringExact": 36.9791759199134,
-    "aaTaskCostExact": 3.9375867636287922,
-    "taskPriceFactor": 1
-  },
-  {
-    "id": "go-kimi-k3-1-pro-max",
-    "model": "Kimi K3.1 Pro",
-    "short": "K3.1 Pro",
-    "provider": "OpenCode Go",
-    "country": "China",
-    "reasoning": "Max",
-    "intelligence": 47,
-    "multiplier": 1.5,
-    "benchmarkCost": 3.68,
-    "tasks20": 8.0,
-    "aaSource": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Kimi K3.1 Pro. OpenCode Go ($10/month); $15 monthly allowance gives 1.5×, derived rather than measured. Five-hour and weekly limits are 20% and 50% of monthly allowance. AA now explicitly specifies Max, consistent with the documented default. One failed repo-2 Bug Hunt attempt was rerun; counting it as zero lowers mean planted fixes from 36 to 32. API performance is transferred to the subscription route by assumption; context limits apply.",
-    "bugHunt": {
-      "id": "Kimi K3.1 Pro (max effort, Moonshot API) - mean of 3",
-      "fixed": 36,
-      "extras": 29.3,
-      "cost_usd": 13.76,
-      "cost_kind": "bill",
-      "n_runs": 3,
-      "date": "2026-10-23",
-      "source_effort": "max",
-      "coverage_runs": 3,
-      "bug_hits": {
-        "13": 3,
-        "16": 3,
-        "20": 3,
-        "21": 1,
-        "22": 3,
-        "23": 1,
-        "25": 3,
-        "26": 2,
-        "27": 3,
-        "28": 2,
-        "29": 2,
-        "30": 3,
-        "33": 2,
-        "34": 2,
-        "39": 3,
-        "40": 3,
-        "41": 3,
-        "43": 3,
-        "44": 3,
-        "45": 3,
-        "46": 1,
-        "47": 2,
-        "49": 3,
-        "50": 3,
-        "51": 2,
-        "59": 1,
-        "60": 2,
-        "62": 3,
-        "69": 2,
-        "71": 3,
-        "76": 3,
-        "77": 3,
-        "78": 1,
-        "79": 1,
-        "80": 1,
-        "81": 1,
-        "83": 3,
-        "84": 3,
-        "91": 2,
-        "92": 2,
-        "96": 1,
-        "97": 3,
-        "98": 3,
-        "99": 3,
-        "100": 2,
-        "102": 3
-      }
-    },
-    "engineering": 51,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 46.553633775429,
-    "aaEngineeringExact": 50.9695286255411,
-    "aaTaskCostExact": 3.6812002895742055,
-    "taskPriceFactor": 1
-  },
-  {
-    "id": "go-glm-5-3-max",
-    "model": "GLM-5.3",
-    "short": "GLM 5.3",
-    "provider": "OpenCode Go",
-    "country": "China",
-    "reasoning": "Max",
-    "intelligence": 32,
-    "multiplier": 20,
-    "benchmarkCost": 5.01,
-    "tasks20": 80.0,
-    "aaSource": "https://artificialanalysis.ai/models/glm-5-3",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GLM-5.3 (Max). OpenCode Go ($10/month); $200 monthly allowance gives 20×, derived rather than measured; Go Plus ($40) has $400, or 10×. The allowance was $15 / $120 until the 29 November check; the page does not mark the increase as a promotion. Five-hour and weekly limits are 20% and 50% of monthly allowance. One first-party Max bug run with 19 verified planted fixes; repeatability is unverified. The endpoint accepted Max, but effort magnitude was not independently measured. Route equivalence is assumed.",
-    "bugHunt": {
-      "id": "GLM-5.3 (max effort, Z.ai API)",
-      "fixed": 19,
-      "extras": 2,
-      "cost_usd": 15.93,
-      "cost_kind": "list",
-      "n_runs": 1,
-      "date": "2026-09-10",
-      "source_effort": "max",
-      "coverage_runs": 1,
-      "bug_hits": {
-        "13": 1,
-        "16": 1,
-        "20": 1,
-        "27": 1,
-        "29": 1,
-        "30": 1,
-        "39": 1,
-        "40": 1,
-        "43": 1,
-        "49": 1,
-        "50": 1,
-        "71": 1,
-        "76": 1,
-        "83": 1,
-        "97": 1,
-        "98": 1,
-        "99": 1,
-        "100": 1,
-        "102": 1
-      }
-    },
-    "engineering": 38,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 31.5523717428719,
-    "aaEngineeringExact": 37.5142949675325,
-    "aaTaskCostExact": 5.009264601719954,
-    "taskPriceFactor": 1
-  },
-  {
-    "id": "go-qwen3-8-max-0902",
-    "model": "Qwen3.8 Max (0902)",
-    "short": "Qwen Max 0902",
-    "provider": "OpenCode Go",
-    "country": "China",
-    "reasoning": "XHigh",
-    "intelligence": 34,
-    "multiplier": 1.5,
-    "benchmarkCost": 10.86,
-    "tasks20": 2.0,
-    "aaSource": "https://artificialanalysis.ai/models/qwen3-8-max",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Qwen3.8 Max (0902). OpenCode Go ($10/month); $15 monthly allowance gives 1.5×, derived rather than measured. Five-hour and weekly limits are 20% and 50% of monthly allowance. AA identifies 0902; the undated Go alias serving that revision is assumed. Bug Hunt uses an undated model, so revision 0902 cannot be matched and bug results remain omitted. Task costs are repriced from AA’s weighted token-cost breakdown to Go rates at identical usage (factor 1.08272082798), then rounded. Equivalent cache behavior is assumed. The AA cache-write rate is inferred as the input rate from complete token/cost accounting. AA’s current effort metadata is XHigh; the undated Bug Hunt model cannot verify that model revision and effort.",
-    "engineering": 39,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 33.6861915246676,
-    "aaEngineeringExact": 39.2961996753247,
-    "aaTaskCostExact": 10.028465334776769,
-    "taskPriceFactor": 1.0827208279785372
-  },
-  {
     "id": "terra-low",
     "model": "GPT-6.1 Terra",
     "short": "Terra 6.1",
@@ -4988,242 +4666,6 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1
   },
   {
-    "id": "go-glm-5-3-flash",
-    "model": "GLM-5.3 Flash",
-    "short": "GLM Flash",
-    "provider": "OpenCode Go",
-    "country": "China",
-    "reasoning": "Max",
-    "intelligence": 28,
-    "multiplier": 6,
-    "benchmarkCost": 0.58,
-    "tasks20": 206.0,
-    "aaSource": "https://artificialanalysis.ai/models/glm-5-3-flash",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GLM-5.3-Flash. OpenCode Go $10/month; $60 monthly model allowance gives 6×, derived rather than measured consumption. Five-hour and weekly limits are 20% and 50% of monthly allowance. Current Go token rates match the AA task-cost price basis; equivalent cache behavior is assumed. Exact model revision, effort behavior and cache equivalence across routes are assumed. AA now explicitly identifies Max; the matching first-party Z.ai Max mean is transferred to Go by assumption. Replication configuration is unverified: the source endpoint reports zero token accounting and no compaction, and runs span CLI builds 2.1.269–2.1.270. Cost is a list-rate estimate, not an API bill.",
-    "engineering": 34,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 27.742995221489,
-    "aaEngineeringExact": 34.4230431277056,
-    "aaTaskCostExact": 0.5833103440014082,
-    "taskPriceFactor": 1,
-    "bugHunt": {
-      "id": "GLM-5.3 Flash (max effort, Z.ai API) - mean of 3",
-      "fixed": 17.7,
-      "extras": 3.3,
-      "cost_usd": 1.03,
-      "cost_kind": "list",
-      "n_runs": 3,
-      "date": "2026-09-15",
-      "coverage_runs": 3,
-      "bug_hits": {
-        "13": 3,
-        "16": 2,
-        "20": 3,
-        "23": 3,
-        "25": 2,
-        "27": 1,
-        "29": 2,
-        "30": 2,
-        "39": 3,
-        "40": 1,
-        "43": 3,
-        "44": 3,
-        "50": 3,
-        "60": 1,
-        "70": 1,
-        "71": 3,
-        "76": 3,
-        "83": 3,
-        "84": 1,
-        "92": 3,
-        "97": 2,
-        "98": 2,
-        "99": 3
-      }
-    }
-  },
-  {
-    "id": "go-glm-5-3-low",
-    "model": "GLM-5.3",
-    "short": "GLM-5.3",
-    "provider": "OpenCode Go",
-    "country": "China",
-    "reasoning": "Low",
-    "intelligence": 23,
-    "multiplier": 20,
-    "benchmarkCost": 1.57,
-    "tasks20": 254.0,
-    "aaSource": "https://artificialanalysis.ai/models/glm-5-3-low",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GLM-5.3 (Low). OpenCode Go $10/month; $200 monthly model allowance gives 20×, derived rather than measured consumption; Go Plus ($40) has $400, or 10×. The allowance was $15 / $120 until the 29 November check; the page does not mark the increase as a promotion. Five-hour and weekly limits are 20% and 50% of monthly allowance. Current Go token rates match the AA task-cost price basis; equivalent cache behavior is assumed. Exact model revision, effort behavior and cache equivalence across routes are assumed. No matching Low-effort Bug Hunt run; tasks only.",
-    "engineering": 28,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 23.1079373025379,
-    "aaEngineeringExact": 28.3489622294372,
-    "aaTaskCostExact": 1.5749301149593384,
-    "taskPriceFactor": 1
-  },
-  {
-    "id": "go-mimo-v2-6-flash",
-    "model": "MiMo-V2.6-Flash",
-    "short": "MiMo Flash",
-    "provider": "OpenCode Go",
-    "country": "China",
-    "reasoning": "Default",
-    "intelligence": 27,
-    "multiplier": 6,
-    "benchmarkCost": 0.13,
-    "tasks20": 924.0,
-    "aaSource": "https://artificialanalysis.ai/models/mimo-v2-6-flash",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for MiMo-V2.6-Flash. OpenCode Go $10/month; $60 monthly model allowance gives 6×, derived rather than measured consumption. Five-hour and weekly limits are 20% and 50% of monthly allowance. Current Go token rates match the AA task-cost price basis; equivalent cache behavior is assumed. Exact model revision, effort behavior and cache equivalence across routes are assumed. The default-effort Bug Hunt mean transfers from the source route to Go by assumption.",
-    "engineering": 31,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 26.8287082454669,
-    "aaEngineeringExact": 31.059441504329,
-    "aaTaskCostExact": 0.12852987084014672,
-    "taskPriceFactor": 1,
-    "bugHunt": {
-      "id": "MiMo-V2.6-Flash - mean of 3",
-      "fixed": 23.3,
-      "extras": 7.3,
-      "cost_usd": 0.49,
-      "cost_kind": "bill",
-      "n_runs": 3,
-      "date": "2026-09-22",
-      "coverage_runs": 3,
-      "bug_hits": {
-        "13": 1,
-        "16": 3,
-        "20": 3,
-        "25": 2,
-        "26": 1,
-        "27": 1,
-        "30": 3,
-        "33": 1,
-        "34": 1,
-        "39": 2,
-        "43": 3,
-        "44": 3,
-        "47": 1,
-        "50": 2,
-        "51": 1,
-        "60": 1,
-        "61": 1,
-        "62": 2,
-        "66": 1,
-        "69": 1,
-        "70": 2,
-        "71": 3,
-        "76": 3,
-        "77": 1,
-        "79": 2,
-        "80": 1,
-        "82": 2,
-        "83": 3,
-        "84": 1,
-        "91": 1,
-        "92": 2,
-        "96": 1,
-        "97": 3,
-        "98": 3,
-        "99": 3,
-        "100": 3,
-        "102": 2
-      }
-    }
-  },
-  {
-    "id": "deepseek-flash-1017-high",
-    "model": "DeepSeek V4.1 Flash 1017",
-    "short": "Flash 1017",
-    "provider": "OpenCode Go",
-    "country": "China",
-    "reasoning": "High",
-    "intelligence": 29,
-    "multiplier": 10,
-    "benchmarkCost": 0.46,
-    "tasks20": 434.0,
-    "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-high",
-    "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for DeepSeek V4.1 Flash 1017 (High). OpenCode Go $10/month; $100 monthly model allowance gives 10×, derived rather than measured consumption. Five-hour and weekly limits are 20% and 50% of monthly allowance. Current Go token rates match the AA task-cost price basis; equivalent cache behavior is assumed. Exact model revision, effort behavior and cache equivalence across routes are assumed. AA tasks use peak rates; the OpenCode Bug Hunt mean uses off-peak rates. Both match the corresponding Go price schedule. Global-region access must be enabled. On 23 November Bug Hunt began showing only each lab's own harness, so the OpenCode means moved to its harness comparison data. The high-effort OpenCode mean there still matches this row.",
-    "engineering": 34,
-    "aaIndexVersion": "5.0.2",
-    "aaIntelligenceExact": 28.7447492550503,
-    "aaEngineeringExact": 34.4269516233766,
-    "aaTaskCostExact": 0.45619449806633267,
-    "taskPriceFactor": 1,
-    "bugHunt": {
-      "id": "DeepSeek V4.1 Flash 1017 (high effort, OpenCode) - mean of 5",
-      "fixed": 36.6,
-      "extras": 25.6,
-      "cost_usd": 0.79,
-      "cost_kind": "bill",
-      "n_runs": 5,
-      "date": "2026-10-19",
-      "coverage_runs": 5,
-      "bug_hits": {
-        "13": 4,
-        "16": 5,
-        "17": 3,
-        "20": 5,
-        "21": 3,
-        "22": 4,
-        "23": 1,
-        "25": 5,
-        "26": 5,
-        "27": 5,
-        "28": 3,
-        "29": 5,
-        "30": 5,
-        "32": 1,
-        "33": 2,
-        "34": 2,
-        "37": 1,
-        "39": 4,
-        "40": 2,
-        "41": 2,
-        "42": 1,
-        "43": 5,
-        "44": 3,
-        "45": 1,
-        "47": 4,
-        "49": 2,
-        "50": 4,
-        "51": 4,
-        "56": 1,
-        "59": 3,
-        "60": 3,
-        "61": 2,
-        "62": 5,
-        "66": 3,
-        "69": 4,
-        "70": 4,
-        "71": 5,
-        "73": 1,
-        "74": 2,
-        "76": 5,
-        "77": 4,
-        "78": 3,
-        "79": 2,
-        "80": 3,
-        "81": 1,
-        "82": 4,
-        "83": 5,
-        "84": 5,
-        "91": 3,
-        "92": 4,
-        "94": 1,
-        "97": 5,
-        "98": 5,
-        "99": 5,
-        "100": 2,
-        "102": 2
-      }
-    }
-  },
-  {
     "id": "sol-6-2-low",
     "model": "GPT-6.2 Sol",
     "short": "Sol 6.2",
@@ -6165,12 +5607,101 @@ td.tasks-cell{white-space:nowrap}
   }
 ]
   </script>
+  <!-- Every current Bug Hunt result with complete per-bug coverage (superseded rows skipped), beyond the runs compared above. They only calibrate bug difficulty. Source: bughunt.productcompass.pm/data/benchmark.json, updated 25 November 2026, plus two OpenCode harness-comparison runs. -->
+  <script id="calibration-evidence" type="application/json">
+[
+{"bugHunt":{"id":"GPT-5.6 Sol (max effort) - mean of 2","n_runs":2,"coverage_runs":2,"bug_hits":{"13":2,"16":2,"17":2,"20":2,"21":1,"22":2,"25":2,"26":1,"27":2,"28":2,"29":2,"30":2,"33":2,"34":2,"35":1,"38":1,"39":2,"40":1,"41":1,"43":2,"44":2,"45":2,"46":2,"47":2,"49":2,"50":2,"53":1,"55":2,"59":1,"60":1,"62":2,"64":1,"65":1,"70":2,"71":2,"76":2,"77":2,"78":1,"80":2,"82":1,"83":2,"84":2,"91":1,"92":2,"93":1,"95":2,"96":1,"97":1,"98":2,"99":2,"100":2,"102":2}}},
+{"bugHunt":{"id":"Fable 5.1 (max effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"22":1,"23":1,"25":1,"26":1,"27":1,"29":1,"30":1,"32":1,"33":1,"34":1,"36":1,"39":1,"40":1,"41":1,"43":1,"45":1,"47":1,"49":1,"50":1,"59":1,"60":1,"61":1,"70":1,"71":1,"76":1,"77":1,"78":1,"80":1,"82":1,"83":1,"84":1,"91":1,"92":1,"95":1,"96":1,"97":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"DeepSeek V4.1 Flash 1017 (max effort, DeepSeek Harness) - mean of 7","n_runs":7,"coverage_runs":7,"bug_hits":{"13":7,"16":7,"17":4,"20":7,"21":6,"22":7,"23":3,"25":7,"26":7,"27":7,"28":6,"29":7,"30":7,"32":2,"33":5,"34":5,"37":1,"38":3,"39":7,"40":5,"41":3,"42":2,"43":7,"44":7,"45":4,"47":5,"49":6,"50":7,"51":4,"52":1,"53":1,"56":1,"59":4,"60":3,"62":7,"66":4,"69":4,"70":7,"71":7,"73":3,"74":3,"76":7,"77":7,"78":4,"79":4,"80":2,"81":4,"82":6,"83":7,"84":7,"91":7,"92":6,"94":4,"95":2,"96":3,"97":7,"98":7,"99":7,"100":5,"102":3}}},
+{"bugHunt":{"id":"Muse Wonder Full 1.0 (max effort, Muse Code, Meta API) - mean of 2","n_runs":2,"coverage_runs":2,"bug_hits":{"13":2,"16":2,"20":2,"21":2,"22":2,"23":2,"25":2,"26":2,"27":2,"28":1,"29":2,"30":2,"32":1,"33":2,"34":2,"36":1,"37":2,"38":2,"39":2,"40":1,"41":2,"43":2,"44":1,"45":2,"47":2,"49":2,"50":2,"51":2,"60":1,"61":2,"62":2,"69":2,"70":2,"71":2,"76":2,"77":2,"82":1,"83":2,"84":2,"92":1,"95":2,"97":2,"98":2,"99":2,"100":2,"102":2}}},
+{"bugHunt":{"id":"Muse Wonder Full 1.0 (xhigh effort, Muse Code, Meta API) - mean of 2","n_runs":2,"coverage_runs":2,"bug_hits":{"13":1,"16":2,"20":2,"21":2,"22":2,"23":1,"25":2,"26":1,"27":2,"30":2,"32":1,"33":2,"34":2,"37":2,"38":2,"39":2,"43":2,"45":2,"46":1,"47":2,"49":2,"50":2,"51":2,"60":1,"61":1,"62":2,"64":1,"66":2,"69":2,"70":2,"71":2,"76":2,"77":2,"79":1,"82":2,"83":2,"84":2,"86":1,"91":1,"92":2,"94":1,"95":2,"96":1,"97":2,"98":2,"99":2,"100":2,"102":2}}},
+{"bugHunt":{"id":"DeepSeek V4.1 Flash 1017 (high effort, DeepSeek Harness) - mean of 5","n_runs":5,"coverage_runs":5,"bug_hits":{"13":4,"16":5,"17":4,"20":5,"21":4,"22":5,"23":1,"25":5,"26":5,"27":5,"28":3,"29":5,"30":5,"32":2,"33":2,"34":2,"39":5,"40":3,"41":3,"43":5,"44":5,"45":2,"47":4,"49":5,"50":5,"51":2,"53":1,"56":1,"59":2,"61":3,"62":5,"65":1,"66":1,"69":2,"70":5,"71":5,"74":2,"76":5,"77":4,"78":2,"79":5,"80":3,"81":3,"82":3,"83":5,"84":4,"87":1,"91":4,"92":5,"94":1,"95":1,"96":1,"97":5,"98":5,"99":5,"100":3,"102":2}}},
+{"bugHunt":{"id":"GPT-5.6 Sol (xhigh effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"17":1,"20":1,"22":1,"25":1,"27":1,"28":1,"29":1,"30":1,"33":1,"34":1,"35":1,"37":1,"39":1,"43":1,"44":1,"45":1,"46":1,"47":1,"49":1,"50":1,"53":1,"55":1,"60":1,"62":1,"64":1,"71":1,"76":1,"77":1,"80":1,"83":1,"84":1,"92":1,"97":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Kimi K3.1 Pro (max effort, Moonshot API) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"13":3,"16":3,"20":3,"21":1,"22":3,"23":1,"25":3,"26":2,"27":3,"28":2,"29":2,"30":3,"33":2,"34":2,"39":3,"40":3,"41":3,"43":3,"44":3,"45":3,"46":1,"47":2,"49":3,"50":3,"51":2,"59":1,"60":2,"62":3,"69":2,"71":3,"76":3,"77":3,"78":1,"79":1,"80":1,"81":1,"83":3,"84":3,"91":2,"92":2,"96":1,"97":3,"98":3,"99":3,"100":2,"102":3}}},
+{"bugHunt":{"id":"Gemini 4 Argon (low effort, Antigravity CLI) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"13":3,"16":3,"20":3,"21":1,"22":3,"23":3,"26":3,"27":1,"30":3,"33":3,"34":3,"39":3,"43":3,"45":3,"47":3,"49":1,"50":3,"51":1,"59":2,"60":3,"61":1,"62":3,"64":1,"69":1,"70":3,"71":1,"76":3,"77":3,"78":2,"79":1,"82":3,"83":3,"84":3,"87":1,"91":1,"92":3,"93":3,"94":3,"96":1,"97":3,"98":3,"99":3,"100":3,"102":3}}},
+{"bugHunt":{"id":"DeepSeek V4.1 Flash 1017 (low effort, DeepSeek Harness) - mean of 5","n_runs":5,"coverage_runs":5,"bug_hits":{"13":5,"16":5,"17":2,"20":5,"21":3,"22":4,"23":2,"25":4,"26":5,"27":4,"28":4,"29":5,"30":5,"32":1,"33":3,"34":3,"37":1,"39":5,"40":3,"41":2,"42":1,"43":5,"44":4,"45":1,"47":4,"49":3,"50":5,"59":1,"60":3,"61":1,"62":5,"66":1,"70":5,"71":5,"74":3,"76":5,"77":5,"78":1,"79":2,"80":2,"82":4,"83":5,"84":5,"91":3,"92":5,"94":1,"97":5,"98":5,"99":5,"100":2,"102":1}}},
+{"bugHunt":{"id":"GPT-5.6 Sol (re-run Jul 31)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"21":1,"22":1,"25":1,"29":1,"30":1,"33":1,"34":1,"39":1,"44":1,"45":1,"46":1,"47":1,"49":1,"50":1,"62":1,"66":1,"70":1,"76":1,"77":1,"80":1,"81":1,"82":1,"83":1,"84":1,"92":1,"95":1,"96":1,"97":1,"98":1,"99":1,"102":1}}},
+{"bugHunt":{"id":"Fable 5.1","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"22":1,"27":1,"28":1,"29":1,"30":1,"33":1,"34":1,"36":1,"39":1,"41":1,"43":1,"45":1,"47":1,"49":1,"50":1,"60":1,"70":1,"71":1,"76":1,"77":1,"82":1,"83":1,"84":1,"91":1,"92":1,"97":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"GPT-5.6 Terra (max effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"22":1,"25":1,"28":1,"29":1,"30":1,"33":1,"34":1,"35":1,"37":1,"39":1,"40":1,"43":1,"44":1,"45":1,"46":1,"47":1,"49":1,"50":1,"62":1,"71":1,"76":1,"77":1,"80":1,"83":1,"84":1,"92":1,"97":1,"98":1,"99":1,"102":1}}},
+{"bugHunt":{"id":"GPT-5.6 Luna (max effort) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"2":1,"13":3,"16":3,"17":2,"20":3,"21":1,"22":3,"25":3,"27":1,"29":3,"30":3,"33":3,"34":3,"37":3,"39":1,"40":2,"41":2,"42":1,"43":3,"44":3,"45":1,"46":2,"47":3,"49":3,"50":1,"62":3,"70":2,"71":2,"76":3,"77":3,"80":2,"83":3,"84":3,"91":1,"92":3,"97":2,"98":3,"99":3,"100":3,"102":1}}},
+{"bugHunt":{"id":"Union Alpha (stealth; free) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"13":3,"16":3,"20":3,"21":1,"22":2,"23":1,"25":3,"29":3,"30":3,"33":3,"34":3,"35":1,"36":2,"37":2,"39":3,"40":3,"41":3,"43":2,"44":3,"45":1,"47":3,"49":3,"50":3,"68":1,"70":2,"74":1,"76":2,"77":3,"78":2,"79":1,"80":2,"82":2,"83":3,"84":3,"91":1,"92":2,"96":1,"98":1,"99":2,"100":3,"102":3}}},
+{"bugHunt":{"id":"GPT-6 Sol (max effort) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"6":1,"13":3,"16":3,"20":3,"21":2,"22":1,"25":3,"27":2,"28":1,"29":3,"30":3,"33":3,"34":3,"37":2,"39":3,"40":3,"43":2,"44":2,"45":3,"47":3,"49":3,"50":3,"61":2,"62":3,"71":3,"76":3,"77":3,"82":1,"83":3,"84":3,"98":3,"99":3,"100":3,"102":3}}},
+{"bugHunt":{"id":"GPT-5.6 Sol (medium effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"22":1,"25":1,"29":1,"30":1,"33":1,"34":1,"39":1,"41":1,"44":1,"45":1,"46":1,"47":1,"49":1,"50":1,"59":1,"62":1,"76":1,"78":1,"80":1,"83":1,"84":1,"92":1,"97":1,"98":1,"99":1,"102":1}}},
+{"bugHunt":{"id":"Fable 5.1 (low effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"22":1,"28":1,"29":1,"30":1,"33":1,"34":1,"37":1,"39":1,"41":1,"43":1,"47":1,"49":1,"50":1,"60":1,"62":1,"71":1,"76":1,"77":1,"82":1,"83":1,"84":1,"97":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Fable 5.1 (xhigh effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"21":1,"22":1,"27":1,"29":1,"30":1,"33":1,"34":1,"39":1,"43":1,"45":1,"47":1,"49":1,"50":1,"62":1,"70":1,"71":1,"76":1,"82":1,"83":1,"84":1,"92":1,"97":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Fable 5 (max effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"22":1,"25":1,"28":1,"29":1,"30":1,"39":1,"41":1,"43":1,"44":1,"45":1,"47":1,"49":1,"50":1,"60":1,"62":1,"71":1,"76":1,"77":1,"82":1,"83":1,"84":1,"92":1,"97":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Grok 4.6 (xhigh) seq - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"13":2,"16":3,"20":3,"21":1,"22":2,"23":2,"25":1,"29":3,"30":3,"33":2,"34":2,"37":1,"39":1,"40":2,"41":1,"43":3,"44":1,"45":2,"47":3,"49":3,"50":3,"52":1,"60":3,"62":3,"66":1,"70":1,"71":3,"74":1,"76":3,"77":2,"82":1,"83":3,"84":3,"89":1,"91":1,"92":3,"98":3,"99":3,"100":3,"102":3}}},
+{"bugHunt":{"id":"GLM-5.4 (max effort, Z.ai API)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"22":1,"25":1,"26":1,"27":1,"29":1,"30":1,"39":1,"40":1,"43":1,"44":1,"49":1,"50":1,"60":1,"62":1,"70":1,"71":1,"76":1,"77":1,"83":1,"84":1,"97":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Opus 5 (max effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"21":1,"22":1,"25":1,"27":1,"29":1,"30":1,"33":1,"34":1,"39":1,"43":1,"45":1,"47":1,"49":1,"60":1,"70":1,"71":1,"76":1,"82":1,"83":1,"84":1,"91":1,"92":1,"97":1,"98":1,"99":1}}},
+{"bugHunt":{"id":"Grok 4.7 (medium) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"13":3,"16":3,"20":3,"21":1,"22":3,"25":3,"27":1,"28":1,"29":2,"30":3,"33":1,"34":1,"37":3,"38":1,"39":1,"43":3,"45":3,"47":3,"49":3,"50":2,"56":1,"57":1,"60":3,"62":3,"71":3,"76":3,"78":1,"82":1,"83":3,"84":3,"87":1,"92":2,"97":1,"98":2,"99":3,"100":3,"102":2}}},
+{"bugHunt":{"id":"Qwen3.8-Flash (max effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"21":1,"22":1,"25":1,"26":1,"27":1,"29":1,"30":1,"39":1,"40":1,"43":1,"47":1,"50":1,"60":1,"62":1,"76":1,"77":1,"83":1,"84":1,"91":1,"92":1,"97":1,"98":1,"99":1}}},
+{"bugHunt":{"id":"Opus 5 (xhigh effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"21":1,"22":1,"25":1,"27":1,"29":1,"30":1,"33":1,"34":1,"39":1,"43":1,"45":1,"49":1,"50":1,"61":1,"70":1,"71":1,"76":1,"83":1,"84":1,"92":1,"97":1,"98":1,"99":1}}},
+{"bugHunt":{"id":"Qwen3.8-Max (max effort, Alibaba API) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"13":3,"16":1,"20":3,"22":1,"25":3,"26":3,"27":3,"28":1,"29":3,"30":3,"32":1,"39":2,"40":2,"41":1,"43":3,"44":2,"45":2,"47":3,"49":3,"50":3,"59":1,"60":3,"61":1,"62":2,"71":3,"76":3,"78":1,"79":1,"83":3,"84":2,"92":1,"97":3,"99":3,"100":1,"102":3}}},
+{"bugHunt":{"id":"GPT-6 Sol (xhigh effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"17":1,"20":1,"22":1,"25":1,"29":1,"30":1,"41":1,"45":1,"47":1,"49":1,"62":1,"71":1,"76":1,"77":1,"80":1,"82":1,"83":1,"84":1,"92":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Opus 5 (medium effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"21":1,"22":1,"27":1,"30":1,"33":1,"34":1,"39":1,"43":1,"45":1,"47":1,"50":1,"57":1,"60":1,"71":1,"76":1,"82":1,"83":1,"84":1,"92":1,"97":1,"99":1,"100":1}}},
+{"bugHunt":{"id":"Fable 5","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"20":1,"21":1,"22":1,"25":1,"27":1,"39":1,"43":1,"45":1,"47":1,"49":1,"50":1,"60":1,"62":1,"71":1,"76":1,"77":1,"82":1,"83":1,"92":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"MiMo-V2.6-Flash - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"13":1,"16":3,"20":3,"25":2,"26":1,"27":1,"30":3,"33":1,"34":1,"39":2,"43":3,"44":3,"47":1,"50":2,"51":1,"60":1,"61":1,"62":2,"66":1,"69":1,"70":2,"71":3,"76":3,"77":1,"79":2,"80":1,"82":2,"83":3,"84":1,"91":1,"92":2,"96":1,"97":3,"98":3,"99":3,"100":3,"102":2}}},
+{"bugHunt":{"id":"Qwen3.8-Flash (low effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"20":1,"22":1,"23":1,"25":1,"26":1,"27":1,"29":1,"30":1,"40":1,"43":1,"49":1,"50":1,"60":1,"71":1,"76":1,"83":1,"84":1,"91":1,"95":1,"97":1,"98":1,"99":1}}},
+{"bugHunt":{"id":"GPT-5.6 Luna (xhigh effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"17":1,"20":1,"22":1,"25":1,"29":1,"30":1,"35":1,"40":1,"43":1,"46":1,"47":1,"49":1,"70":1,"71":1,"76":1,"77":1,"83":1,"84":1,"92":1,"98":1,"99":1,"102":1}}},
+{"bugHunt":{"id":"Grok 4.6 (high)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"30":1,"33":1,"34":1,"43":1,"47":1,"49":1,"50":1,"60":1,"62":1,"76":1,"77":1,"82":1,"83":1,"84":1,"92":1,"95":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"MiMo-V2.6-Pro - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"13":2,"16":1,"20":3,"21":2,"22":1,"23":1,"25":3,"26":1,"27":1,"30":3,"32":2,"33":3,"34":3,"39":2,"40":1,"43":3,"45":2,"47":2,"49":3,"50":2,"60":2,"62":1,"70":3,"71":3,"76":3,"77":1,"79":1,"83":3,"84":1,"92":3,"99":3,"100":3}}},
+{"bugHunt":{"id":"Grok 4.6 (medium) seq","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"30":1,"33":1,"34":1,"39":1,"43":1,"45":1,"47":1,"49":1,"50":1,"60":1,"62":1,"76":1,"83":1,"84":1,"92":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Gemini 3.7 Flash (high)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"28":1,"30":1,"33":1,"34":1,"43":1,"45":1,"47":1,"50":1,"51":1,"60":1,"62":1,"66":1,"69":1,"71":1,"76":1,"82":1,"84":1,"97":1,"99":1,"100":1}}},
+{"bugHunt":{"id":"DeepSeek V4.1 Flash (max effort) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"13":2,"16":1,"20":2,"21":1,"22":1,"23":2,"25":2,"27":3,"28":2,"29":3,"30":3,"33":2,"34":1,"39":2,"41":1,"43":3,"44":1,"45":2,"47":1,"49":1,"50":3,"57":1,"60":1,"70":3,"71":2,"76":3,"83":3,"84":1,"92":3,"97":2,"98":3,"99":3,"100":1}}},
+{"bugHunt":{"id":"Fable 5.1 (medium effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"30":1,"36":1,"39":1,"43":1,"45":1,"47":1,"60":1,"70":1,"71":1,"76":1,"80":1,"82":1,"83":1,"84":1,"92":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Kimi K3","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"25":1,"30":1,"43":1,"49":1,"50":1,"51":1,"60":1,"62":1,"69":1,"71":1,"76":1,"77":1,"83":1,"84":1,"91":1,"92":1,"97":1,"98":1,"99":1,"102":1}}},
+{"bugHunt":{"id":"Opus 5","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"21":1,"22":1,"27":1,"30":1,"33":1,"34":1,"39":1,"43":1,"45":1,"47":1,"50":1,"60":1,"70":1,"71":1,"76":1,"83":1,"92":1,"98":1,"99":1}}},
+{"bugHunt":{"id":"Muse Spark 1.3 (xhigh effort, Muse Code, Meta API) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"16":3,"20":3,"22":1,"25":3,"29":1,"30":3,"33":2,"34":2,"39":2,"43":1,"44":1,"45":2,"47":2,"49":2,"50":3,"51":1,"60":2,"62":1,"69":1,"71":3,"76":3,"77":2,"83":3,"84":2,"92":2,"97":2,"98":2,"99":3,"100":2,"102":1}}},
+{"bugHunt":{"id":"GPT-6 Sol (high effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"17":1,"20":1,"25":1,"29":1,"30":1,"33":1,"34":1,"39":1,"45":1,"47":1,"49":1,"50":1,"61":1,"77":1,"82":1,"83":1,"84":1,"99":1,"100":1}}},
+{"bugHunt":{"id":"GPT-5.6 Terra (xhigh effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"25":1,"30":1,"33":1,"34":1,"35":1,"43":1,"44":1,"47":1,"62":1,"71":1,"76":1,"77":1,"83":1,"84":1,"97":1,"98":1,"99":1,"102":1}}},
+{"bugHunt":{"id":"DeepSeek V4.1 Flash (high effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"22":1,"29":1,"30":1,"39":1,"40":1,"43":1,"50":1,"60":1,"70":1,"71":1,"76":1,"83":1,"92":1,"97":1,"98":1,"99":1}}},
+{"bugHunt":{"id":"GLM-5.3 (max effort, Z.ai API)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"27":1,"29":1,"30":1,"39":1,"40":1,"43":1,"49":1,"50":1,"71":1,"76":1,"83":1,"97":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Muse Spark 1.3 (high effort, Muse Code, Meta API) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"16":3,"20":3,"21":1,"22":3,"25":3,"28":1,"30":3,"33":2,"34":2,"39":1,"43":2,"44":1,"45":1,"47":2,"49":1,"50":1,"60":2,"62":1,"71":2,"76":2,"77":1,"82":1,"83":2,"84":2,"92":3,"97":1,"98":2,"99":3,"100":1,"102":3}}},
+{"bugHunt":{"id":"MiMo-V2.6-Pro (first-party)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"25":1,"26":1,"27":1,"28":1,"29":1,"30":1,"43":1,"47":1,"49":1,"50":1,"60":1,"62":1,"71":1,"76":1,"99":1,"100":1}}},
+{"bugHunt":{"id":"Hy4 Preview","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"26":1,"27":1,"29":1,"43":1,"44":1,"45":1,"50":1,"60":1,"70":1,"71":1,"76":1,"83":1,"92":1,"98":1,"99":1}}},
+{"bugHunt":{"id":"GPT-5.6 Terra (high effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"17":1,"20":1,"29":1,"30":1,"43":1,"47":1,"49":1,"50":1,"62":1,"76":1,"77":1,"83":1,"92":1,"98":1,"99":1,"102":1}}},
+{"bugHunt":{"id":"Gemini 3.8 Flash - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"13":1,"16":3,"20":3,"27":1,"30":3,"33":3,"34":3,"45":3,"47":3,"50":1,"60":3,"62":1,"71":2,"76":3,"80":1,"82":1,"83":3,"84":3,"92":3,"97":3,"98":1,"99":3,"100":2,"102":1}}},
+{"bugHunt":{"id":"GLM-5.3 Flash (max effort, Z.ai API) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"13":3,"16":2,"20":3,"23":3,"25":2,"27":1,"29":2,"30":2,"39":3,"40":1,"43":3,"44":3,"50":3,"60":1,"70":1,"71":3,"76":3,"83":3,"84":1,"92":3,"97":2,"98":2,"99":3}}},
+{"bugHunt":{"id":"Grok 4.5 (re-run Aug 6)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"30":1,"37":1,"43":1,"47":1,"49":1,"50":1,"62":1,"76":1,"77":1,"83":1,"84":1,"95":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Muse Spark 1.2 (xhigh, Meta API)","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"25":1,"30":1,"41":1,"43":1,"45":1,"62":1,"71":1,"76":1,"77":1,"83":1,"84":1,"92":1,"97":1,"98":1,"99":1,"102":1}}},
+{"bugHunt":{"id":"Ox Alpha (stealth; free)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"22":1,"25":1,"27":1,"32":1,"39":1,"43":1,"50":1,"71":1,"76":1,"83":1,"84":1,"92":1,"97":1,"99":1}}},
+{"bugHunt":{"id":"GLM-5.3 Flash (high effort, Z.ai API)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"21":1,"25":1,"27":1,"28":1,"30":1,"39":1,"43":1,"50":1,"60":1,"66":1,"71":1,"76":1,"83":1,"99":1}}},
+{"bugHunt":{"id":"DeepSeek V4-Pro (max effort, DeepSeek API)","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"23":1,"25":1,"27":1,"29":1,"30":1,"39":1,"43":1,"71":1,"76":1,"83":1,"84":1,"92":1,"97":1,"98":1,"99":1}}},
+{"bugHunt":{"id":"Gemini 3.7 Flash seq","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"30":1,"43":1,"45":1,"47":1,"50":1,"60":1,"71":1,"76":1,"82":1,"83":1,"92":1,"97":1,"98":1,"99":1,"102":1}}},
+{"bugHunt":{"id":"GPT-5.6 Terra (medium effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"28":1,"30":1,"39":1,"47":1,"71":1,"76":1,"77":1,"82":1,"84":1,"97":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Grok 4.6 (low)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"20":1,"30":1,"33":1,"34":1,"47":1,"49":1,"50":1,"76":1,"83":1,"84":1,"92":1,"99":1,"100":1}}},
+{"bugHunt":{"id":"Qwen3.8-27B (xhigh effort, Alibaba API) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"16":2,"20":3,"27":1,"30":3,"32":1,"39":2,"43":3,"44":1,"45":1,"47":1,"49":1,"50":3,"60":3,"61":1,"62":1,"71":3,"76":3,"83":3,"84":1,"92":1,"97":2,"98":2,"99":3}}},
+{"bugHunt":{"id":"Mistral Large 4 - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"16":1,"20":2,"25":2,"26":1,"27":1,"29":2,"30":1,"39":2,"40":1,"43":2,"47":2,"49":1,"50":3,"60":2,"62":2,"71":3,"76":3,"83":3,"92":1,"97":3,"98":3,"99":3,"102":1}}},
+{"bugHunt":{"id":"Opus 4.8 (max effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"26":1,"30":1,"44":1,"45":1,"47":1,"49":1,"50":1,"60":1,"71":1,"76":1,"77":1,"92":1,"99":1}}},
+{"bugHunt":{"id":"DeepSeek V4-Flash 0731","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"20":1,"25":1,"30":1,"39":1,"43":1,"50":1,"67":1,"71":1,"76":1,"83":1,"92":1,"97":1,"99":1}}},
+{"bugHunt":{"id":"GPT-6 Sol (medium effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"13":1,"16":1,"30":1,"47":1,"49":1,"50":1,"77":1,"82":1,"83":1,"84":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"GPT-5.6 Luna (high effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"17":1,"20":1,"30":1,"43":1,"47":1,"49":1,"62":1,"76":1,"77":1,"83":1,"84":1,"99":1}}},
+{"bugHunt":{"id":"GLM-5.3 Flash","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"26":1,"27":1,"30":1,"39":1,"43":1,"50":1,"71":1,"76":1,"83":1,"97":1,"99":1,"102":1}}},
+{"bugHunt":{"id":"DeepSeek V4-Pro (high effort, DeepSeek API)","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"25":1,"30":1,"43":1,"50":1,"60":1,"71":1,"76":1,"83":1,"84":1,"97":1,"98":1,"99":1}}},
+{"bugHunt":{"id":"Muse Spark 1.3 (medium effort, Muse Code, Meta API) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"16":1,"20":3,"22":2,"25":1,"27":1,"30":3,"39":1,"43":2,"45":2,"47":2,"49":1,"50":1,"56":1,"60":2,"67":1,"71":1,"76":3,"77":2,"97":1,"98":1,"99":2,"100":2,"102":3}}},
+{"bugHunt":{"id":"Qwen3.8-27B 8-bit (OpenRouter/Parasail) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"16":1,"20":2,"25":1,"30":2,"39":1,"41":1,"43":2,"45":1,"50":2,"60":1,"62":1,"71":3,"76":3,"83":3,"92":1,"97":1,"98":3,"99":3}}},
+{"bugHunt":{"id":"Muse Spark 1.3 (low effort, Muse Code, Meta API) - mean of 3","n_runs":3,"coverage_runs":3,"bug_hits":{"16":2,"20":3,"22":1,"25":1,"30":3,"39":1,"43":1,"44":1,"45":2,"60":1,"62":1,"76":1,"77":2,"83":1,"84":2,"95":1,"97":1,"98":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"GPT-5.6 Luna (medium effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"22":1,"30":1,"37":1,"43":1,"76":1,"77":1,"83":1,"99":1}}},
+{"bugHunt":{"id":"GLM-5.3 Flash (low effort, Z.ai API)","n_runs":1,"coverage_runs":1,"bug_hits":{"16":1,"20":1,"25":1,"27":1,"29":1,"39":1,"43":1,"71":1,"84":1}}},
+{"bugHunt":{"id":"Sonnet 5","n_runs":1,"coverage_runs":1,"bug_hits":{"22":1,"66":1,"70":1,"71":1,"76":1,"77":1,"83":1,"97":1,"99":1}}},
+{"bugHunt":{"id":"Sonnet 5 (max effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"33":1,"34":1,"43":1,"76":1,"83":1,"92":1,"97":1,"99":1,"100":1}}},
+{"bugHunt":{"id":"Opus 4.8","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"30":1,"50":1,"60":1,"71":1,"76":1,"83":1,"92":1,"99":1}}},
+{"bugHunt":{"id":"GPT-6 Sol (low effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"30":1,"45":1,"76":1,"83":1,"99":1}}},
+{"bugHunt":{"id":"GPT-5.6 Luna (low effort)","n_runs":1,"coverage_runs":1,"bug_hits":{"76":1,"77":1,"83":1,"99":1}}},
+{"bugHunt":{"id":"Gemma 4 31B (OpenRouter/Crusoe)","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"99":1,"100":1,"102":1}}},
+{"bugHunt":{"id":"Gemma 4 31B 4-bit (OpenRouter/CoreWeave)","n_runs":1,"coverage_runs":1,"bug_hits":{"20":1,"83":1,"100":1}}},
+{"bugHunt":{"id":"Haiku 4.5 - mean of 2","n_runs":2,"coverage_runs":2,"bug_hits":{"30":1,"83":1,"99":1}}},
+{"bugHunt":{"id":"DeepSeek V4.1 Flash 1017 (max effort, OpenCode) - mean of 5","n_runs":5,"coverage_runs":5,"bug_hits":{"13":5,"16":5,"17":1,"20":5,"21":2,"22":4,"23":1,"25":5,"26":2,"27":3,"28":4,"29":5,"30":5,"32":2,"33":3,"34":3,"37":1,"39":5,"40":3,"41":2,"43":5,"44":5,"45":3,"46":1,"47":3,"49":3,"50":5,"51":1,"55":1,"56":1,"59":4,"60":2,"61":1,"62":5,"66":1,"69":1,"70":5,"71":5,"76":5,"77":4,"78":4,"79":4,"80":3,"81":2,"82":5,"83":5,"84":5,"87":2,"91":4,"92":5,"95":1,"96":3,"97":5,"98":5,"99":5,"100":2,"102":1}}},
+{"bugHunt":{"id":"DeepSeek V4.1 Flash 1017 (high effort, OpenCode) - mean of 5","n_runs":5,"coverage_runs":5,"bug_hits":{"13":4,"16":5,"17":3,"20":5,"21":3,"22":4,"23":1,"25":5,"26":5,"27":5,"28":3,"29":5,"30":5,"32":1,"33":2,"34":2,"37":1,"39":4,"40":2,"41":2,"42":1,"43":5,"44":3,"45":1,"47":4,"49":2,"50":4,"51":4,"56":1,"59":3,"60":3,"61":2,"62":5,"66":3,"69":4,"70":4,"71":5,"73":1,"74":2,"76":5,"77":4,"78":3,"79":2,"80":3,"81":1,"82":4,"83":5,"84":5,"91":3,"92":4,"94":1,"97":5,"98":5,"99":5,"100":2,"102":2}}}
+]
+  </script>
   <script id="report-code">
     'use strict';
     const models = JSON.parse(document.getElementById('comparison-data').textContent);
-    const colors = {Claude:'#bba7ff',ChatGPT:'#69dbc2','X Subscription':'#f3b87b','Muse Standard':'#82b5ff','Muse Contributor':'#ef99c7',Kimi:'#ff8f80','OpenCode Go':'#a9dc76',Antigravity:'#85c9ff'};
+    const calibrationEvidence = JSON.parse(document.getElementById('calibration-evidence').textContent);
+    const colors = {Claude:'#bba7ff',ChatGPT:'#69dbc2','X Subscription':'#f3b87b','Muse Standard':'#82b5ff','Muse Contributor':'#ef99c7',Antigravity:'#85c9ff'};
     // Marker shapes repeat subscription identity, so similar hues never carry it alone.
-    const shapes = {Claude:'circle',ChatGPT:'diamond','X Subscription':'square','Muse Standard':'triangle','Muse Contributor':'down',Kimi:'star','OpenCode Go':'plus',Antigravity:'hexagon'};
+    const shapes = {Claude:'circle',ChatGPT:'diamond','X Subscription':'square','Muse Standard':'triangle','Muse Contributor':'down',Antigravity:'hexagon'};
     const legendNames = {'X Subscription':'X Subscription / Cursor'};
     const polygon = points => 'M' + points.map(([px,py]) => px + ' ' + py).join('L') + 'Z';
     const markerPath = (shape,x,y,r) => shape === 'hexagon' ? polygon([[0,-1.2],[1.04,-.6],[1.04,.6],[0,1.2],[-1.04,.6],[-1.04,-.6]].map(([dx,dy]) => [x + dx * r,y + dy * r])) : shape === 'star' ? polygon(Array.from({length:10},(_,i) => {const radius = (i % 2 ? .62 : 1.45) * r, angle = Math.PI * i / 5 - Math.PI / 2;return [x + radius * Math.cos(angle),y + .08 * r + radius * Math.sin(angle)];})) : shape === 'plus' ? polygon([[-.42,-1.2],[.42,-1.2],[.42,-.42],[1.2,-.42],[1.2,.42],[.42,.42],[.42,1.2],[-.42,1.2],[-.42,.42],[-1.2,.42],[-1.2,-.42],[-.42,-.42]].map(([dx,dy]) => [x + dx * r,y + dy * r])) : shape === 'square' ? 'M' + (x - .86 * r) + ' ' + (y - .86 * r) + 'h' + 1.72 * r + 'v' + 1.72 * r + 'h' + -1.72 * r + 'Z' : shape === 'diamond' ? 'M' + x + ' ' + (y - 1.2 * r) + 'L' + (x + 1.2 * r) + ' ' + y + 'L' + x + ' ' + (y + 1.2 * r) + 'L' + (x - 1.2 * r) + ' ' + y + 'Z' : shape === 'triangle' || shape === 'down' ? (d => 'M' + x + ' ' + (y - d * 1.3 * r) + 'L' + (x + 1.2 * r) + ' ' + (y + d * .75 * r) + 'L' + (x - 1.2 * r) + ' ' + (y + d * .75 * r) + 'Z')(shape === 'down' ? -1 : 1) : 'M' + (x - r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0Z';
@@ -6180,9 +5711,10 @@ td.tasks-cell{white-space:nowrap}
     const controls = Object.fromEntries(['search','floor','budget','penalty','include-extras','frontier-only','early-resets','metric','intelligence-basis'].map(id => [id,document.getElementById(id)]));
     const intelligenceScore = (model,basis = controls['intelligence-basis'].value) => model[basis];
     const basisLabel = () => controls['intelligence-basis'].value === 'engineering' ? 'Engineering Intelligence' : 'General Intelligence';
+    const scoreName = () => controls['intelligence-basis'].value === 'engineering' ? 'Engineering' : 'General';
     const chart = document.getElementById('chart');
     const rows = document.getElementById('rows');
-    let selected = null, pinned = false, sortKey = 'tasks20', sortDirection = -1, budget = 'best', penaltyStrength = 0, eligible = [], frontier = [], shown = [], labelObstacles = [];
+    let selected = null, pinned = false, expanded = null, tierQueries = [], planFilter = null, restoredByUnpin = 0, sortKey = 'tasks20', sortDirection = -1, budget = 'best', penaltyStrength = 0, eligible = [], frontier = [], shown = [], labelObstacles = [];
     const effortOrder = ['Default','Low','Medium','High','XHigh','Max'];
     const matchesSearch = (model,query) => ['us','usa'].includes(query) ? model.country === 'United States' : (model.model + ' ' + model.reasoning + ' ' + model.provider + ' ' + model.country + (model.provider === 'X Subscription' ? ' Cursor xAI' : '')).toLowerCase().includes(query);
     const number = value => new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(value);
@@ -6191,7 +5723,7 @@ td.tasks-cell{white-space:nowrap}
     const hasBugCoverage = model => model.bugHunt?.n_runs >= 1 && model.bugHunt.coverage_runs === model.bugHunt.n_runs;
     const fixRate = (model,id) => (model.bugHunt.bug_hits[id] ?? 0) / model.bugHunt.n_runs;
     const bugIds = Array.from({length:105},(_,i) => String(i + 1));
-    const bugCalibration = (() => {const evidence = [...new Map(models.filter(hasBugCoverage).map(model => [model.bugHunt.id,model])).values()];const fieldRates = Object.fromEntries(bugIds.map(id => [id,evidence.reduce((sum,model) => sum + fixRate(model,id),0) / evidence.length]));return {evidenceSets:evidence.length,fieldRates,weights:Object.fromEntries(bugIds.map(id => [id,1 - fieldRates[id]])),missWeights:fieldRates};})();
+    const bugCalibration = (() => {const evidence = [...new Map([...models,...calibrationEvidence].filter(hasBugCoverage).map(model => [model.bugHunt.id,model])).values()];const fieldRates = Object.fromEntries(bugIds.map(id => [id,evidence.reduce((sum,model) => sum + fixRate(model,id),0) / evidence.length]));return {evidenceSets:evidence.length,fieldRates,weights:Object.fromEntries(bugIds.map(id => [id,1 - fieldRates[id]])),missWeights:fieldRates};})();
     const calibration = () => bugCalibration;
     const bugCredit = model => hasBugCoverage(model) ? bugIds.reduce((sum,id) => sum + fixRate(model,id) * bugCalibration.weights[id],0) : null;
     const bugPenalty = model => hasBugCoverage(model) ? penaltyStrength * bugIds.reduce((sum,id) => sum + (1 - fixRate(model,id)) * bugCalibration.missWeights[id],0) : null;
@@ -6200,13 +5732,26 @@ td.tasks-cell{white-space:nowrap}
     const fixLabel = () => countExtras() ? 'bug fixed' : 'planted bug fixed';
     const totalFixes = model => model.bugHunt.fixed + (countExtras() ? model.bugHunt.extras : 0);
     const resetCostFactor = model => controls['early-resets'].checked && model.provider === 'ChatGPT' ? 3 / 7 : 1;
-    const subscriptionTiers = {Claude:[{price:20,name:'Pro',factor:1,excludedModels:['Claude Fable 5.2']},{price:100,name:'Max $100',factor:1},{price:200,name:'Ultra',factor:1}],Kimi:[{price:19,name:'Plus',factor:1},{price:39,name:'Pro',factor:2*19/39},{price:99,name:'Max',factor:5*19/99},{price:199,name:'Ultra',factor:10*19/199}],Antigravity:[{price:4.99,name:'Plus (interpolated)',factor:1,excludedModels:['Gemini 4 Neon','Gemini 4 Carbon','Gemini 4 Argon']},{price:19.99,name:'Pro',factor:1},{price:99.99,name:'Ultra 5x',factor:1},{price:199.99,name:'Ultra 20x (interpolated)',factor:2}],'X Subscription':[{price:8,name:'Plus (provisional)',factor:1,reasoning:['Medium']},{price:30,name:'Premium (provisional)',factor:16/15},{price:100,name:'Super (provisional)',factor:1.2},{price:200,name:'Ultra (provisional)',factor:2}],'OpenCode Go':[{price:10,name:'Go',factor:1},{price:40,name:'Go Plus',modelFactors:{'deepseek-flash-1017-max':.5,'deepseek-flash-1017-high':.5,'go-glm-5-3-max':.5,'go-glm-5-3-low':.5,'go-glm-5-3-flash':.75,'go-mimo-v2-6-flash':.5}}],ChatGPT:[{price:20,name:'Plus',factor:.5},{price:100,name:'Pro $100',factor:1},{price:200,name:'Pro $200',factor:1},{price:500,name:'Pro $500',factor:1}],'Muse Standard':[{price:5,name:'Everyday',multiplier:5.6},{price:15,name:'High Usage',multiplier:9.3},{price:50,name:'Power Usage',multiplier:11.1},{price:200,name:'Maximum',multiplier:11.1}],'Muse Contributor':[{price:5,name:'Everyday',multiplier:68.4},{price:15,name:'High Usage',multiplier:114},{price:50,name:'Power Usage',multiplier:137},{price:200,name:'Maximum',multiplier:137}]};
+    const subscriptionTiers = {Claude:[{price:20,name:'Pro',factor:1,excludedModels:['Claude Fable 5.2']},{price:100,name:'Max $100',factor:1},{price:200,name:'Ultra',factor:1}],Antigravity:[{price:4.99,name:'Plus (interpolated)',factor:1,excludedModels:['Gemini 4 Neon','Gemini 4 Carbon','Gemini 4 Argon']},{price:19.99,name:'Pro',factor:1},{price:99.99,name:'Ultra 5x',factor:1},{price:199.99,name:'Ultra 20x (interpolated)',factor:2}],'X Subscription':[{price:8,name:'Plus (provisional)',factor:1,reasoning:['Medium']},{price:30,name:'Premium (provisional)',factor:16/15},{price:100,name:'Super (provisional)',factor:1.2},{price:200,name:'Ultra (provisional)',factor:2}],ChatGPT:[{price:20,name:'Plus',factor:.5},{price:100,name:'Pro $100',factor:1},{price:200,name:'Pro $200',factor:1},{price:500,name:'Pro $500',factor:1}],'Muse Standard':[{price:5,name:'Everyday',multiplier:5.6},{price:15,name:'High Usage',multiplier:9.3},{price:50,name:'Power Usage',multiplier:11.1},{price:200,name:'Maximum',multiplier:11.1}],'Muse Contributor':[{price:5,name:'Everyday',multiplier:68.4},{price:15,name:'High Usage',multiplier:114},{price:50,name:'Power Usage',multiplier:137},{price:200,name:'Maximum',multiplier:137}]};
     const costRanges = {5:[4.99,5],15:[8,15],30:[19,30],60:[39,60],100:[99,100],500:[199,500]};
     const multiplierForTier = (model,tier) => tier?.multiplier ?? model.multiplier * (tier?.modelFactors?.[model.id] ?? tier?.factor ?? 1);
-    const selectedTier = model => (subscriptionTiers[model.provider] ?? []).filter(tier => (!tier.reasoning || tier.reasoning.includes(model.reasoning)) && !tier.excludedModels?.includes(model.model) && (budget === 'best' || (tier.price >= costRanges[budget][0] && tier.price <= costRanges[budget][1]))).reduce((best,tier) => !best || multiplierForTier(model,tier) > multiplierForTier(model,best) || (multiplierForTier(model,tier) === multiplierForTier(model,best) && tier.price < best.price) ? tier : best,undefined);
+    // A search that names a plan, such as "chatgpt pro $500" or "opencode go plus", values matching models on that plan.
+    const providerNames = provider => [provider,legendNames[provider],provider === 'X Subscription' ? 'cursor' : null].filter(Boolean).map(name => name.toLowerCase());
+    const tierNamed = (provider,tier,queries = tierQueries) => !!tier && queries.some(query => providerNames(provider).some(name => query.startsWith(name) && query.length > name.length && (' ' + tier.name.toLowerCase().replace(/\s*\(.*?\)/g,'') + ' $' + tier.price + ' ').includes(' ' + query.slice(name.length).replace(/\s*\(.*?\)/g,'').replace(/\s*·\s*/g,' ').replace(/\s*\/\s*mo(nth)?$/,'').trim().replace(/(^|\s)(\d[\d.]*)$/,'$1$$$2') + ' ')));
+    // A card's "Show only this plan" pins one provider tier; every view then values that provider on it.
+    const tierPinned = (provider,tier) => !!planFilter && !!tier && planFilter.provider === provider && planFilter.name === tier.name;
+    const selectedTier = model => {const eligible = (subscriptionTiers[model.provider] ?? []).filter(tier => (!tier.reasoning || tier.reasoning.includes(model.reasoning)) && !tier.excludedModels?.includes(model.model) && (budget === 'best' || (tier.price >= costRanges[budget][0] && tier.price <= costRanges[budget][1]))), pinnedTier = eligible.filter(tier => tierPinned(model.provider,tier)), named = pinnedTier.length ? pinnedTier : eligible.filter(tier => tierNamed(model.provider,tier));return (named.length ? named : eligible).reduce((best,tier) => !best || multiplierForTier(model,tier) > multiplierForTier(model,best) || (multiplierForTier(model,tier) === multiplierForTier(model,best) && tier.price < best.price) ? tier : best,undefined);};
     const matchesCostRange = model => budget === 'best' || !!selectedTier(model);
     const tierMultiplier = model => multiplierForTier(model,selectedTier(model));
     const tierLabel = model => {const tier = selectedTier(model);return tier ? tier.name + ' · $' + tier.price + '/mo' : 'Fixed estimate · tier differences unverified';};
+    const tierShort = (provider,tier) => {const words = tier.name.replace(' $' + tier.price,'').split(' ');return (words[0] === provider.split(' ').at(-1) ? words.slice(1) : words).join(' ');};
+    const planName = (provider,tier) => [legendNames[provider] || provider,tierShort(provider,tier)].filter(Boolean).join(' ');
+    const planText = model => {const tier = selectedTier(model);return tier ? planName(model.provider,tier) + ' · $' + tier.price + '/mo' : model.provider + ' ' + tierLabel(model);};
+    // Search also matches the plan shown for the current price setting, e.g. "chatgpt plus".
+    const searchHit = (model,query) => matchesSearch(model,query) || (!['us','usa'].includes(query) && (planText(model).toLowerCase().includes(query) || tierNamed(model.provider,selectedTier(model),[query])));
+    const planCell = model => {const tier = selectedTier(model);return '<span class="plan-name"><span>' + (legendNames[model.provider] || model.provider) + '</span><span class="plan-tier">' + (tier ? [tierShort(model.provider,tier),'$' + tier.price + '/mo'].filter(Boolean).join(' · ') : tierLabel(model)) + '</span></span>';};
+    let pinUndo = null;
+    const scopeNote = () => {if(!planFilter) return '';const tier = subscriptionTiers[planFilter.provider].find(item => item.name === planFilter.name);return '<p class="scope-note"><span>Showing <strong>' + planName(planFilter.provider,tier) + ' · $' + tier.price + '/mo</strong> only.</span>' + '<button type="button" data-widen="plan">Remove plan pin</button>' + '</p>';};
     const effectiveMultiplier = model => tierMultiplier(model) / resetCostFactor(model);
     const costPerBug = model => totalFixes(model) > 0 ? model.bugHunt.cost_usd * (model.bugHunt.price_factor ?? 1) / effectiveMultiplier(model) / totalFixes(model) : null;
     const metricValue = (model,metric = 'tasks') => metric === 'bugs' ? (bugScore(model) === null ? null : costPerBug(model)) : model.tasks20 === null ? null : 20 * Math.round(tierMultiplier(model) / model.benchmarkCost * 10) / 10 / resetCostFactor(model);
@@ -6224,10 +5769,9 @@ td.tasks-cell{white-space:nowrap}
       const bugMode = bugAxis();
       const currentFloor = savedFloors[floorKey()] ?? String(bugMode ? defaultBugFloor : defaultIntelligenceFloor());
       const steps = [...new Set([...(bugMode ? bugFloorSteps() : intelligenceFloors()),...(Number.isFinite(Number(currentFloor)) && (bugMode || Number(currentFloor) !== 0) ? [Number(currentFloor)] : [])])].sort((a,b) => a - b);
-      document.getElementById('floor-label').textContent = bugMode ? 'Bug-fix rating floor' : 'AA ' + basisLabel().toLowerCase() + ' floor';
-      controls.floor.innerHTML = (bugMode ? '<option value="-Infinity">No floor (default)</option>' : '<option value="0">No floor</option>') + steps.map(score => '<option value="' + score + '">≥' + number(score) + (!bugMode && score === defaultIntelligenceFloor() ? ' (default)' : '') + '</option>').join('');
+      document.getElementById('floor-label').textContent = bugMode ? 'Minimum bug-fix rating' : 'Minimum ' + scoreName() + ' score';
+      controls.floor.innerHTML = (bugMode ? '<option value="-Infinity">Any rating</option>' : '<option value="0">Any score</option>') + steps.map(score => '<option value="' + score + '">≥' + number(score) + (!bugMode && score === defaultIntelligenceFloor() ? ' (default)' : '') + '</option>').join('');
       controls.floor.value = currentFloor;
-      document.getElementById('floor-context').textContent = bugMode ? 'Rating: planted fixes weighted by how rarely Bug Hunt configurations fix each bug' + (penaltyStrength ? ', minus missed-bug penalties' : '') + '. It does not depend on the intelligence basis.' : 'Default floor: AA ' + basisLabel() + ' ≥' + defaultIntelligenceFloor() + '. Adjust it to suit your comparison.';
     }
     const money = (value,minimumSignificantDigits = 2) => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumSignificantDigits,maximumSignificantDigits:2}).format(value);
     const tenths = new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -6278,11 +5822,11 @@ td.tasks-cell{white-space:nowrap}
       const tickStep = [1,2,5,10,20,25,50,100,200,250,500,1000].find(step => (xMax - xMin) / step <= 20) || 10 ** Math.ceil(Math.log10((xMax - xMin) / 20));
       const xTicks = bugMode ? Array.from({length:Math.floor(xMax / tickStep) - Math.ceil(xMin / tickStep) + 1},(_,i) => (Math.ceil(xMin / tickStep) + i) * tickStep).reverse().reduce((kept,tick) => !kept.length || x(kept.at(-1)) - x(tick) >= 64 * s ? [...kept,tick] : kept,[]).reverse() : Array.from({length:Math.floor(xMax / xStep) - Math.ceil(xMin / xStep) + 1},(_,i) => (Math.ceil(xMin / xStep) + i) * xStep);
       for(const tick of xTicks){const px = x(tick);svg += '<line class="chart-grid" y1="' + g.top + '" y2="' + g.bottom + '" x1="' + px + '" x2="' + px + '"/><text class="chart-axis" x="' + px + '" y="' + (g.bottom + 28 * s) + '" text-anchor="middle">' + number(tick) + '</text>';}
-      const yTitle = bugMode ? 'Subscription $ / ' + fixLabel() + ' · log scale, cheaper ↑' : 'Tasks / $1 subscription spend' + (g.compact ? ' ↑' : '');
-      svg += '<text class="chart-axis" x="' + (g.left + g.right) / 2 + '" y="' + (g.bottom + 62 * s) + '" text-anchor="middle">' + (bugMode ? 'Difficulty-weighted bug-fix rating →' : 'AA ' + basisLabel() + ' →') + '</text>';
-      svg += g.compact ? '<text class="chart-axis" x="10" y="' + (g.top - (bugMode ? 110 : 64)) + '">' + (bugMode ? 'Subscription $ / ' + fixLabel() + ' · cheaper ↑<tspan x="10" dy="1.2em">Log scale</tspan>' : yTitle) + '</text>' : '<text class="chart-axis" transform="translate(20 ' + (g.top + g.bottom) / 2 + ') rotate(-90)" text-anchor="middle">' + yTitle + '</text>';
+      const yTitle = bugMode ? 'Cost per ' + fixLabel() + ' · log scale, cheaper ↑' : 'Tasks per $1 of subscription' + (g.compact ? ' ↑' : '');
+      svg += '<text class="chart-axis" x="' + (g.left + g.right) / 2 + '" y="' + (g.bottom + 62 * s) + '" text-anchor="middle">' + (bugMode ? 'Difficulty-weighted bug-fix rating →' : scoreName() + ' score (Artificial Analysis) →') + '</text>';
+      svg += g.compact ? '<text class="chart-axis" x="10" y="' + (g.top - (bugMode ? 110 : 64)) + '">' + (bugMode ? 'Cost per ' + fixLabel() + ' · cheaper ↑<tspan x="10" dy="1.2em">Log scale</tspan>' : yTitle) + '</text>' : '<text class="chart-axis" transform="translate(20 ' + (g.top + g.bottom) / 2 + ') rotate(-90)" text-anchor="middle">' + yTitle + '</text>';
       // The direction hint sits in the top margin, outside the plot, so it never covers points.
-      if(!g.compact) svg += '<text class="chart-axis better-hint" x="' + g.right + '" y="' + (g.top + (g.compact ? -64 : -16)) + '" text-anchor="end">↗ Better' + (g.compact ? '' : ': ' + (bugMode ? 'Higher bug-fix rating · lower subscription cost / bug' : 'Higher intelligence · more tasks / subscription $')) + '</text>';
+      if(!g.compact) svg += '<text class="chart-axis better-hint" x="' + g.right + '" y="' + (g.top + (g.compact ? -64 : -16)) + '" text-anchor="end">↗ Better' + (g.compact ? '' : ': ' + (bugMode ? 'higher rating · lower cost per fix' : 'higher score · more tasks per $1')) + '</text>';
       for(const {model:name,provider} of shown.filter((model,index) => shown.findIndex(item => item.model === model.model && item.provider === model.provider) === index)){
         const levels = shown.filter(model => model.model === name && model.provider === provider).sort((a,b) => effortOrder.indexOf(a.reasoning) - effortOrder.indexOf(b.reasoning));
         if(levels.length < 2) continue;
@@ -6333,26 +5877,99 @@ td.tasks-cell{white-space:nowrap}
       if(!model){detail.innerHTML = '<div><div class="detail-kicker">Selected configuration</div><h3>No matching models</h3><p class="detail-explainer">Try a broader search or reset the filters.</p></div>';return;}
       const bug = bugAxis() ? model.bugHunt : null, optimal = frontier.includes(model);
       const runNote = bug ? '<p class="detail-explainer run-note">Bug Hunt: ' + (hasBugCoverage(model) ? number(bug.fixed) + ' / 105 planted bugs fixed per run (' + reliableBugs(model).length + ' in every run)' : 'per-bug coverage unavailable, so no bug-fix rating') + ' · ' + number(bug.extras) + ' extra fixes per run' + (countExtras() ? ', counted in cost' : ', not counted') + ' · ' + (bug.n_runs === 1 ? '1 run — repeatability unverified' : bug.n_runs + ' runs') + ' · ' + bug.date + '. ' + (bug.cost_kind === 'floor' ? 'Lower-bound subscription cost estimate.' : bug.cost_kind === 'bill' ? 'Estimate derived from a verified source API bill.' : 'Estimate derived from source list-rate costs.') + '</p>' : '';
-      detail.innerHTML = '<div class="detail-head"><div class="detail-kicker">Selected configuration</div><h3>' + model.model + '</h3><p class="reason">' + model.reasoning + ' reasoning · ' + model.provider + '</p><span class="status ' + (optimal ? '' : 'dominated') + '">' + (optimal ? '↗ On the frontier' : 'Better alternatives available') + '</span></div><div><div class="detail-value" style="color:' + colors[model.provider] + '">' + formatted(model) + '</div><p class="detail-unit">estimated ' + unit() + (bugAxis() ? '' : ' per $1 of subscription spend') + '</p></div><dl>' + (bug ? '<div><dt>Bug-fix rating</dt><dd>' + (bugScore(model) === null ? 'Unrated' : number(bugScore(model))) + '</dd></div><div><dt>Difficulty credit</dt><dd>' + number(bugCredit(model)) + '</dd></div><div><dt>Miss penalty</dt><dd>−' + number(bugPenalty(model)) + '</dd></div>' : '') + '<div><dt>AA General Intelligence</dt><dd>' + (model.intelligence ?? 'Not published') + '</dd></div><div><dt>AA Engineering Intelligence</dt><dd>' + (model.engineering ?? 'Not published') + '</dd></div><div><dt>Selected tier</dt><dd>' + tierLabel(model) + '</dd></div><div><dt>Multiplier</dt><dd>' + number(effectiveMultiplier(model)) + '×</dd></div>' + (bugAxis() ? '' : '<div><dt>Subscription / task</dt><dd>' + (20 / metricValue(model,'tasks') * 100).toFixed(2) + '¢</dd></div>') + '</dl><p class="detail-explainer">' + (bug ? (optimal ? 'No matching configuration offers a higher rating or lower cost without a tradeoff.' : 'Another matching configuration offers at least this rating at no higher cost, with an improvement in one or both.') : (optimal ? 'No matching configuration improves intelligence and throughput without a tradeoff.' : 'Another matching configuration improves intelligence or throughput without sacrificing the other.')) + '</p>' + runNote + (model.sourceNote ? '<details class="source-notes"><summary>Recorded baseline assumptions</summary><p class="detail-explainer">' + model.sourceNote + (model.aaSource ? ' <a href="' + model.aaSource + '">AA configuration ↗</a>' : '') + (model.sourceDate ? ' · snapshot ' + model.sourceDate + '.' : '') + '</p></details>' : '') + (model.provider === 'Muse Contributor' ? '<p class="data-note">Contributor allows Meta to train on submitted content. Performance is assumed from Standard.</p>' : '');
+      detail.innerHTML = '<div class="detail-head"><div class="detail-kicker">Selected configuration</div><h3>' + model.model + '</h3><p class="reason">' + model.reasoning + ' reasoning · ' + planText(model) + '</p><span class="status ' + (optimal ? '' : 'dominated') + '">' + (optimal ? '↗ Best tradeoff' : 'Better options shown') + '</span></div><div><div class="detail-value" style="color:' + colors[model.provider] + '">' + formatted(model) + '</div><p class="detail-unit">estimated ' + unit() + (bugAxis() ? '' : ' per $1 of subscription fee') + '</p></div><dl>' + (bug ? '<div><dt>Bug-fix rating</dt><dd>' + (bugScore(model) === null ? 'Unrated' : number(bugScore(model))) + '</dd></div><div><dt>Difficulty credit</dt><dd>' + number(bugCredit(model)) + '</dd></div><div><dt>Miss penalty</dt><dd>−' + number(bugPenalty(model)) + '</dd></div>' : '') + '<div><dt>AA General Intelligence</dt><dd>' + (model.intelligence ?? 'Not published') + '</dd></div><div><dt>AA Engineering Intelligence</dt><dd>' + (model.engineering ?? 'Not published') + '</dd></div><div><dt>Plan</dt><dd>' + planText(model) + '</dd></div><div><dt>Usage multiplier</dt><dd>' + number(effectiveMultiplier(model)) + '×</dd></div>' + (bugAxis() ? '' : '<div><dt>Subscription cost per task</dt><dd>' + (20 / metricValue(model,'tasks') * 100).toFixed(2) + '¢</dd></div>') + '</dl><p class="detail-explainer">' + (bug ? (optimal ? 'Nothing shown has both a higher rating and a lower cost per fix.' : 'Another configuration shown matches or beats it on both rating and cost per fix.') : (optimal ? 'Nothing shown beats it on both ' + scoreName() + ' score and tasks per $1.' : 'Another configuration shown matches or beats it on both ' + scoreName() + ' score and tasks per $1.')) + ' The usage multiplier is how many dollars of API-priced usage each $1 of subscription fee buys.'  + '</p>' + runNote + (model.sourceNote ? '<details class="source-notes"><summary>Recorded baseline assumptions</summary><p class="detail-explainer">' + model.sourceNote + (model.aaSource ? ' <a href="' + model.aaSource + '">AA configuration ↗</a>' : '') + (model.sourceDate ? ' · snapshot ' + model.sourceDate + '.' : '') + '</p></details>' : '') + (model.provider === 'Muse Contributor' ? '<p class="data-note">Contributor allows Meta to train on submitted content. Performance is assumed from Standard.</p>' : '');
     }
 
     function renderTable(){
-      rows.innerHTML = shown.length ? shown.map((model,index) => '<tr class="' + (model.id === selected ? 'selected' : '') + '"><td class="rank">' + String(index + 1).padStart(2,'0') + '</td><td><button class="model-button" type="button" data-id="' + model.id + '" aria-pressed="' + (model.id === selected) + '" aria-label="' + model.model + ', ' + model.reasoning + ' reasoning, ' + model.provider + (frontier.includes(model) ? ', on the frontier' : '') + '"><span class="model-name">' + model.model + '</span><span class="badges">' + (bugAxis() && model.bugHunt.n_runs === 1 ? '<span class="frontier-badge caveat">single run</span>' : '') + (frontier.includes(model) ? '<span class="frontier-badge">Pareto</span>' : '') + '</span></button><span class="model-sub">' + markIcon(model.provider) + [model.provider,model.reasoning,intelligenceScore(model) === null ? null : 'AA ' + basisLabel() + ' ' + intelligenceScore(model),number(effectiveMultiplier(model)) + '×',bugAxis() ? 'rating ' + number(bugScore(model)) : null].filter(Boolean).map(part => '<span class="nowrap">' + part + '</span>').join(' · ') + '</span></td><td class="sub-col"><span class="subscription-cell">' + markIcon(model.provider) + model.provider + '</span></td><td class="opt-col">' + model.reasoning + '</td><td class="num opt-col">' + (intelligenceScore(model) ?? '—') + '</td><td class="num opt-col">' + number(effectiveMultiplier(model)) + '×</td>' + (bugAxis() ? '<td class="num opt-col">' + number(bugScore(model)) + '</td>' : '') + '<td class="num tasks-cell"><div class="value-cell"><div class="mini-bar"><div style="width:' + (controls.metric.value === 'bugs' ? Math.min(...shown.map(item => costPerBug(item))) / costPerBug(model) : metricValue(model,'tasks') / Math.max(...shown.map(item => metricValue(item,'tasks')))) * 100 + '%;background:' + colors[model.provider] + '"></div></div><span>' + formatted(model) + '</span></div></td></tr>').join('') : '<tr><td class="empty" colspan="' + (bugAxis() ? 8 : 7) + '">No matching configurations. Adjust your search or reset the filters.</td></tr>';
-      document.getElementById('sort-bugScore').hidden = !bugAxis();
-      const titles = {bugScore:'Bug-fix rating',model:'Model',provider:'Subscription',reasoning:'Reasoning',intelligence:basisLabel(),multiplier:'Multiplier',tasks20:controls.metric.value === 'bugs' ? 'Subscription $ / ' + fixLabel() : 'Tasks / $1 subscription spend'};
+      const bugMode = bugAxis(), best = bugMode ? Math.min(...shown.map(item => costPerBug(item))) : Math.max(...shown.map(item => metricValue(item,'tasks')));
+      rows.innerHTML = shown.length ? shown.map((model,index) => '<tr class="' + (model.id === selected ? 'selected' : '') + '"><td class="rank">' + String(index + 1).padStart(2,'0') + '</td><td><button class="model-button" type="button" data-id="' + model.id + '" aria-pressed="' + (model.id === selected) + '" aria-expanded="false" aria-label="' + model.model + ', ' + model.reasoning + ' reasoning, ' + planText(model) + (frontier.includes(model) ? ', best tradeoff' : '') + '"><span class="model-name">' + model.model + '<span class="row-chev" aria-hidden="true"></span></span><span class="badges">' + (bugMode && model.bugHunt.n_runs === 1 ? '<span class="frontier-badge caveat">single run</span>' : '') + (frontier.includes(model) ? '<span class="frontier-badge">Best tradeoff</span>' : '') + '</span></button><span class="model-sub">' + markIcon(model.provider) + [planText(model),model.reasoning,bugMode ? 'rating ' + number(bugScore(model)) : intelligenceScore(model) === null ? null : scoreName() + ' ' + intelligenceScore(model),bugMode ? number(model.bugHunt.fixed) + ' fixed / run' : null].filter(Boolean).map((part,index) => '<span class="' + (index ? 'nowrap' : 'plan-part') + '">' + part + '</span>').join(' · ') + '</span></td><td class="sub-col"><span class="subscription-cell">' + markIcon(model.provider) + planCell(model) + '</span></td><td class="opt-col">' + model.reasoning + '</td><td class="num opt-col">' + (intelligenceScore(model) ?? '—') + '</td><td class="num opt-col wide-col">' + number(effectiveMultiplier(model)) + '×</td>' + (bugMode ? '<td class="num opt-col">' + number(bugScore(model)) + '</td><td class="num opt-col wide-col">' + number(model.bugHunt.fixed) + '</td>' : '') + '<td class="num tasks-cell"><div class="value-cell"><div class="mini-bar"><div style="width:' + (bugMode ? best / costPerBug(model) : metricValue(model,'tasks') / best) * 100 + '%;background:' + colors[model.provider] + '"></div></div><span>' + formatted(model) + '</span></div></td></tr>').join('') : '<tr><td class="empty" colspan="' + (bugMode ? 9 : 7) + '">No matching configurations. Use the buttons above the chart to widen the filters, or reset.</td></tr>';
+      document.getElementById('sort-bugScore').hidden = !bugMode;
+      document.getElementById('sort-fixed').hidden = !bugMode;
+      const titles = {bugScore:'Bug-fix rating',fixed:'Bugs fixed / run',model:'Model',provider:'Plan',reasoning:'Effort',intelligence:scoreName() + ' score',multiplier:'Usage multiplier',tasks20:bugMode ? (countExtras() ? 'Cost per fix (incl. extras)' : 'Cost per planted fix') : 'Tasks per $1'};
       document.querySelectorAll('[data-sort]').forEach(button => {const key = button.dataset.sort;button.textContent = titles[key] + (key === sortKey ? (sortDirection === -1 ? ' ↓' : ' ↑') : ' ↕');button.parentElement.setAttribute('aria-sort',key === sortKey ? (sortDirection === -1 ? 'descending' : 'ascending') : 'none');});
-      document.getElementById('table-meta').textContent = shown.length + ' of ' + models.filter(model => metricValue(model,controls.metric.value) !== null).length + ' configurations · sorted by ' + titles[sortKey].toLowerCase() + ' · ' + (sortDirection === -1 ? 'descending' : 'ascending');
-      document.getElementById('export').disabled = !shown.length;
+      document.getElementById('table-meta').textContent = shown.length + ' of ' + models.filter(model => metricValue(model,controls.metric.value) !== null).length + ' configurations · sorted by ' + titles[sortKey].toLowerCase() + ' · ' + (sortDirection === -1 ? 'descending' : 'ascending') + ' · select a model for details';
+      const exportButton = document.getElementById('export');
+      exportButton.disabled = !shown.length;
+      exportButton.textContent = 'Download CSV (' + shown.length + (shown.length === 1 ? ' row' : ' rows') + ') ↓';
+    }
+    // Plans are rated on whole models: a model with any setting on the best-tradeoff line brings every effort level
+    // it has on that plan. Each plan's settings form its own tradeoff curve, f(s) = the best value reachable at
+    // score >= s, with score scaled linearly and value on a log scale (value spans two orders of magnitude), both
+    // to 0-1 across all rated plans. A rating is the weighted area under that curve: evenly for overall, weighted
+    // toward the low-score end (2 - 2s) for throughput and toward the high-score end (2s) for intelligence.
+    const tierValue = (model,tier) => {const multiplier = multiplierForTier(model,tier);return bugAxis() ? model.bugHunt.cost_usd * (model.bugHunt.price_factor ?? 1) / (multiplier / resetCostFactor(model)) / totalFixes(model) : Math.round(multiplier / model.benchmarkCost * 10) / 10 / resetCostFactor(model);};
+    const lensWeights = {throughput:(a,b) => (2 * b - b * b) - (2 * a - a * a),intelligence:(a,b) => b * b - a * a,overall:(a,b) => b - a};
+    function planRatings(){
+      const metric = controls.metric.value, touching = new Set(frontier.map(model => model.model));
+      const pool = eligible.filter(model => touching.has(model.model)), plans = [];
+      for(const [provider,tiers] of Object.entries(subscriptionTiers)){
+        const inRange = tiers.filter(tier => budget === 'best' || (tier.price >= costRanges[budget][0] && tier.price <= costRanges[budget][1])), pinnedTiers = inRange.filter(tier => tierPinned(provider,tier)), namedTiers = inRange.filter(tier => tierNamed(provider,tier));
+        const scoped = pinnedTiers.length > 0 || namedTiers.length > 0;
+        for(const tier of inRange.slice().sort((a,b) => a.price - b.price)){
+        const configs = pool.filter(model => model.provider === provider && (!tier.reasoning || tier.reasoning.includes(model.reasoning)) && !tier.excludedModels?.includes(model.model) && (!scoped || selectedTier(model) === tier));
+        if(configs.length) plans.push({provider,tier,configs,worth:new Map(configs.map(model => [model,bugAxis() ? 1 / tierValue(model,tier) : tierValue(model,tier)]))});
+        // A named tier that ties a cheaper one on every setting (Pro $200 beside Pro $100) is grouped with it, not dropped silently.
+        else if(scoped){const offered = pool.filter(model => model.provider === provider && (!tier.reasoning || tier.reasoning.includes(model.reasoning)) && !tier.excludedModels?.includes(model.model)), twin = plans.find(other => other.provider === provider && offered.length && offered.every(model => other.configs.includes(model) && multiplierForTier(model,other.tier) === multiplierForTier(model,tier)));if(twin) (twin.equivalents ??= []).push(tier);}
+      }}
+      if(!plans.length) return [];
+      const scores = plans.flatMap(plan => plan.configs.map(model => rating(model,metric))), logs = plans.flatMap(plan => [...plan.worth.values()].map(Math.log));
+      const [sLo,sHi,lLo,lHi] = [Math.min(...scores),Math.max(...scores),Math.min(...logs),Math.max(...logs)];
+      const unit = (value,low,high) => high > low ? (value - low) / (high - low) : 1;
+      const rated = [];
+      for(const plan of plans){
+        plan.points = plan.configs.map(model => ({model,s:unit(rating(model,metric),sLo,sHi),v:unit(Math.log(plan.worth.get(model)),lLo,lHi)}));
+        // The plan's own best tradeoffs, in ascending score and descending value.
+        let best = -Infinity;plan.steps = plan.points.slice().sort((a,b) => b.s - a.s || b.v - a.v).filter(point => point.v > best && (best = point.v,true)).reverse();
+        for(const [lens,weight] of Object.entries(lensWeights)){let from = 0;plan[lens] = plan.steps.reduce((sum,point) => {const part = point.v * weight(from,point.s);from = point.s;return sum + part;},0);}
+        plan.bestValue = plan.configs.reduce((a,b) => plan.worth.get(b) > plan.worth.get(a) || (plan.worth.get(b) === plan.worth.get(a) && rating(b,metric) > rating(a,metric)) ? b : a);
+        plan.topScore = plan.configs.reduce((a,b) => rating(b,metric) > rating(a,metric) || (rating(b,metric) === rating(a,metric) && plan.worth.get(b) > plan.worth.get(a)) ? b : a);
+        // Pricier tiers with the same curve (such as ChatGPT Pro $200 beside Pro $100) add nothing new.
+        const signature = plan.steps.map(point => point.model.id + ':' + point.v.toFixed(9)).join('|');
+        const twin = rated.find(other => other.provider === plan.provider && other.signature === signature);
+        if(twin) twin.folded.push(plan.tier); else rated.push({...plan,signature,folded:[...(plan.equivalents ?? [])]});
+      }
+      return rated;
+    }
+    function renderPicks(){
+      const bugMode = bugAxis(), price = controls.budget.selectedOptions[0]?.textContent ?? '', metric = controls.metric.value;
+      const floor = Number(controls.floor.value), need = Number.isFinite(floor) && (bugMode || floor > 0) ? (bugMode ? 'bug-fix rating ≥' + number(floor) : scoreName() + ' score ≥' + number(floor)) : (bugMode ? 'any bug-fix rating' : 'any ' + scoreName() + ' score');
+      document.getElementById('picks-title').textContent = 'Best plans for ' + need + (budget === 'best' ? '' : ', priced ' + price);
+      const plans = planRatings(), lenses = ['throughput','intelligence','overall'];
+      document.getElementById('picks-hint').innerHTML = 'Compared across ' + plans.length + (plans.length === 1 ? ' eligible plan' : ' eligible plans') + ' and rated out of 100 using every effort level of each plan’s models on the best-tradeoff line.<span class="hint-extra"> ' + (bugMode ? 'Cost efficiency favours cheap fixes, bug-fixing favours a high bug-fix rating' : 'Throughput favours tasks per $1, intelligence favours score') + ', overall weighs both. Each rating is the share of the score–value range, across the plans compared, that a plan’s options cover.' + (!bugMode && floor === defaultIntelligenceFloor() ? ' The default minimum, ' + scoreName() + ' ' + floor + ', matches GPT-6.1 Terra High.' : '') + '</span> <a href="#balance-method" data-open-method>How plans are rated</a>';
+      // Three distinct plans: each lens takes its top plan; a lens whose top plan already has a card takes the next best.
+      const top = (lens,pool) => pool.reduce((a,b) => b[lens] > a[lens] + 1e-12 || (Math.abs(b[lens] - a[lens]) <= 1e-12 && b.tier.price < a.tier.price) ? b : a,pool[0]);
+      const groups = [];
+      for(const lens of plans.length ? ['overall','throughput','intelligence'] : []){
+        const leader = top(lens,plans), owner = groups.find(group => group.plan === leader);
+        if(owner) owner.labels.push(lens);
+        const unused = plans.filter(plan => !groups.some(group => group.plan === plan));
+        if(owner && unused.length) groups.push({plan:top(lens,unused),labels:['next-' + lens]});
+        else if(!owner) groups.push({plan:leader,labels:[lens]});
+      }
+      groups.sort((a,b) => a.labels[0].startsWith('next-') - b.labels[0].startsWith('next-') || lenses.indexOf(a.labels[0].replace('next-','')) - lenses.indexOf(b.labels[0].replace('next-','')));
+      const rank = (lens,plan) => 1 + plans.filter(other => other[lens] > plan[lens] + 1e-12).length, lensNames = bugMode ? {throughput:'cost efficiency',intelligence:'bug-fixing',overall:'overall'} : {throughput:'throughput',intelligence:'intelligence',overall:'overall'}, lensWords = {overall:'overall',throughput:'for ' + lensNames.throughput,intelligence:'for ' + lensNames.intelligence};
+      const valueText = (plan,model) => bugMode ? (model.bugHunt.cost_kind === 'floor' ? '≥ ' : '') + money(tierValue(model,plan.tier)) + ' per fix' : tenths.format(tierValue(model,plan.tier)) + ' tasks / $1';
+      const scoreText = model => bugMode ? 'rating ' + number(bugScore(model)) + ' · ' + number(model.bugHunt.fixed) + ' of 105 fixed per run' + (model.bugHunt.n_runs === 1 ? ' (1 run)' : '') : scoreName() + ' ' + intelligenceScore(model);
+      const line = (label,plan,model) => '<button type="button" class="pick-line" data-pick="' + model.id + '" data-provider="' + plan.provider + '" data-tier="' + plan.tier.name + '" aria-pressed="' + (model.id === selected && selectedTier(model)?.name === plan.tier.name) + '"><span class="pick-label">' + label + '</span><span class="pick-model">' + model.model + ' · ' + model.reasoning + '<span class="pick-score">' + scoreText(model) + '</span></span><span class="pick-value" style="color:' + colors[plan.provider] + '">' + valueText(plan,model) + '</span>' + (steps => steps.length ? '<span class="pick-scope">' + steps.map(step => step.text).join('; ').replace(/^./,letter => letter.toUpperCase()) + '</span>' : '')(lineSteps(model,plan.tier)) + '</button>';
+      // Mini chart: every rated plan's settings in grey, this plan's tradeoff curve and the area it covers in colour.
+      const cloud = plans.flatMap(plan => plan.points).map(({s,v}) => [6 + s * 88,54 - v * 48]);
+      const map = plan => {const at = ({s,v}) => [6 + s * 88,54 - v * 48];let path = 'M6 54',from = 0;for(const point of plan.steps){const [x,y] = at(point);path += 'L' + (6 + from * 88) + ' ' + y + 'L' + x + ' ' + y;from = point.s;}path += 'L' + (6 + from * 88) + ' 54Z';return '<svg class="pick-map" viewBox="0 0 100 60" aria-hidden="true" focusable="false"><rect x="1" y="1" width="98" height="58" rx="6" class="pick-map-frame"/>' + cloud.map(([x,y]) => '<circle cx="' + x + '" cy="' + y + '" r="1.5" class="pick-map-dot"/>').join('') + '<path d="' + path + '" fill="' + colors[plan.provider] + '" fill-opacity=".22" stroke="' + colors[plan.provider] + '" stroke-width="1.2"/>' + plan.steps.map(point => {const [x,y] = at(point);return '<circle cx="' + x + '" cy="' + y + '" r="2.2" fill="' + colors[plan.provider] + '"/>';}).join('') + '</svg>';};
+      document.getElementById('picks').innerHTML = groups.length ? groups.map(({plan,labels}) => {const won = labels.filter(label => !label.startsWith('next-'));
+        const tier = plan.tier, models = [...new Set(plan.configs.map(model => model.model))];
+        const caveats = [/\((interpolated|provisional)\)/.test(tier.name) ? 'Usage allowance estimated, not measured.' : '',models.some(model => /Fable/.test(model)) ? 'Fable values are per $1 allocated to Fable (half the plan fee).' : '',plan.provider === 'Muse Contributor' ? 'Contributor lets Meta train on submitted content.' : '',bugMode && plan.configs.some(model => model.bugHunt.cost_kind === 'floor') ? '≥ marks a lower-bound cost.' : ''].filter(Boolean);
+        return '<article class="pick ' + labels.map(label => 'pick-' + label).join(' ') + '"><div class="pick-top"><span class="pick-kind">' + (plans.length === 1 ? 'Only plan shown' : won.length === 3 ? '#1 for ' + lensNames.throughput + ', ' + lensNames.intelligence + ' and overall' : labels.map(label => {const lens = label.replace('next-','');return '#' + rank(lens,plan) + ' ' + lensWords[lens];}).join(' · ')) + '</span>' + map(plan) + '</div><div class="pick-head">' + markIcon(plan.provider) + '<span class="pick-name">' + planName(plan.provider,tier).replace(' $' + tier.price,'') + '</span><span class="pick-price">$' + tier.price + '/mo</span></div>' + line(bugMode ? 'Lowest cost among rated models' : 'Most tasks / $1 among rated models',plan,plan.bestValue) + (plan.topScore !== plan.bestValue ? line(bugMode ? 'Highest bug-fix rating' : 'Highest ' + scoreName() + ' score',plan,plan.topScore) : '') + '<div class="pick-stats">' + lenses.map(lens => '<span class="' + (won.includes(lens) ? 'won' : '') + '"><b>' + Math.round(plan[lens] * 100) + '</b>' + lensNames[lens] + '</span>').join('') + '<span class="stats-note">' + (plans.length === 1 ? 'out of 100, relative to this plan’s own range (only plan compared)' : 'out of 100, relative to the ' + plans.length + ' plans compared') + '</span></div><p class="pick-meta">' + plan.configs.length + (plan.configs.length === 1 ? ' setting' : ' settings') + ' from ' + models.join(', ') + (plan.folded.length ? '. Same value on ' + plan.folded.map(other => tierShort(plan.provider,other) + ' $' + other.price).join(' and ') : '') + '</p>' + (caveats.length ? '<p class="pick-caveat">' + caveats.join(' ') + '</p>' : '') + (tierPinned(plan.provider,plan.tier) || !effectOf(() => applySteps(plan.provider,plan.tier,planSteps(plan.provider,plan.tier))).changed ? '' : '<button type="button" class="pick-show" data-plan-provider="' + plan.provider + '" data-plan-tier="' + plan.tier.name + '">Show only this plan' + (extra => extra.length ? '<span class="pick-scope">Also ' + extra.map(step => step.text).join('; ') + '</span>' : '')(planSteps(plan.provider,plan.tier).filter(step => step.key !== 'pin')) + '</button>') + '</article>';
+      }).join('') : '<p class="picks-empty">Nothing matches these filters. Use the buttons above to widen them.</p>';
+      document.querySelector('.picks-jump').hidden = !groups.length;document.getElementById('picks-hint').hidden = !groups.length;
     }
     function syncRowDetail(){
       rows.querySelector('.row-detail')?.remove();
-      rows.querySelectorAll('[aria-controls="row-detail"]').forEach(button => {button.removeAttribute('aria-expanded');button.removeAttribute('aria-controls');});
+      rows.querySelectorAll('.model-button').forEach(button => {button.setAttribute('aria-expanded','false');button.removeAttribute('aria-controls');});
       const row = rows.querySelector('tr.selected');
-      if(!compactQuery.matches || !pinned || !row) return false;
+      if(!row || expanded !== selected) return false;
       const button = row.querySelector('.model-button');
       button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls','row-detail');
-      const notes = [...document.getElementById('detail').querySelectorAll(':scope > .detail-explainer, :scope > .data-note')].map(node => node.outerHTML).join('');
-      row.insertAdjacentHTML('afterend','<tr class="row-detail" id="row-detail"><td colspan="' + row.cells.length + '">' + notes + '<a href="#detail">Full details ↑</a></td></tr>');
+      const parts = [...document.getElementById('detail').querySelectorAll(':scope > dl, :scope > .detail-explainer, :scope > .data-note, :scope > .source-notes')].map(node => node.outerHTML).join('');
+      row.insertAdjacentHTML('afterend','<tr class="row-detail" id="row-detail"><td colspan="' + row.cells.length + '">' + scopeNote() + parts + '</td></tr>');
       return true;
     }
     const chooser = document.getElementById('point-chooser');
@@ -6375,41 +5992,124 @@ td.tasks-cell{white-space:nowrap}
     addEventListener('scroll',() => closeChooser(),{passive:true});
     chooser.addEventListener('focusout',event => {if(!chooser.contains(event.relatedTarget)) closeChooser();});
     document.addEventListener('click',event => {if(!chooser.contains(event.target) && !event.target.closest?.('#chart [data-id]')) closeChooser();});
-    function selectModel(id){
-      selected = id;pinned = true;
+    function selectModel(id,expand = compactQuery.matches ? id : null){
+      selected = id;pinned = true;expanded = expand;
       chart.querySelectorAll('[data-id]').forEach(point => {const chosen = point.dataset.id === id, model = models.find(item => item.id === point.dataset.id);point.setAttribute('aria-pressed',String(chosen));point.setAttribute('tabindex',chosen ? '0' : '-1');const halo = point.querySelector('.point-halo');halo.setAttribute('r',(chosen ? 12 : 9) * geometry().s);halo.setAttribute('stroke',chosen ? colors[model.provider] : 'transparent');});
       rows.querySelectorAll('[data-id]').forEach(button => {const chosen = button.dataset.id === id;button.setAttribute('aria-pressed',String(chosen));button.closest('tr').classList.toggle('selected',chosen);});
+      document.querySelectorAll('[data-pick]').forEach(pick => pick.setAttribute('aria-pressed',String(pick.dataset.pick === id && (!pick.dataset.tier || selectedTier(models.find(model => model.id === id))?.name === pick.dataset.tier))));
       syncEffortLines();placeLabels(geometry(),labelObstacles.slice());renderDetail();
       const model = shown.find(item => item.id === id);
-      const expanded = syncRowDetail();
-      if(model) document.getElementById('selection-status').textContent = 'Selected ' + model.model + ', ' + model.reasoning + ', ' + model.provider + ': ' + formatted(model) + ' ' + unit() + (bugAxis() ? '' : ' per $1') + (expanded ? '. Details shown below the row.' : '');
+      const inline = syncRowDetail();
+      if(model) document.getElementById('selection-status').textContent = 'Selected ' + model.model + ', ' + model.reasoning + ', ' + planText(model) + ': ' + formatted(model) + ' ' + unit() + (bugAxis() ? '' : ' per $1') + (inline ? '. Details shown below the row.' : '');
+    }
+    // The whole selection pipeline, from the current controls. A pinned plan applies before `pareto`,
+    // so the pareto term finds the best tradeoffs within that plan.
+    function compute(){
+      const metric = controls.metric.value, terms = controls.search.value.toLowerCase().split(',').map(query => query.replace(/\s*·\s*/g,' ').trim()).filter(Boolean);
+      const includePareto = terms.includes('pareto'), queries = terms.filter(query => query !== 'pareto');
+      tierQueries = queries;
+      const available = models.filter(model => (!planFilter || (model.provider === planFilter.provider && tierPinned(model.provider,selectedTier(model)))) && matchesCostRange(model) && metricValue(model,metric) !== null);
+      const unfilteredFrontier = includePareto ? pareto(available,metric) : [];
+      const chosen = available.filter(model => rating(model,metric) >= Number(controls.floor.value) && (unfilteredFrontier.includes(model) || (!queries.length && !includePareto) || queries.some(query => searchHit(model,query))));
+      const best = includePareto ? unfilteredFrontier.filter(model => chosen.includes(model)) : pareto(chosen,metric);
+      return {queries,includePareto,eligible:chosen,frontier:best,visible:controls['frontier-only'].checked ? best : chosen};
+    }
+    // Recovery actions. Each one is also simulated, so the status line offers it only when it brings results back.
+    const broadenedSearch = () => controls.search.value.split(',').map(term => {const query = term.trim().toLowerCase();for(const [provider,tiers] of Object.entries(subscriptionTiers)) if(tiers.some(tier => tierNamed(provider,tier,[query]))) return providerNames(provider).find(name => query.startsWith(name));return term.trim();}).filter(Boolean).join(', ');
+    const anyFloor = () => {controls.floor.value = bugAxis() ? '-Infinity' : '0';};
+    const anyPrice = () => {controls.budget.value = 'best';budget = 'best';};
+    function applyWiden(key){
+      if(key === 'floor') anyFloor();
+      else if(key === 'budget') anyPrice();
+      else if(key === 'frontier') controls['frontier-only'].checked = false;
+      else if(key === 'search') controls.search.value = '';
+      else if(key === 'plan') planFilter = null;
+      else if(key === 'broaden') controls.search.value = broadenedSearch();
+      else if(key === 'all'){planFilter = null;anyFloor();anyPrice();}
+      else if(key === 'clear'){planFilter = null;anyFloor();anyPrice();controls.search.value = '';controls['frontier-only'].checked = false;}
+      else if(key?.startsWith('range-')){controls.budget.value = key.slice(6);budget = Number(controls.budget.value);planFilter = null;}
+      else return false;
+      return true;
+    }
+    const withoutPareto = value => value.split(',').map(term => term.trim()).filter(term => term && term.toLowerCase() !== 'pareto').join(', ');
+    const snapshot = () => ({caret:[controls.search.selectionStart,controls.search.selectionEnd,controls.search.selectionDirection],search:controls.search.value,floor:controls.floor.value,budgetValue:controls.budget.value,budget,planFilter,frontierOnly:controls['frontier-only'].checked,tierQueries});
+    const restore = saved => {if(controls.search.value !== saved.search){controls.search.value = saved.search;if(saved.caret[0] !== null) controls.search.setSelectionRange(...saved.caret);}controls.floor.value = saved.floor;controls.budget.value = saved.budgetValue;budget = saved.budget;planFilter = saved.planFilter;controls['frontier-only'].checked = saved.frontierOnly;tierQueries = saved.tierQueries;};
+    // What a change would do to the visible results: rows added, rows removed (a recomputed frontier can swap rows), and the new total.
+    function effectOf(change,current = shown){
+      const signature = list => list.map(model => model.id + '@' + selectedTier(model)?.name).sort().join('|'), before = signature(current);
+      const saved = snapshot();change();const after = compute().visible, afterSignature = signature(after);restore(saved);
+      return {gained:after.filter(model => !current.includes(model)).length,lost:current.filter(model => !after.includes(model)).length,total:after.length,changed:afterSignature !== before};
+    }
+    const widenEffect = key => effectOf(() => applyWiden(key));
+    // A card line opens its setting on the card's plan; if filters would then hide it, the smallest set of filters is relaxed.
+    function revealSteps(provider,tier,pin,wanted){
+      const saved = snapshot(), steps = [];
+      if(pin){planFilter = {provider,name:tier.name};steps.push({key:'pin',text:'opens with ' + planName(provider,tier) + ' only'});}
+      const visible = () => wanted(compute().visible);
+      if(!visible() && /(^|,)\s*pareto\s*(,|$)/i.test(controls.search.value)){controls.search.value = withoutPareto(controls.search.value);steps.push({key:'pareto',text:'removes pareto from the search'});}
+      if(!visible() && controls['frontier-only'].checked){controls['frontier-only'].checked = false;steps.push({key:'frontier',text:'turns off Best tradeoffs only'});}
+      if(!visible() && controls.search.value){controls.search.value = '';steps.push({key:'search',text:'clears the search'});}
+      restore(saved);
+      return steps;
+    }
+    const lineSteps = (model,tier) => revealSteps(model.provider,tier,selectedTier(model) !== tier,visible => visible.includes(model));
+    const planSteps = (provider,tier) => revealSteps(provider,tier,true,visible => visible.length > 0);
+    function applySteps(provider,tier,steps){for(const step of steps){if(step.key === 'pin') planFilter = {provider,name:tier.name};else if(step.key === 'pareto') controls.search.value = withoutPareto(controls.search.value);else if(step.key === 'frontier') controls['frontier-only'].checked = false;else if(step.key === 'search') controls.search.value = '';}}
+    // The status line says what the filters hide, and offers only fixes that change the results, with honest counts.
+    function renderFilterNote(queries){
+      const metric = controls.metric.value, total = models.filter(model => metricValue(model,metric) !== null).length;
+      const action = (key,label) => '<button type="button" data-widen="' + key + '">' + label + '</button>';
+      const part = (text,key,label) => '<span class="note-part">' + text + (key ? action(key,label) : '') + '</span>';
+      // "N more …" when rows are only added; the new total when the change also swaps rows out.
+      const delta = (effect,more,all) => effect.lost ? effect.total + ' results ' + all : effect.gained + ' more ' + more;
+      const parts = [];
+      if(planFilter){const tier = subscriptionTiers[planFilter.provider].find(item => item.name === planFilter.name), effect = pinUndo;parts.push(part('Only ' + planName(planFilter.provider,tier) + ' · $' + tier.price + '/mo' + (effect.changed && (effect.gained || effect.lost) ? ' · ' + delta(effect,'on other plans','across all plans') : ''),'plan','Remove plan pin'));}
+      else {const typedPlans = queries.length ? [...new Set(shown.filter(model => (subscriptionTiers[model.provider] ?? []).some(tier => tierNamed(model.provider,tier,queries))).map(planText))] : [];if(typedPlans.length){const effect = widenEffect('broaden');parts.push(part((typedPlans.length === 1 ? 'Plan: ' : 'Plans: ') + typedPlans.join(', '),effect.changed ? 'broaden' : '','Show all plans'));}}
+      // A plan name such as "ChatGPT Plus" outside the price setting points at its own price range.
+      const tierMatch = !shown.length && queries.length ? Object.entries(subscriptionTiers).flatMap(([provider,tiers]) => tiers.map(tier => ({provider,tier}))).find(({provider,tier}) => tierNamed(provider,tier,queries)) : null;
+      const rangeKey = tierMatch && Object.keys(costRanges).find(key => tierMatch.tier.price >= costRanges[key][0] && tierMatch.tier.price <= costRanges[key][1]);
+      const rangeGain = rangeKey && String(budget) !== rangeKey && !(planFilter && widenEffect('plan').total) ? widenEffect('range-' + rangeKey).total : 0;
+      const floorEffect = widenEffect('floor'), priceEffect = budget === 'best' || rangeGain ? null : widenEffect('budget'), tradeoffEffect = controls['frontier-only'].checked ? widenEffect('frontier') : null;
+      if(rangeGain) parts.push(part(planName(tierMatch.provider,tierMatch.tier) + ' costs $' + tierMatch.tier.price + '/mo','range-' + rangeKey,'Show that price'));
+      if(floorEffect.gained) parts.push(part(delta(floorEffect,'with any ' + (bugAxis() ? 'rating' : scoreName() + ' score'),'with any ' + (bugAxis() ? 'rating' : 'score')),'floor',bugAxis() ? 'Show all ratings' : 'Show all scores'));
+      if(priceEffect?.gained) parts.push(part(delta(priceEffect,'at other prices','at any price'),'budget','Show all prices'));
+      if(tradeoffEffect?.gained) parts.push(part(tradeoffEffect.gained + ' hidden by Best tradeoffs only','frontier','Show them'));
+      if(!shown.length && !rangeGain && !floorEffect.gained && !priceEffect?.gained && !tradeoffEffect?.gained && !(planFilter && widenEffect('plan').total)){
+        // Otherwise the narrowest fix that actually shows something: widen price and score, clear the search, or clear every filter.
+        if(widenEffect('all').total) parts.push(part('Matches exist outside these filters','all',planFilter ? 'Show all plans, prices and scores' : 'Show all prices and scores'));
+        else if(queries.length && widenEffect('search').total) parts.push(part('Nothing in the comparison matches this search','search','Clear search'));
+        else parts.push(part('These filters exclude everything','clear','Clear all filters'));
+      }
+      const searchText = controls.search.value.trim();
+      document.getElementById('filter-note').innerHTML = (shown.length ? 'Showing <strong>' + shown.length + '</strong> of ' + total + ' configurations' : '<strong>No matches</strong>' + (searchText ? ' for “' + searchText.replace(/[&<>"]/g,character => '&#' + character.charCodeAt(0) + ';') + '”' : '') + ' with these filters') + (parts.length ? '.' : '') + parts.join('');
     }
     function render(){
-      if(!bugAxis() && sortKey === 'bugScore'){sortKey = 'tasks20';sortDirection = -1;}
-      const terms = controls.search.value.toLowerCase().split(',').map(query => query.trim()).filter(Boolean);
-      const includePareto = terms.includes('pareto');
-      const queries = terms.filter(query => query !== 'pareto');
-      const available = models.filter(model => matchesCostRange(model) && metricValue(model,controls.metric.value) !== null);
-      const unfilteredFrontier = includePareto ? pareto(available,controls.metric.value) : [];
-      eligible = available.filter(model => rating(model,controls.metric.value) >= Number(controls.floor.value) && (unfilteredFrontier.includes(model) || (!queries.length && !includePareto) || queries.some(query => matchesSearch(model,query))));
-      frontier = includePareto ? unfilteredFrontier.filter(model => eligible.includes(model)) : pareto(eligible,controls.metric.value);
-      shown = (controls['frontier-only'].checked ? frontier : eligible).slice().sort((a,b) => sortDirection * (sortKey === 'model' ? a.model.localeCompare(b.model) || effortOrder.indexOf(a.reasoning) - effortOrder.indexOf(b.reasoning) : sortKey === 'provider' ? a.provider.localeCompare(b.provider) || a.model.localeCompare(b.model) || effortOrder.indexOf(a.reasoning) - effortOrder.indexOf(b.reasoning) : sortKey === 'reasoning' ? effortOrder.indexOf(a.reasoning) - effortOrder.indexOf(b.reasoning) || a.model.localeCompare(b.model) : sortKey === 'bugScore' ? bugScore(a) - bugScore(b) : sortKey === 'tasks20' ? metricValue(a,controls.metric.value) - metricValue(b,controls.metric.value) : sortKey === 'multiplier' ? effectiveMultiplier(a) - effectiveMultiplier(b) : sortKey === 'intelligence' ? intelligenceScore(a) - intelligenceScore(b) : (a[sortKey] ?? -Infinity) - (b[sortKey] ?? -Infinity) || 0));
+      if(!bugAxis() && ['bugScore','fixed'].includes(sortKey)){sortKey = 'tasks20';sortDirection = -1;}
+      const current = compute(), queries = current.queries, includePareto = current.includePareto;
+      eligible = current.eligible;
+      frontier = current.frontier;
+      shown = (controls['frontier-only'].checked ? frontier : eligible).slice().sort((a,b) => sortDirection * (sortKey === 'model' ? a.model.localeCompare(b.model) || effortOrder.indexOf(a.reasoning) - effortOrder.indexOf(b.reasoning) : sortKey === 'provider' ? planText(a).localeCompare(planText(b)) || a.model.localeCompare(b.model) || effortOrder.indexOf(a.reasoning) - effortOrder.indexOf(b.reasoning) : sortKey === 'reasoning' ? effortOrder.indexOf(a.reasoning) - effortOrder.indexOf(b.reasoning) || a.model.localeCompare(b.model) : sortKey === 'bugScore' ? bugScore(a) - bugScore(b) : sortKey === 'fixed' ? a.bugHunt.fixed - b.bugHunt.fixed : sortKey === 'tasks20' ? metricValue(a,controls.metric.value) - metricValue(b,controls.metric.value) : sortKey === 'multiplier' ? effectiveMultiplier(a) - effectiveMultiplier(b) : sortKey === 'intelligence' ? intelligenceScore(a) - intelligenceScore(b) : (a[sortKey] ?? -Infinity) - (b[sortKey] ?? -Infinity) || 0));
       if(!pinned || !shown.some(model => model.id === selected)) selected = shown[0]?.id || null;
       document.querySelectorAll('[data-metric]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.metric === controls.metric.value)));
-      document.querySelector('[data-sort="intelligence"]').textContent = basisLabel() + ' ↕';
-      document.getElementById('explorer-title').textContent = bugAxis() ? 'Bug-fixing value frontier' : 'Task value frontier';
+      controls.search.placeholder = compactQuery.matches ? 'Search models or plans' : 'Claude, ChatGPT, Gemini…';
+      document.getElementById('explorer-title').textContent = bugAxis() ? 'Cost per bug fixed' : 'Benchmark tasks per $1';
+      document.getElementById('metric-intro').innerHTML = bugAxis() ? 'Bug Hunt planted 105 bugs in real code and recorded which ones each setup fixed.<span class="intro-more"> Lower cost per fix is better, and the rating gives more credit for bugs few setups fix.</span>' : 'A task is one problem from the Artificial Analysis benchmark suite, priced at API rates.<span class="intro-more"> More tasks per $1 means more benchmark work for the same subscription spend.</span>';
       document.getElementById('metric-context').hidden = !bugAxis();
       document.getElementById('bug-method-note').hidden = !bugAxis();
       document.getElementById('early-resets-state').hidden = !controls['early-resets'].checked;
-      document.getElementById('chart-caption').textContent = (controls.metric.value === 'bugs' ? 'The horizontal scale is linear; the vertical scale is logarithmic and inverted, so cheaper fixes sit higher. The dotted line traces the selected model’s reasoning levels.' : 'Best uses each configuration’s highest recorded multiplier. Specific cost ranges show only matching plans, using their best multiplier within the range; task values stay normalized per $1. Dotted lines connect each model’s reasoning levels in effort order and don’t imply intermediate configurations.') + ' Active basis: ' + basisLabel() + '. Task throughput and task costs use the AA General Intelligence workload in both bases. Bug costs use Bug Hunt run evidence.';
-      document.getElementById('effort-legend').textContent = bugAxis() ? 'Selected model’s effort levels' : 'Model effort levels';
+      document.getElementById('chart-caption').textContent = (bugAxis() ? 'Higher means a lower cost per fix (log scale); further right means a better bug-fix rating. The solid line links the best tradeoffs. The dotted line joins the selected model’s other effort levels.' : 'Higher means more tasks per $1; further right means a higher ' + scoreName() + ' score. The solid line links the best tradeoffs: nothing shown beats them on both. Dotted lines join one model’s effort levels.') + (compactQuery.matches ? ' Tap a point for details.' : ' Click a point for details.') + ' Values use each plan’s estimated usage allowance; see Assumptions & caveats.';
+      document.getElementById('effort-legend').textContent = bugAxis() ? 'Selected model at other effort levels' : 'Same model at other effort levels';
       controls.budget.closest('label').hidden = false;
-      controls.penalty.closest('label').hidden = !bugAxis();controls['include-extras'].closest('label').hidden = !bugAxis();
+      document.querySelectorAll('.bug-option').forEach(option => option.hidden = !bugAxis());
       document.getElementById('penalty-error').hidden = !bugAxis() || controls.penalty.getAttribute('aria-invalid') !== 'true';
       document.getElementById('budget-error').hidden = controls.budget.checkValidity();
       document.getElementById('subscription-budget-help').hidden = false;
-      closeChooser();renderChart();renderTable();renderDetail();syncRowDetail();renderBugWeights();
-      document.getElementById('chart-status').textContent = shown.length + ' configurations visible · ' + frontier.length + (includePareto ? ' on the frontier for this cost range' : ' on the frontier among matches');
+      pinUndo = planFilter ? widenEffect('plan') : null;
+      const scopeChart = document.getElementById('scope-chart');scopeChart.innerHTML = scopeNote();scopeChart.hidden = !planFilter;
+      // The legend lists only subscriptions with points on the chart.
+      document.getElementById('provider-legend').innerHTML = Object.keys(colors).filter(provider => shown.some(model => model.provider === provider)).map(provider => '<span>' + markIcon(provider) + (legendNames[provider] || provider) + '</span>').join('');
+      closeChooser();renderChart();renderTable();renderDetail();syncRowDetail();renderBugWeights();renderPicks();renderFilterNote(queries);
+      document.getElementById('chart-status').textContent = shown.length + ' configurations visible · ' + frontier.length + (includePareto ? ' best tradeoffs for this price range' : ' best tradeoffs among them');
     }
     controls.search.addEventListener('input',render);
     document.querySelectorAll('[data-metric]').forEach(button => button.addEventListener('click',() => {if(controls.metric.value === button.dataset.metric) return;savedFloors[floorKey()] = controls.floor.value;controls.metric.value = button.dataset.metric;controls.metric.dispatchEvent(new Event('change'));}));
@@ -6417,11 +6117,11 @@ td.tasks-cell{white-space:nowrap}
     controls['intelligence-basis'].addEventListener('change',() => {configureFloor();render();});
     controls.floor.addEventListener('change',() => {savedFloors[floorKey()] = controls.floor.value;});
     ['floor','frontier-only','early-resets','include-extras'].forEach(id => controls[id].addEventListener('change',render));
-    controls.budget.addEventListener('change',() => {const valid = controls.budget.checkValidity();controls.budget.setAttribute('aria-invalid',String(!valid));document.getElementById('budget-error').hidden = valid;if(!valid) return;budget = controls.budget.value === 'best' ? 'best' : Number(controls.budget.value);render();});
+    controls.budget.addEventListener('change',() => {const valid = controls.budget.checkValidity();controls.budget.setAttribute('aria-invalid',String(!valid));document.getElementById('budget-error').hidden = valid;if(!valid) return;budget = controls.budget.value === 'best' ? 'best' : Number(controls.budget.value);if(planFilter && budget !== 'best'){const price = subscriptionTiers[planFilter.provider].find(tier => tier.name === planFilter.name).price;if(price < costRanges[budget][0] || price > costRanges[budget][1]) planFilter = null;}render();});
     controls.penalty.addEventListener('input',() => {const value = controls.penalty.valueAsNumber, valid = controls.penalty.checkValidity() && Number.isFinite(value * Object.values(bugCalibration.missWeights).reduce((sum,weight) => sum + weight,0) * 100);controls.penalty.setAttribute('aria-invalid',String(!valid));document.getElementById('penalty-error').hidden = valid;if(!valid) return;penaltyStrength = value;savedFloors[floorKey()] = controls.floor.value;configureFloor();render();});
 
-    document.getElementById('reset').addEventListener('click',() => {for(const key in savedFloors) delete savedFloors[key];controls.search.value = '';controls['intelligence-basis'].value = 'engineering';controls.metric.value = 'tasks';controls.budget.value = 'best';controls.penalty.value = '0';penaltyStrength = 0;controls['include-extras'].checked = false;controls.penalty.removeAttribute('aria-invalid');document.getElementById('penalty-error').hidden = true;controls.budget.removeAttribute('aria-invalid');document.getElementById('budget-error').hidden = true;controls['frontier-only'].checked = false;controls['early-resets'].checked = false;budget = 'best';sortKey = 'tasks20';sortDirection = -1;selected = null;pinned = false;configureFloor();render();});
-    document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click',() => {const key = button.dataset.sort;sortDirection = sortKey === key ? -sortDirection : (['model','provider','reasoning'].includes(key) ? 1 : -1);sortKey = key;render();}));
+    document.getElementById('reset').addEventListener('click',() => {for(const key in savedFloors) delete savedFloors[key];controls.search.value = '';controls['intelligence-basis'].value = 'engineering';controls.metric.value = 'tasks';controls.budget.value = 'best';controls.penalty.value = '0';penaltyStrength = 0;controls['include-extras'].checked = false;controls.penalty.removeAttribute('aria-invalid');document.getElementById('penalty-error').hidden = true;controls.budget.removeAttribute('aria-invalid');document.getElementById('budget-error').hidden = true;controls['frontier-only'].checked = false;controls['early-resets'].checked = false;budget = 'best';sortKey = 'tasks20';sortDirection = -1;selected = null;pinned = false;expanded = null;planFilter = null;configureFloor();render();});
+    document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click',() => {const key = button.dataset.sort;sortDirection = sortKey === key ? -sortDirection : (['model','provider','reasoning'].includes(key) || (key === 'tasks20' && bugAxis()) ? 1 : -1);sortKey = key;render();}));
     // Clicks pick the nearest mark, so overlapping hit areas never hand the click to whichever painted last.
     chart.addEventListener('mousedown',event => {if(event.target.closest('[data-id]')) event.preventDefault();});
     chart.addEventListener('click',event => {
@@ -6446,7 +6146,36 @@ td.tasks-cell{white-space:nowrap}
       event.preventDefault();
       chart.querySelector('[data-id="' + order[Math.max(0,Math.min(order.length - 1,next))].id + '"]').focus();
     });
-    rows.addEventListener('click',event => {const button = event.target.closest('[data-id]');if(button) selectModel(button.dataset.id);});
+    // A row click toggles its inline details; the chart and sidebar follow the selection.
+    rows.addEventListener('click',event => {const button = event.target.closest('[data-id]');if(button) selectModel(button.dataset.id,expanded === button.dataset.id && selected === button.dataset.id ? null : button.dataset.id);});
+    document.getElementById('picks').addEventListener('click',event => {
+      const show = event.target.closest('[data-plan-provider]');
+      if(show){const tier = subscriptionTiers[show.dataset.planProvider].find(item => item.name === show.dataset.planTier);applySteps(show.dataset.planProvider,tier,planSteps(show.dataset.planProvider,tier));render();const note = document.getElementById('filter-note');note.scrollIntoView({block:'nearest'});note.focus({preventScroll:true});return;}
+      const pick = event.target.closest('[data-pick]');if(!pick) return;const id = pick.dataset.pick, model = models.find(item => item.id === id);
+      // A card line opens that setting valued on that card's plan, and reveals it if Best tradeoffs only hid it.
+      const tier = subscriptionTiers[pick.dataset.provider].find(item => item.name === pick.dataset.tier), steps = lineSteps(model,tier);
+      applySteps(model.provider,tier,steps);
+      if(steps.length) render();
+      selectModel(id,compactQuery.matches ? id : null);
+      // Take the visitor, and keyboard focus, to the details: the expanded row on phones, the chart and its detail panel elsewhere.
+      const behavior = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+      if(compactQuery.matches){const row = rows.querySelector('tr.selected');row?.scrollIntoView({block:'start',behavior});row?.querySelector('.model-button').focus({preventScroll:true});}
+      else{document.querySelector('.chart-layout').scrollIntoView({block:'start',behavior});chart.querySelector('[data-id="' + id + '"]')?.focus({preventScroll:true});}
+    });
+    document.addEventListener('click',event => {
+      const trigger = event.target.closest('#filter-note [data-widen], .scope-note [data-widen]'), key = trigger?.dataset.widen, fromChart = !!trigger?.closest('#scope-chart'), fromRow = !!trigger?.closest('.row-detail');
+      if(!applyWiden(key)) return;
+      savedFloors[floorKey()] = controls.floor.value;controls.budget.removeAttribute('aria-invalid');
+      render();
+      const target = fromChart ? chart.querySelector('[tabindex="0"]') : fromRow ? rows.querySelector('tr.selected .model-button') : null;
+      if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:'instant'});}
+      else document.getElementById('filter-note').focus?.();
+    });
+    // More options opens inline below the controls, so it never covers the status line or results.
+    const moreToggle = document.getElementById('more-toggle'), morePanel = document.getElementById('more-panel');
+    moreToggle.addEventListener('click',() => {const open = morePanel.hidden;morePanel.hidden = !open;moreToggle.setAttribute('aria-expanded',String(open));});
+    const latestInput = models.map(model => model.sourceDate).filter(Boolean).sort().at(-1);
+    if(latestInput) document.getElementById('data-date').textContent = 'Data checked ' + new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(latestInput + 'T00:00:00Z'));
     document.getElementById('export').addEventListener('click',() => {
       const header = ['Model','Reasoning','General Intelligence','Subscription','Multiplier', controls.metric.value === 'bugs' ? 'Subscription $ / ' + fixLabel() : 'Tasks / $1 subscription spend','Pareto among matching configurations'];
       const csvRows = shown.map(model => [model.model,model.reasoning,model.intelligence ?? '',model.provider,effectiveMultiplier(model),estimate(model).toFixed(controls.metric.value === 'bugs' ? 6 : 1),frontier.includes(model) ? 'Yes' : 'No']);
@@ -6461,7 +6190,6 @@ td.tasks-cell{white-space:nowrap}
     });
     document.addEventListener('click',event => {if(event.target.closest('[data-open-method]')) document.getElementById('method').open = true;});
     compactQuery.addEventListener('change',render);
-    document.getElementById('provider-legend').innerHTML = Object.keys(colors).map(provider => '<span>' + markIcon(provider) + (legendNames[provider] || provider) + '</span>').join('');
     configureFloor();
     render();
   </script>

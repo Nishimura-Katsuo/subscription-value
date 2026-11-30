@@ -6,11 +6,11 @@ This project compares model configurations using subscription spending, benchmar
 
 ## Current input snapshot — 29 November 2026
 
-The comparison contains **86 configurations**, each with an **AA Intelligence Index v5.0.2** score and **AA Engineering Index** score matched to its model, effort, and route or fallback. The 29 November refresh rechecks every AA input after AA moved to v5.0.2, which replaced Terminal-Bench 4.0 with 4.1 and regraded FrontierCode-AA 2.0. Most scores moved by under 0.3 points; ten rounded scores and six task costs changed. It also values Antigravity at all four paid tiers, adds Gemini 4 Hydrogen at four efforts, and adds GPT-6.2 Bug Hunt evidence. Muse Wonder Full is excluded because it still has no API task cost.
+The comparison contains **74 configurations** from OpenAI, Anthropic, Google, Meta and xAI subscriptions, each with an **AA Intelligence Index v5.0.2** score and **AA Engineering Index** score matched to its model, effort, and route or fallback. The 29 November refresh rechecks every AA input after AA moved to v5.0.2, which replaced Terminal-Bench 4.0 with 4.1 and regraded FrontierCode-AA 2.0. Most scores moved by under 0.3 points; ten rounded scores and six task costs changed. It also values Antigravity at all four paid tiers, adds Gemini 4 Hydrogen at four efforts, and adds GPT-6.2 Bug Hunt evidence. Muse Wonder Full is excluded because it still has no API task cost. On 30 November the Kimi and OpenCode Go routes (Kimi K3.1 Pro, DeepSeek, GLM, MiMo, Qwen, MiniMax and Step) were dropped from the comparison. Bug difficulty is now calibrated on every current Bug Hunt result, not only the compared models (see Bugs mode).
 
-**78 configurations have complete Bug Hunt evidence in this snapshot and 8 are tasks-only:** Muse Wonder High (both modes), Muse Ember Max/XHigh, MiniMax M3.1 Flash, Step 5 Preview, Qwen3.8 Max (0902), and GLM-5.3 Low. The inputs use the 29 November check of Bug Hunt's 25 November update. GPT-6.2 Astra and Sol use Codex CLI 0.166.0 means of three, or five for Astra High and XHigh, judged by Grok 4.7. Neon uses the 25 November Antigravity CLI 1.5.16 reruns, which supersede the 19 November rows. Hydrogen uses means of three judged by Codex gpt-6.1-sol. GPT-6.2 Astra Max now has the highest bug-fix rating, 32.5, ahead of Astra XHigh (30.2) and Neon XHigh (30.1). On 23 November Bug Hunt began showing only labs' own harnesses; DeepSeek's OpenCode High mean still matches its harness comparison data, and the OpenCode Max mean keeps the 20 November snapshot. Every other recorded row still matches. AA input-check dates and original Bug Hunt run dates are stored separately. [Bug Hunt source data](https://bughunt.productcompass.pm/data/benchmark.json)
+**70 configurations have complete Bug Hunt evidence in this snapshot and 4 are tasks-only:** Muse Wonder High (both modes) and Muse Ember Max/XHigh. The inputs use the 29 November check of Bug Hunt's 25 November update. GPT-6.2 Astra and Sol use Codex CLI 0.166.0 means of three, or five for Astra High and XHigh, judged by Grok 4.7. Neon uses the 25 November Antigravity CLI 1.5.16 reruns, which supersede the 19 November rows. Hydrogen uses means of three judged by Codex gpt-6.1-sol. GPT-6.2 Astra Max has the highest bug-fix rating, 37.8, ahead of Astra XHigh (35.3) and Neon XHigh (35.2). Every other recorded row still matches. AA input-check dates and original Bug Hunt run dates are stored separately. [Bug Hunt source data](https://bughunt.productcompass.pm/data/benchmark.json)
 
-Two subscription inputs changed with new evidence. OpenAI said on 26 November that a launch billing bug had discounted GPT-6.2 usage, so Sol's launch-period Plus estimate is divided by 1.25 (below). OpenCode Go now lists GLM-5.3 at **$200 / $400** a month on Go / Go Plus, up from $15 / $120. New-plan X Subscription research still supplies no independently measured API-dollar allowance, so its provisional multipliers remain unchanged. A [27 November MulletIQ two-account Ultra estimate](https://mulletiq.com/blog/claude-fable-5-2-usage-limits) implies about 27.8× for Fable and 54× for Opus, against the user-directed 30.2× and 73.3×; those user-directed values are retained. Models or tiers without an exact benchmark match, recorded subscription-route assumption, or usable cost/multiplier basis remain unranked.
+One subscription input changed with new evidence. OpenAI said on 26 November that a launch billing bug had discounted GPT-6.2 usage, so Sol's launch-period Plus estimate is divided by 1.25 (below). New-plan X Subscription research still supplies no independently measured API-dollar allowance, so its provisional multipliers remain unchanged. A [27 November MulletIQ two-account Ultra estimate](https://mulletiq.com/blog/claude-fable-5-2-usage-limits) implies about 27.8× for Fable and 54× for Opus, against the user-directed 30.2× and 73.3×; those user-directed values are retained. Models or tiers without an exact benchmark match, recorded subscription-route assumption, or usable cost/multiplier basis remain unranked.
 
 ### GPT-6.2 Astra and Sol
 
@@ -24,17 +24,23 @@ The embedded JSON in [docs/index.html](docs/index.html), configuration details, 
 
 ## General and Engineering intelligence
 
-The **General / Engineering** selector chooses the score used for task comparisons. General uses `intelligence` (AA Intelligence Index v5.0.2); Engineering uses `engineering` (AA Engineering Index). Changing the basis updates task ratings, rating sorting and filters, rankings, Pareto frontiers, details, and CSV exports. Bug ratings come from Bug Hunt fix rates and are the same in both bases.
+The **General / Engineering** selector (**Score type** under **More options**) chooses the score used for task comparisons. General uses `intelligence` (AA Intelligence Index v5.0.2); Engineering uses `engineering` (AA Engineering Index). Changing the basis updates task ratings, rating sorting and filters, rankings, Pareto frontiers, details, and CSV exports. Bug ratings come from Bug Hunt fix rates and are the same in both bases.
 
 Engineering is the default. The default task floors are **43 General** and **47 Engineering**, matching Terra 6.1 High’s recorded v5.0.2 intelligence scores. Each metric/basis combination remembers its own floor. Bugs mode defaults to **No floor** in both bases. Reset all restores Engineering, the default floors, penalty strength `0`, and planted-only bug costs.
 
 **Task throughput always uses AA's General Intelligence Index workload cost**, including when Engineering is selected. The Engineering setting changes the capability comparison; it does not turn that cost into an engineering-specific task cost.
 
+## Best-plan cards
+
+The three cards above the chart rate **plans** (provider, tier and monthly fee), not single settings. A model counts if any of its settings is on the current best-tradeoff line. It then counts at every effort level that passes the filters, on every plan that offers it, valued at that plan's multiplier. Score is scaled linearly to 0–1 across the rated plans, and value is scaled to 0–1 on a log scale. Each plan's own best tradeoffs form a step curve, f(s) = the best value reached at a score of at least s. **Overall** is the area under that curve, **throughput** weights it by 2 − 2s, and **intelligence** by 2s. In bug mode the lenses are named cost efficiency, bug-fixing and overall. The cards show three distinct plans. A lens whose leader already has a card shows the next plan. A pricier tier with an identical curve is grouped with the cheaper one. Ratings are relative to the plans compared under the current filters.
+
+Searching a plan name, such as `chatgpt pro $200` or `claude max $100`, values that provider's settings on the named tier. **Show only this plan** pins a tier until it is removed. The status line under the filters offers a fix only when it changes the results, with exact counts.
+
 ## What a subscription dollar means
 
 Dollar amounts represent **subscription fees**, excluding API credits and on-demand charges. Fable's figures use dollars allocated to its half-plan share, expressed as a full-plan equivalent. API-equivalent costs normalize subscription value; they are not the spending being compared.
 
-A multiplier estimates how much API-equivalent usage a subscription dollar buys. The following are recorded baseline estimates, shared across reasoning levels. Best selects each configuration’s highest recorded multiplier; a specific monthly cost range selects the best matching tier below. Neither setting multiplies graph values:
+A multiplier estimates how much API-equivalent usage a subscription dollar buys. The following are recorded baseline estimates, shared across reasoning levels. Best (the app's **Any price** setting) selects each configuration’s highest recorded multiplier; a specific monthly cost range selects the best matching tier below. Neither setting multiplies graph values:
 
 | Subscription | Multiplier used | Basis |
 | --- | ---: | --- |
@@ -47,14 +53,8 @@ A multiplier estimates how much API-equivalent usage a subscription dollar buys.
 | GPT-6.1 Terra | 13.7× | Community Plus estimate 6.85× ×2 for Pro, by user direction |
 | GPT-6 Luna | 16.7× | Community Plus estimate 8.35× ×2 for Pro, by user direction |
 | GPT-6 Astra | 25.7× | Community Plus estimate 12.85× ×2 for Pro, by user direction |
-| OpenCode Go · DeepSeek Flash 1017 High/Max | 10× | Published $100 monthly model allowance / $10 subscription |
-| OpenCode Go · GLM-5.3 Flash Max, MiMo-V2.6-Flash Default | 6× | $60 monthly model allowance / $10 subscription |
-| OpenCode Go · MiniMax M3.1 Flash | 2× | $20 monthly model allowance / $10 subscription |
-| OpenCode Go · GLM-5.3 Low/Max | 20× | $200 monthly model allowance / $10 subscription, raised from $15 by the 29 November check |
 | Antigravity Ultra 5x · Gemini 4 Neon and Hydrogen | 26.1× | 19 November per-call measurement: $600/week shared Gemini pool, drawn at 1× API price; Pro and interpolated Plus match per dollar, interpolated Ultra 20x doubles it |
 | Antigravity Ultra 5x · Argon and Carbon variants | 8.7× | Same $600/week pool drawn at 3× their launch API price, or $200/week; two independent measurements agree |
-| OpenCode Go · MiMo Pro, Step 5, Kimi K3.1 Pro, Qwen Max 0902 | 1.5× | $15 monthly model allowance / $10 subscription |
-| Kimi | 11× baseline | User estimate anchored to Plus $19; other tiers scale by relative credits per dollar |
 | X Subscription (provisional) | Tier-dependent; legacy anchor 20.7× | Author's $60 Cursor Pro+ exports, transferred using Cursor's provisional 2× coding-usage comparison |
 | Muse Standard · Spark 1.3, Wonder, Ember | 11.1× ±0.5 | Derived Spark Power Usage value at Standard API prices; transferred to Wonder and Ember by inference |
 | Muse Contributor · Spark 1.3, Wonder | 137× ±39 | Same plan and derivation, valued at Standard API prices; Wonder assumes Spark's Contributor uplift |
@@ -62,17 +62,9 @@ A multiplier estimates how much API-equivalent usage a subscription dollar buys.
 
 The **$100/$200/$500 Pro tiers** use twice Plus’s API-equivalent value per subscription dollar, by user direction following the 29 October allowance increase. On **10 November 2026**, Terra, Luna, and GPT-6 Astra adopt the [community Plus estimates](https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/): **6.85×, 8.35×, and 12.85×**, respectively, giving Pro **13.7×, 16.7×, and 25.7×**. GPT-6.1 Sol retains **10.6× Plus / 21.2× Pro**. A Pro tier with fee `P` has estimated monthly API value `Plus monthly value × 2 × P / $20`; dividing by `P` leaves twice the Plus multiplier. Best, $99–$100, and $199–$500 select Pro; $19–$30 selects Plus. Other specific ranges exclude ChatGPT. These community estimates use one account’s five-hour tests, extrapolated to six windows per week and a 30-day month; Luna and GPT-6 Astra were carried forward without fresh retests. They are provisional, not independent full-week or Pro-tier measurements. Task throughput is recalculated before rounding, bug costs use the selected tier, and the optional early-reset scenario applies afterward. The 10 November change only updated subscription assumptions.
 
-These remain **supplied assumptions**, not separate current measurements for every model. The public [SemiAnalysis study of 5 October](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) is paywalled; the repository does not contain a complete derivation or the private Cursor exports. The X Subscription allowance is inferred below rather than independently measured; Kimi uses its legacy estimate as the user-confirmed Plus $19 anchor for tier scaling. Cursor's observed usage mixed Claude and Grok; applying its full multiplier to Grok assumes both available usage pools can be allocated to it. Fable's allocation normalization does not increase its allowance or include the remaining half-plan's value. Model availability and actual account limits still apply.
+These remain **supplied assumptions**, not separate current measurements for every model. The public [SemiAnalysis study of 5 October](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x) is paywalled; the repository does not contain a complete derivation or the private Cursor exports. The X Subscription allowance is inferred below rather than independently measured; Cursor's observed usage mixed Claude and Grok; applying its full multiplier to Grok assumes both available usage pools can be allocated to it. Fable's allocation normalization does not increase its allowance or include the remaining half-plan's value. Model availability and actual account limits still apply.
 
 For a verified model sub-limit with spending allocation fraction `f`, use the same normalization as Fable: divide the model's full-fee multiplier by `f`, and describe spending as allocated subscription dollars. A separate quota pool or higher per-token quota weight alone does not establish `f`; do not invent an allocation uplift. Antigravity's estimate uses weekly usage extrapolated to monthly value, with five-hour windows excluded as requested.
-
-### OpenCode Go routes and prices
-
-Recorded Go baselines use the **$10/month Go plan** and its [current published terms](https://opencode.ai/v2/docs/console/go/). Allowance multipliers are derived, not measured consumption. Five-hour and weekly limits are 20% and 50% of monthly allowance; Go Plus $40 overrides apply in the $39–$60 range, or under Best when they improve that model’s multiplier; see the tier table below. Source benchmark performance transfers to the Go route by assumption, requiring the same model revision, reasoning behavior, and applicable context limits.
-
-MiMo Pro and Qwen task costs are conditionally repriced from AA's weighted token-cost breakdown to current Go rates at identical token usage and cache behavior. AA's cache-write rate is inferred as the input rate from complete token/cost accounting, rather than an explicit rate quote. MiMo Pro's exact AA cost is about `$0.25718036`, the Go-matched cost about `$0.25747725`, and the stored rounded task cost `$0.26`. Qwen's corresponding values are `$10.02389157`, `$10.85307618`, and `$10.85`. Their conversion factors are retained in `taskPriceFactor`. **`benchmarkCost` already includes this conversion; never multiply by the factor again.** DeepSeek Flash uses AA peak rates for tasks and the corresponding off-peak basis for Bug Hunt bills.
-
-Raw historical Bug Hunt bills remain source evidence. Do not reprice them without a supported token-price basis. Kimi subscription and Go rows reuse the same performance evidence across different subscription scenarios, rather than representing independent replications. Kimi K3.1 Pro’s current AA metadata explicitly specifies Max, consistent with its documented default. One failed repo-2 Bug Hunt attempt was rerun; counting it as zero lowers mean planted fixes from 36 to 32. MiMo Pro retains its source Default effort and mixed-judge caveat. GLM-5.3 Max's single complete run is admitted with a repeatability warning; the accepted effort was not independently measured. The new GLM Flash Max and MiMo Flash Default results are three-run means; GLM Flash replication configuration is unverified because token/context accounting was unavailable and CLI builds differed. Their planted fixes / extras / run costs are `17.7 / 3.3 / $1.03` and `23.3 / 7.3 / $0.49`. DeepSeek Flash 1017 High uses its five-run OpenCode mean, `36.6 / 25.6 / $0.79`, with the source's off-peak price basis; global-region access is required. Route and effort equivalence remain assumptions. Qwen's AA revision is explicitly **0902**, while Go uses an undated alias. Alias equivalence is assumed, and the undated Bug Hunt model cannot establish the same revision, so Qwen remains tasks-only. MiniMax and Step have no matching Bug Hunt runs.
 
 ### Gemini on Antigravity tiers
 
@@ -152,9 +144,9 @@ Displayed tasks / subscription $ = round(selected multiplier / benchmarkCost, 1 
 tasks20 = 20 × round(recorded baseline multiplier / benchmarkCost, 1 decimal)
 ```
 
-**Best is the default monthly cost option**, followed by **$5, $8–$15, $19–$30, $39–$60, $99–$100, and $199–$500**. Best uses the highest recorded multiplier for each model/subscription configuration across its known price points. When values tie, the cheapest plan wins. DeepSeek Flash and GLM-5.3 Low/Max use Go $10 at 10× and 20×; Muse uses Power $50, ChatGPT uses Pro $100, and Antigravity uses the interpolated Ultra 20x $199.99.
+**Best is the default monthly cost option**, followed by **$5, $8–$15, $19–$30, $39–$60, $99–$100, and $199–$500**. Best uses the highest recorded multiplier for each model/subscription configuration across its known price points. When values tie, the cheapest plan wins. Muse uses Power $50, ChatGPT uses Pro $100, and Antigravity uses the interpolated Ultra 20x $199.99.
 
-A specific range shows **only configurations with a recorded plan price inside that range**, using the highest multiplier among matching price points. Thus $19–$30 includes Kimi Plus $19, Claude Pro $20, ChatGPT Plus $20, and X Premium $30; $39–$60 includes Kimi Pro $39, Go Plus $40, and Muse Power $50. Antigravity Plus $4.99 (Hydrogen only) falls in $5, Pro $19.99 in $19–$30, Ultra 5x $99.99 in $99–$100, and Ultra 20x $199.99 in $199–$500. Claude’s $20/$100/$200 plans retain the same per-model multiplier by user direction, including Fable’s separate allocation-normalized value on Max/Ultra only. Kimi’s tiers use the user-confirmed scaling below.
+A specific range shows **only configurations with a recorded plan price inside that range**, using the highest multiplier among matching price points. Thus $19–$30 includes Claude Pro $20, ChatGPT Plus $20, and X Premium $30; $39–$60 includes Muse Power $50. Antigravity Plus $4.99 (Hydrogen only) falls in $5, Pro $19.99 in $19–$30, Ultra 5x $99.99 in $99–$100, and Ultra 20x $199.99 in $199–$500. Claude’s $20/$100/$200 plans retain the same per-model multiplier by user direction, including Fable’s separate allocation-normalized value on Max/Ultra only.
 
 The control applies to both metrics, search (including `pareto`), charts, tables, details, and exports. The Pareto search uses the frontier within the selected price range before text and floor filtering. Task values stay per **$1**, and bug values remain subscription dollars per fix.
 
@@ -166,33 +158,9 @@ For example, Terra Low at the $20 ChatGPT tier uses `6.85 / $0.07`, rounded to *
 
 [Official OpenAI pricing](https://learn.chatgpt.com/docs/pricing) confirms Plus $20 and Pro $100/$200/$500. The October 29 doubling and its scope remain the user's supplied assumption; the public pricing page does not establish that measured API-dollar value. Both lower and higher tier estimates transfer across the recorded model configurations; this does not verify every model's availability on each tier.
 
-[OpenCode Go's current allowance table](https://opencode.ai/v2/docs/console/go/) supports model-specific overrides at **$40**:
-
-| Model group | Go $10 multiplier | Go Plus $40 multiplier |
-| --- | ---: | ---: |
-| DeepSeek Flash 1017 High/Max | 10× | 5× |
-| GLM-5.3 Flash Max | 6× | 4.5× |
-| MiMo-V2.6-Flash Default | 6× | 3× |
-| MiniMax Flash | 2× | 2× |
-| GLM-5.3 Low/Max | 20× | 10× |
-| Other included Go models | 1.5× | 1.5× |
-
-Monthly allowances are divided by the actual tier fee; a larger total quota does not necessarily improve value per dollar. Go Teams is a separate per-seat product, so the personal budget does not select it. Independent model pools and five-hour/weekly limits still apply.
-
 Claude’s **Pro $20, Max $100, and Ultra $200** plans use the same existing per-model multiplier by user direction: **73.3×** for Opus, **73.3× inferred** for Sonnet/Haiku, and **30.2×** for Fable. Best selects Pro $20 for other Claude models and Max $100 for Fable because equal multipliers prefer the cheapest eligible plan. Fable on Pro requires paid usage credits, excluded from this subscription-fee comparison. These are comparison assumptions applied across the recorded configurations.
 
 [Current Claude pricing](https://claude.com/pricing) includes Fable on Max and Ultra up to half the weekly allowance. [Ultra replaces Max 20x](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan): $200/month, 10× Pro weekly usage, with no five-hour cap for verified accounts. Max $100 has 5× Pro usage per week and per five-hour window. Separate monthly API credits are not counted. [October Opus 5.5 measurements](https://raw.githubusercontent.com/phuryn/experiments/main/subscription-multipliers/README.md) report Pro **42.0× ±4.5** and former Max 20x **45.3× ±1.0**. These predate current Ultra and do not independently establish each displayed model’s allowance; these historical experiments do not replace the newer user-directed Opus/Fable estimates or the retained Sonnet/Haiku assumptions.
-
-Kimi’s **Plus $19, Pro $39, Max $99, and Ultra $199** plans use the supplied screenshot’s **1/2/5/10** relative-credit ratios. The user confirmed **Plus $19 = the existing 11× multiplier**. Each tier uses `11 × relative credits × 19 / monthly price`; it scales API-equivalent allowance and divides by the actual fee.
-
-| Kimi plan | Monthly price | Relative credits | Estimated multiplier |
-| --- | ---: | ---: | ---: |
-| Plus | $19 | 1 | 11× |
-| Pro | $39 | 2 | 10.72× |
-| Max | $99 | 5 | 10.56× |
-| Ultra | $199 | 10 | 10.50× |
-
-Best selects Plus because it has the highest value per dollar. Calculations retain full precision. This is a user-directed transfer scenario from the existing estimate and supplied package ratios, rather than a separate usage measurement for each tier. The Kimi subscription scenario does not change the distinct OpenCode Go route. Current public Kimi pages do not independently confirm these USD tier prices and 1/2/5/10 Code-credit ratios; they remain the supplied scenario, rather than quotas inferred from Agent-credit or Chinese-market tables.
 
 **Antigravity:** Plus $4.99, Pro $19.99, Ultra 5x $99.99 and Ultra 20x $199.99 are valued in [Gemini on Antigravity tiers](#gemini-on-antigravity-tiers). Enterprise seats ($30+) come with $10–$15 of pooled monthly credits plus pay-as-you-go, which is a different product and is not ranked. Workspace plans do not include Antigravity quotas.
 
@@ -224,7 +192,7 @@ Legacy subscriptions are closed to new signups, but the [current official policy
 
 ## Bugs mode
 
-Bug Hunt supplies per-bug coverage, aggregate planted and unplanted fix counts, run counts, and source run costs. Match exact model and effort, omit superseded rows, and select the published current mean when available. A configuration is rated only when its per-bug coverage spans every recorded run. Partial fixes and claimed-only bugs receive no credit. **Single-run results are allowed for every model**, including Luna Low/Medium/High/XHigh, Haiku Low/Medium, and GLM Max, but a single run does not establish repeatability.
+Bug Hunt supplies per-bug coverage, aggregate planted and unplanted fix counts, run counts, and source run costs. Match exact model and effort, omit superseded rows, and select the published current mean when available. A configuration is rated only when its per-bug coverage spans every recorded run. Partial fixes and claimed-only bugs receive no credit. **Single-run results are allowed for every model**, including Luna Low/Medium/High/XHigh, and Haiku Low/Medium, but a single run does not establish repeatability.
 
 ### 1. Measure each configuration's fix rate per bug
 
@@ -241,7 +209,7 @@ Field fix rate = mean fix rate across Bug Hunt evidence sets
 Bug weight = 1 − field fix rate
 ```
 
-Every configuration with complete per-bug coverage contributes one evidence set; rows that share the same Bug Hunt result, such as Kimi through Kimi and through OpenCode Go, count once. This snapshot has **61 evidence sets**. A bug no configuration fixes is worth up to 1, and a bug every configuration fixes is worth 0. The 27 bugs nobody has fixed earn nothing and cost nothing. Calibration is global and independent of search, floors, cost range, penalty strength, and the intelligence basis.
+Every configuration with complete per-bug coverage contributes one evidence set; rows that share the same Bug Hunt result, such as Muse Standard and Contributor, count once. Calibration is not limited to the compared configurations: the page's `calibration-evidence` block holds every other current Bug Hunt result with complete per-bug coverage (superseded rows skipped; the two gpt-oss means lack per-bug data), plus two DeepSeek OpenCode harness-comparison means. This snapshot has **151 evidence sets**. A bug no configuration fixes is worth up to 1, and a bug every configuration fixes is worth 0. The 19 bugs nobody has fixed, matching Bug Hunt's published survivor count, earn nothing and cost nothing. Calibration is global and independent of search, floors, cost range, penalty strength, and the intelligence basis.
 
 This is an empirical difficulty proxy, not a proven difficulty scale or an official Bug Hunt score. Adding models or updating evidence can change weights and existing ratings, but one new evidence set moves any bug's weight by less than two percentage points.
 
@@ -293,11 +261,10 @@ Equal values on both axes do not dominate one another. The frontier normally rec
 ## Sources
 
 - [Community Plus allowance measurements](https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/) for the provisional Sol 6.2, Terra, Luna, and GPT-6 Astra estimates and user-directed Pro scaling.
-- [Theo's Slopalytics](https://slopalytics.com/) and its [T3 Code usage data](https://slopalytics.com/usage), plus [Theo's subscription usage analyses](https://x.com/theo/status/2119960608816988596), are additional sources to check during refreshes. Slopalytics' benchmark views use Artificial Analysis data; its T3 telemetry adds observed model/harness usage, token mix, and estimated API-equivalent costs. Subscription measurements need their own account, plan, workload, and quota caveats; adding these sources does not change the recorded multipliers.
 - [Artificial Analysis intelligence methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking) and [Engineering Index](https://artificialanalysis.ai/indexes/engineering); each embedded `aaSource` links the exact configuration used.
 - [Bug Hunt Bench](https://bughunt.productcompass.pm/), [source JSON](https://bughunt.productcompass.pm/data/benchmark.json), and [method](https://bughunt.productcompass.pm/method); 25 November source update checked on 29 November 2026, adding Neon 1.5.16 reruns, Hydrogen, and GPT-6.2.
 - [Coding Plan Index Ultra 5x quota measurement](https://subvalue.app/plans/google-ai-ultra-5x/) and its [per-call CSV](https://subvalue.app/data/google-ai-ultra-5x-quota-2026-11-19.csv), measured 19 November and checked 29 November 2026, for the shared $600/week Gemini pool, plus its [Pro measurement](https://subvalue.app/plans/google-ai-pro/) and the [27 November Pro A/B](https://discuss.ai.google.dev/t/205982) after Google merged the Argon bucket.
-- [OpenCode Go terms](https://opencode.ai/v2/docs/console/go/) and [Meta Muse subscriptions](https://dev.meta.ai/docs/muse-code/subscriptions).
+- [Meta Muse subscriptions](https://dev.meta.ai/docs/muse-code/subscriptions).
 - [SemiAnalysis study](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x), [Muse multiplier experiment](https://github.com/phuryn/experiments/tree/main/subscription-multipliers/04-muse-code), and author's private Cursor exports for the supplied multiplier assumptions.
 
 Sonnet and Haiku use the [community Opus-derived method](https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json), rebased to the adopted **73.3×** Opus anchor by user direction. If subscription quota weights follow API-price ratios, the models share the same API-equivalent value per subscription dollar. This is an inference, not independently measured Sonnet/Haiku usage. Haiku’s prompt-length pricing affects token capacity; no unverified short/long prompt mix is needed to transfer the API-value multiplier under that assumption.
@@ -317,7 +284,7 @@ The dataset is JSON inside `<script id="comparison-data">` in [docs/index.html](
 | `intelligence`, `engineering` | Rounded AA General v5.0.2 and Engineering scores | Match version, exact effort, and routing/fallback definition. |
 | `aaIndexVersion` | `5.0.2` | Configurations without matching v5.0.2 evidence are excluded. |
 | `aaIntelligenceExact`, `aaEngineeringExact` | Unrounded source scores | Provenance; calculations use the rounded active score. |
-| `aaTaskCostExact` | Unrounded AA General workload cost | Before any Go repricing. |
+| `aaTaskCostExact` | Unrounded AA General workload cost | Before any launch-price conversion. |
 | `taskPriceFactor` | General workload token-price conversion | Provenance; `benchmarkCost` already includes it. Defaults to 1. |
 | `benchmarkCost` | Rounded matched General workload cost per task | USD per task, not token price or total index cost; cents except four decimals below one cent. |
 | `multiplier` | Recorded baseline assumption above | Apply across reasoning levels; Fable is per allocated subscription dollar. |
@@ -333,7 +300,7 @@ The dataset is JSON inside `<script id="comparison-data">` in [docs/index.html](
 
 ## Selecting and validating source rows
 
-1. **Match identity before values.** Match model revision, effort, and route/fallback definition. Do not substitute a nearby model or its family's highest score. For unspecified Bug Hunt effort, the user-directed rule maps to the highest published effort for that exact model; retain and disclose the source effort. An unverified revision such as Qwen 0902 stays omitted from bugs mode.
+1. **Match identity before values.** Match model revision, effort, and route/fallback definition. Do not substitute a nearby model or its family's highest score. For unspecified Bug Hunt effort, the user-directed rule maps to the highest published effort for that exact model; retain and disclose the source effort. An unverified revision stays omitted from bugs mode.
 2. **Select current Bug Hunt rows.** Omit nonempty `superseded` rows. Use the published current exact-configuration mean when available, without also counting its component runs or selecting the best run. Resolve differing routes/conditions explicitly.
 3. **Keep evidence together.** Fix counts, extras, cost, run count, date, and coverage must come from the same selected row. Retain published precision and historical cost basis.
 4. **Validate coverage.** Require complete per-bug coverage, `coverage_runs == n_runs`, and integer hits between zero and `n_runs`. A mean row's `fixed_bugs` list need not be the intersection. For a single run, verify unique `fixed_bugs` IDs match its planted count, then set `coverage_runs = 1` and each hit to `1`; retain its repeatability warning.
@@ -344,14 +311,14 @@ The dataset is JSON inside `<script id="comparison-data">` in [docs/index.html](
 
 1. Use the embedded dataset from the desired Git commit. Live sources can change; private exports are unnecessary if you accept the supplied multipliers.
 2. Select General or Engineering and Best or a monthly cost range. Filter to plans in the selected range and resolve each configuration’s best matching multiplier, then recompute tasks per dollar from the already matched rounded `benchmarkCost`. For bugs, calibrate field fix rates globally, sum each configuration's fix-rate-weighted credit, subtract any miss penalty, and divide cost by mean planted fixes (plus extras only when counted).
-3. Apply scenario, mode, search, and floor settings. Search is case-insensitive and comma-separated terms use OR across model, effort, subscription, and country. For example, `opencode go,chatgpt` or `china,haiku`; `us` and `usa` exactly alias United States. Empty terms and surrounding spaces are ignored. Query carries across modes and affects tables, graphs, and exports. `pareto` includes the active-basis frontier within the selected cost range while preserving the displayed floor.
-4. Recompute filtered Pareto membership unless `pareto` requests frontier membership before text/floor filtering. Default task sorting is descending throughput; default bug sorting is ascending cost. Equal numeric sort values retain dataset order. Frontier only limits displayed rows afterward.
+3. Apply scenario, mode, search, and floor settings. Search is case-insensitive and comma-separated terms use OR across model, effort, subscription, and country. For example, `claude,chatgpt` or `gemini,haiku`; a plan name such as `chatgpt pro $200` values that provider on the named tier; `us` and `usa` exactly alias United States. Empty terms and surrounding spaces are ignored. Query carries across modes and affects tables, graphs, and exports. `pareto` includes the active-basis frontier within the selected cost range while preserving the displayed floor.
+4. Recompute filtered Pareto membership unless `pareto` requests frontier membership before text/floor filtering. Default task sorting is descending throughput; default bug sorting is ascending cost. Equal numeric sort values retain dataset order. Best tradeoffs only limits displayed rows afterward.
 5. Compare with filtered CSV output at full precision until formatting. Task screen values use up to one decimal and bug costs up to four; CSV task values use one decimal and bug costs six. Display rounding can hide differences used in dominance comparisons.
 
 ## Maintaining the comparison
 
 1. Collect exact-configuration AA v5.0.2 and Engineering evidence, task-cost price basis, and Bug Hunt dates, superseded status, cost kinds, and complete coverage. Verify allowance assumptions separately from performance evidence.
-2. Update embedded data in [docs/index.html](docs/index.html), exact provenance, rounded costs/scores, and `tasks20`. Do not apply `taskPriceFactor` twice. Preserve aggregate fixes versus per-bug coverage and run dates versus check dates.
+2. Update embedded data in [docs/index.html](docs/index.html). Its `calibration-evidence` block holds every other current Bug Hunt result with complete per-bug coverage; rebuild it from the source JSON on each Bug Hunt refresh, skipping superseded rows and rows already compared. Update exact provenance, rounded costs/scores, and `tasks20`. Do not apply `taskPriceFactor` twice. Preserve aggregate fixes versus per-bug coverage and run dates versus check dates.
 3. Run `node checks/report.mjs`. Preserve method checks for identities, rounding, eligibility, field fix rates, penalty identities, axes, ties, empty sets, and dominance. Independently recalculate snapshot expectations for counts, frontiers, source values, and derived throughput when inputs change.
 4. Run `node checks/run-browser.mjs` to execute [checks/browser.js](checks/browser.js) against the page in headless Chrome or Edge (set `CHROME` to override the path). Then preview both metrics and both intelligence bases, defaults, remembered floors, penalty input, the extras toggle, search, configuration details, early-reset scenario, and CSV exports. Calculation checks do not fully test the browser or downloaded source accuracy.
 
