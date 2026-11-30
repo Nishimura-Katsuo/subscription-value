@@ -26,7 +26,7 @@ The embedded JSON in [docs/index.html](docs/index.html), configuration details, 
 
 The **General / Engineering** selector (**Score type** under **More options**) chooses the score used for task comparisons. General uses `intelligence` (AA Intelligence Index v5.0.2); Engineering uses `engineering` (AA Engineering Index). Changing the basis updates task ratings, rating sorting and filters, rankings, Pareto frontiers, details, and CSV exports. Bug ratings come from Bug Hunt fix rates and are the same in both bases.
 
-Engineering is the default. The default task floors are **43 General** and **47 Engineering**, matching Terra 6.1 High’s recorded v5.0.2 intelligence scores. Each metric/basis combination remembers its own floor. Bugs mode defaults to **No floor** in both bases. Reset all restores Engineering, the default floors, penalty strength `0`, and planted-only bug costs.
+Engineering is the default. The default task floors are **43 General** and **47 Engineering**, matching Terra 6.1 High’s recorded v5.0.2 intelligence scores. Each metric/basis combination remembers its own floor. Bugs mode defaults to **No floor** in both bases. Reset all restores Engineering, the default floors, the full Low-to-Max effort range, penalty strength `0`, and planted-only bug costs.
 
 **Task throughput always uses AA's General Intelligence Index workload cost**, including when Engineering is selected. The Engineering setting changes the capability comparison; it does not turn that cost into an engineering-specific task cost.
 
@@ -35,6 +35,12 @@ Engineering is the default. The default task floors are **43 General** and **47 
 The three cards below the chart rate **plans** (provider, tier and monthly fee), not single settings. A model counts if any of its settings is on the current best-tradeoff line. It then counts at every effort level that passes the filters, on every plan that offers it, valued at that plan's multiplier. Score is scaled linearly to 0–1 across the rated plans, and value is scaled to 0–1 on a log scale. Each plan's own best tradeoffs form a step curve, f(s) = the best value reached at a score of at least s. **Overall** is the area under that curve, **throughput** weights it by 2 − 2s, and **intelligence** by 2s. In bug mode the lenses are named cost efficiency, bug-fixing and overall. The cards show three distinct plans. A lens whose leader already has a card shows the next plan. A pricier tier with an identical curve is grouped with the cheaper one. Ratings are relative to the plans compared under the current filters.
 
 Searching a plan name, such as `chatgpt pro $200` or `claude max $100`, values that provider's settings on the named tier. **Show only this plan** pins a tier until it is removed. The status line under the filters offers a fix only when it changes the results, with exact counts.
+
+## Effort range and price verdicts
+
+**Effort** keeps only configurations from one effort level to another, such as Medium to High. It applies before everything else, so the chart, the best-tradeoff line, the cards, the verdicts and the CSV all use only efforts inside the range. Moving one end past the other moves both. The status line offers **Show all efforts** when the range hides results.
+
+**Best plan by price** names, for each price band, the plan the Overall card would name if that band were selected, under every other current filter. Selecting a verdict selects its price band, and selecting it again returns to any price. Plan names drop parenthetical notes such as "(interpolated)"; the tooltip shows the full name and price.
 
 ## What a subscription dollar means
 

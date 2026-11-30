@@ -685,7 +685,8 @@
     'zzz':() => change('search','zzz','input'),
     'chatgpt plus at $19–$30':() => {change('budget','30');change('search','chatgpt plus','input');},
     'pinned Antigravity Plus + Engineering ≥65 + zzz':() => {planFilter = {provider:'Antigravity',name:'Plus (interpolated)'};render();change('floor','65');change('search','zzz','input');},
-    'pinned Claude Max + Best tradeoffs only':() => {get('frontier-only').click();planFilter = {provider:'Claude',name:'Max $100'};render();}
+    'pinned Claude Max + Best tradeoffs only':() => {get('frontier-only').click();planFilter = {provider:'Claude',name:'Max $100'};render();},
+    'High effort only + Engineering ≥65':() => {change('effort-max','High');change('effort-min','High');change('floor','65');}
   };
   for(const [name,setup] of Object.entries(scenarios)){
     get('reset').click();setup();
@@ -848,6 +849,36 @@
   assert(widen('search'), 'A search with no matches anywhere offers to clear it');
   widen('search').click();
   assert(get('search').value === '' && shown.length > 0, 'Clear search restores results');
+  get('reset').click();
+  // Effort range: both ends filter, the range never inverts, and the status line offers the way back.
+  change('effort-max','High');change('effort-min','Medium');
+  assert(shown.length > 0 && shown.every(model => ['Medium','High'].includes(model.reasoning)) && widen('effort'), 'Effort range keeps only efforts inside it and offers Show all efforts');
+  assert(planRatings().every(plan => plan.configs.every(model => ['Medium','High'].includes(model.reasoning))), 'Cards rate plans only at efforts inside the range');
+  change('effort-min','XHigh');
+  assert(get('effort-max').value === 'XHigh' && shown.every(model => model.reasoning === 'XHigh') && get('effort-legend').parentElement.hidden, 'Raising the lower end past the upper one moves both; one effort hides the effort-line legend');
+  change('effort-max','Low');
+  assert(get('effort-min').value === 'Low' && shown.every(model => model.reasoning === 'Low'), 'Lowering the upper end past the lower one moves both');
+  widen('effort').click();
+  assert(get('effort-min').value === 'Low' && get('effort-max').value === 'Max', 'Show all efforts restores the full range');
+  change('effort-min','High');get('reset').click();
+  assert(get('effort-min').value === 'Low' && get('effort-max').value === 'Max', 'Reset restores the full effort range');
+  // Verdicts: each price band names the plan the Overall card names at that price, and selects that price.
+  for(const metric of ['tasks','bugs']){
+    mode(metric);
+    const verdicts = [...get('verdicts').querySelectorAll('[data-band]')].map(button => [button.dataset.band,button.disabled ? null : button.title]);
+    assert(verdicts.length === 6, 'One verdict per price band: ' + metric);
+    for(const [band,title] of verdicts){
+      change('budget',band);
+      const overall = get('picks').querySelector('.pick.pick-overall');
+      if(title) assert(overall && title.startsWith(overall.querySelector('.pick-name').textContent.trim()), 'Verdict matches the Overall card: ' + metric + ' ' + band + ' (' + title + ')');
+      else assert(!overall, 'An empty band has no Overall card: ' + metric + ' ' + band);
+    }
+    get('reset').click();
+  }
+  get('verdicts').querySelector('[data-band="30"]').click();
+  assert(get('budget').value === '30' && budget === 30 && get('verdicts').querySelector('[data-band="30"]').getAttribute('aria-pressed') === 'true', 'A verdict selects its price');
+  get('verdicts').querySelector('[data-band="30"]').click();
+  assert(get('budget').value === 'best' && budget === 'best', 'Clicking the selected verdict returns to any price');
   get('reset').click();
   document.querySelector('[data-open-method]').click();
   assert(get('method').open, 'Method shortcut opens disclosure');

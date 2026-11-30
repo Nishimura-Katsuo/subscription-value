@@ -313,6 +313,31 @@ td.tasks-cell{white-space:nowrap}
     .assumptions-bar{border-bottom:0;border-radius:0 0 12px 12px}
     .assumptions-bar .assumptions,.assumptions-bar .assumptions summary{margin-left:0}
     .hint-extra{display:none}
+    /* Effort range and the per-price verdicts. */
+    .effort-field{flex:0 1 220px;min-width:0}
+    .effort-range{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+    .effort-range select{flex:1;min-width:0}
+    .verdicts{display:flex;align-items:center;gap:10px 14px;padding:10px 24px;border-bottom:1px solid var(--line);overflow:hidden}
+    .verdicts-title{flex-shrink:0;font-size:12px;font-weight:650;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+    .verdict-list{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;min-width:0}
+    .verdict{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-width:0;min-height:44px;padding:5px 12px;text-align:left;border:1px solid var(--line);border-radius:8px;background:#101722;color:var(--text)}
+    .verdict:hover:not(:disabled){background:#1a2232}
+    .verdict[aria-pressed="true"]{border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}
+    .verdict:disabled{opacity:.5;cursor:default}
+    .verdict-price{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .verdict-plan{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:600;line-height:1.3}
+    .verdict-plan i{flex-shrink:0;width:7px;height:7px;border-radius:50%;transform:translateY(-1px)}
+    /* Phones: the effort range takes one short row, and the verdicts follow the chart so the plot stays on the first screen. */
+    @media(max-width:680px){.effort-field{flex:1 1 100%;display:flex;flex-direction:row;align-items:center;gap:10px}
+.effort-range{flex:1}
+#explorer > .panel{display:flex;flex-direction:column}
+#explorer > .panel > .verdicts{order:1;border-top:1px solid var(--line)}
+#explorer > .panel > .picks,#explorer > .panel > .assumptions-bar{order:2}
+.verdicts{flex-direction:column;align-items:stretch;gap:6px;padding:10px 0 10px 16px}
+.verdict-list{display:flex;overflow-x:auto;scrollbar-width:none;padding-right:16px}
+.verdict{flex-shrink:0}
+.verdict-plan{white-space:nowrap}
+}
     /* On phones the mode switch already names the metric, so its heading is read aloud but not shown. */
     @media(max-width:680px){#explorer-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .hero-news{display:none}
@@ -327,8 +352,9 @@ td.tasks-cell{white-space:nowrap}
     <noscript>The interactive explorer needs JavaScript. The <a href="../README.md">original comparison table</a> is also available.</noscript>
     <section id="explorer" aria-labelledby="explorer-title"><div class="section-title explorer-head"><div class="metric-switch" role="group" aria-label="Comparison metric"><button type="button" data-metric="tasks" aria-pressed="true">Tasks per $1</button><button type="button" data-metric="bugs" aria-pressed="false">Cost per bug fix</button></div><div class="explorer-heading"><h2 id="explorer-title">Benchmark tasks per $1</h2><p id="metric-intro"></p></div></div>
       <div class="panel">
-        <div class="controls"><label class="field" hidden>Metric<select id="metric"><option value="tasks">Tasks / $</option><option value="bugs">Subscription $ / bug fixed</option></select></label><label class="field budget-field">Monthly plan price<select aria-describedby="budget-help" id="budget" required><option value="best" selected>Any price</option><option value="5">$5</option><option value="15">$8–$15</option><option value="30">$19–$30</option><option value="60">$39–$60</option><option value="100">$99–$100</option><option value="500">$199–$500</option></select></label><label class="field floor-field"><span id="floor-label">Minimum Engineering score</span><select id="floor"><option value="0">Any score</option><option value="47" selected>≥47 (default)</option></select></label><div class="search-row"><label class="field search-field"><span class="search-label">Search</span><input id="search" type="search" placeholder="Claude, ChatGPT, Gemini…" aria-describedby="search-help" autocomplete="off"></label><button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-panel">More options</button></div><div class="more-body" id="more-panel" role="group" aria-label="More options" hidden><div class="option"><label class="field basis-field">Score type<select id="intelligence-basis" aria-describedby="basis-help"><option value="intelligence">General</option><option value="engineering" selected>Engineering (coding)</option></select></label><p id="basis-help" class="option-help">Changes the capability score only. Task counts always use the same benchmark workload.</p></div><div class="option"><label class="frontier-toggle"><input id="frontier-only" type="checkbox" aria-describedby="frontier-help">Best tradeoffs only</label><p id="frontier-help" class="option-help">Hides configurations that another one beats on both score and value.</p></div><div class="option bug-option" hidden><label class="field penalty-field">Penalty for missed easy bugs (×)<input id="penalty" type="number" min="0" step="any" value="0" required aria-describedby="penalty-help penalty-error"></label><p id="penalty-help" class="option-help">0 rates bugs by difficulty only. Higher values reward fixing the bugs most configurations fix.</p></div><div class="option bug-option" hidden><label class="frontier-toggle extras-toggle"><input id="include-extras" type="checkbox" aria-describedby="extras-help">Count unplanned extra fixes in cost</label><p id="extras-help" class="option-help">Bug Hunt also records fixes to bugs it did not plant. They have no answer key, so they never change the rating.</p></div><div class="option"><p id="search-help" class="option-help"><strong>Search tips:</strong> match a model, effort or plan. Name a plan, such as <code>chatgpt pro $200</code>, to value models on it. Separate terms with commas to match any of them; when terms name several plans from one provider, each setting uses the better-value plan. Add <code>pareto</code> to include the best tradeoffs for the selected price.</p></div></div></div>
+        <div class="controls"><label class="field" hidden>Metric<select id="metric"><option value="tasks">Tasks / $</option><option value="bugs">Subscription $ / bug fixed</option></select></label><label class="field budget-field">Monthly plan price<select aria-describedby="budget-help" id="budget" required><option value="best" selected>Any price</option><option value="5">$5</option><option value="15">$8–$15</option><option value="30">$19–$30</option><option value="60">$39–$60</option><option value="100">$99–$100</option><option value="500">$199–$500</option></select></label><label class="field floor-field"><span id="floor-label">Minimum Engineering score</span><select id="floor"><option value="0">Any score</option><option value="47" selected>≥47 (default)</option></select></label><div class="field effort-field" role="group" aria-labelledby="effort-label"><span id="effort-label">Effort</span><span class="effort-range"><select id="effort-min" aria-label="Lowest effort"><option selected>Low</option><option>Medium</option><option>High</option><option>XHigh</option><option>Max</option></select><span aria-hidden="true">to</span><select id="effort-max" aria-label="Highest effort"><option>Low</option><option>Medium</option><option>High</option><option>XHigh</option><option selected>Max</option></select></span></div><div class="search-row"><label class="field search-field"><span class="search-label">Search</span><input id="search" type="search" placeholder="Claude, ChatGPT, Gemini…" aria-describedby="search-help" autocomplete="off"></label><button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-panel">More options</button></div><div class="more-body" id="more-panel" role="group" aria-label="More options" hidden><div class="option"><label class="field basis-field">Score type<select id="intelligence-basis" aria-describedby="basis-help"><option value="intelligence">General</option><option value="engineering" selected>Engineering (coding)</option></select></label><p id="basis-help" class="option-help">Changes the capability score only. Task counts always use the same benchmark workload.</p></div><div class="option"><label class="frontier-toggle"><input id="frontier-only" type="checkbox" aria-describedby="frontier-help">Best tradeoffs only</label><p id="frontier-help" class="option-help">Hides configurations that another one beats on both score and value.</p></div><div class="option bug-option" hidden><label class="field penalty-field">Penalty for missed easy bugs (×)<input id="penalty" type="number" min="0" step="any" value="0" required aria-describedby="penalty-help penalty-error"></label><p id="penalty-help" class="option-help">0 rates bugs by difficulty only. Higher values reward fixing the bugs most configurations fix.</p></div><div class="option bug-option" hidden><label class="frontier-toggle extras-toggle"><input id="include-extras" type="checkbox" aria-describedby="extras-help">Count unplanned extra fixes in cost</label><p id="extras-help" class="option-help">Bug Hunt also records fixes to bugs it did not plant. They have no answer key, so they never change the rating.</p></div><div class="option"><p id="search-help" class="option-help"><strong>Search tips:</strong> match a model, effort or plan. Name a plan, such as <code>chatgpt pro $200</code>, to value models on it. Separate terms with commas to match any of them; when terms name several plans from one provider, each setting uses the better-value plan. Add <code>pareto</code> to include the best tradeoffs for the selected price.</p></div></div></div>
         <div class="filter-bar"><p id="filter-note" class="filter-note" tabindex="-1"></p><button id="reset" class="reset" type="button">Reset all</button></div>
+        <div class="verdicts" role="group" aria-labelledby="verdicts-title"><span id="verdicts-title" class="verdicts-title">Best plan by price</span><div id="verdicts" class="verdict-list"></div></div>
         <p id="budget-help" class="sr-only">Any price compares each configuration on its best-value plan. A price range keeps only plans in that range.</p>
         <p id="penalty-error" class="budget-error" role="status" hidden>Enter a finite number of 0 or more that can be calculated. Ratings still use your last valid setting.</p>
         <p id="budget-error" class="budget-error" role="status" hidden>Choose one of the listed cost ranges. The chart still uses your last valid range.</p>
@@ -5555,7 +5581,7 @@ td.tasks-cell{white-space:nowrap}
     const markIcon = provider => '<svg class="mark" viewBox="-7 -7 14 14" aria-hidden="true" focusable="false"><path d="' + markerPath(shapes[provider],0,0,5) + '" fill="' + colors[provider] + '"/></svg>';
     const sharedShorts = new Set(models.filter(model => models.some(other => other.short === model.short && other.provider !== model.provider)).map(model => model.short));
     const pointLabel = model => model.short + ' · ' + model.reasoning + (sharedShorts.has(model.short) ? ' · ' + model.provider : '');
-    const controls = Object.fromEntries(['search','floor','budget','penalty','include-extras','frontier-only','early-resets','metric','intelligence-basis'].map(id => [id,document.getElementById(id)]));
+    const controls = Object.fromEntries(['search','floor','effort-min','effort-max','budget','penalty','include-extras','frontier-only','early-resets','metric','intelligence-basis'].map(id => [id,document.getElementById(id)]));
     const intelligenceScore = (model,basis = controls['intelligence-basis'].value) => model[basis];
     const basisLabel = () => controls['intelligence-basis'].value === 'engineering' ? 'Engineering Intelligence' : 'General Intelligence';
     const scoreName = () => controls['intelligence-basis'].value === 'engineering' ? 'Engineering' : 'General';
@@ -5777,12 +5803,31 @@ td.tasks-cell{white-space:nowrap}
       }
       return rated;
     }
+    // One verdict per price band: the plan the Overall card would name if that band were selected.
+    // Bands depend only on the filters, not the selection, so repeat renders reuse the last result.
+    let verdictCache = {key:null,bands:[]};
+    function renderVerdicts(){
+      const key = JSON.stringify([...['metric','intelligence-basis','floor','effort-min','effort-max','search','penalty'].map(id => controls[id].value),controls['frontier-only'].checked,controls['early-resets'].checked,controls['include-extras'].checked,penaltyStrength,planFilter,tierQueries]);
+      if(verdictCache.key !== key) verdictCache = {key,bands:verdictBands()};
+      document.getElementById('verdicts').innerHTML = verdictCache.bands.map(band => '<button type="button" class="verdict" data-band="' + band.key + '" aria-pressed="' + (String(budget) === band.key) + '"' + (band.lead ? ' title="' + planName(band.lead.provider,band.lead.tier) + ' · $' + band.lead.tier.price + '/mo"' : ' disabled') + '><span class="verdict-price">' + band.label + '</span><span class="verdict-plan">' + (band.lead ? '<i style="background:' + colors[band.lead.provider] + '"></i>' + planName(band.lead.provider,band.lead.tier).replace(/ \(.*\)$/,'') : 'No match') + '</span></button>').join('');
+    }
+    function verdictBands(){
+      const saved = {budget,value:controls.budget.value,eligible,frontier};
+      const bands = [...controls.budget.options].filter(option => option.value !== 'best').map(option => {
+        budget = Number(option.value);controls.budget.value = option.value;
+        const current = compute();eligible = current.eligible;frontier = current.frontier;
+        const plans = planRatings(), lead = plans.reduce((a,b) => !a || b.overall > a.overall + 1e-12 || (Math.abs(b.overall - a.overall) <= 1e-12 && b.tier.price < a.tier.price) ? b : a,null);
+        return {key:option.value,label:option.textContent,lead};
+      });
+      budget = saved.budget;controls.budget.value = saved.value;eligible = saved.eligible;frontier = saved.frontier;
+      return bands;
+    }
     function renderPicks(){
       const bugMode = bugAxis(), price = controls.budget.selectedOptions[0]?.textContent ?? '', metric = controls.metric.value;
       const floor = Number(controls.floor.value), need = Number.isFinite(floor) && (bugMode || floor > 0) ? (bugMode ? 'bug-fix rating ≥' + number(floor) : scoreName() + ' score ≥' + number(floor)) : (bugMode ? 'any bug-fix rating' : 'any ' + scoreName() + ' score');
       document.getElementById('picks-title').textContent = 'Best plans for ' + need + (budget === 'best' ? '' : ', priced ' + price);
       const plans = planRatings(), lenses = ['throughput','intelligence','overall'];
-      document.getElementById('picks-hint').innerHTML = 'Compared across ' + plans.length + (plans.length === 1 ? ' eligible plan' : ' eligible plans') + ' and rated out of 100 using every effort level of each plan’s models on the best-tradeoff line.<span class="hint-extra"> ' + (bugMode ? 'Cost efficiency favours cheap fixes, bug-fixing favours a high bug-fix rating' : 'Throughput favours tasks per $1, intelligence favours score') + ', overall weighs both. Each rating is the share of the score–value range, across the plans compared, that a plan’s options cover.' + (!bugMode && floor === defaultIntelligenceFloor() ? ' The default minimum, ' + scoreName() + ' ' + floor + ', matches GPT-6.1 Terra High.' : '') + '</span> <a href="#balance-method" data-open-method>How plans are rated</a>';
+      document.getElementById('picks-hint').innerHTML = 'Compared across ' + plans.length + (plans.length === 1 ? ' eligible plan' : ' eligible plans') + ' and rated out of 100 using ' + (effortFiltered() ? (controls['effort-min'].value === controls['effort-max'].value ? controls['effort-min'].value + ' effort' : 'efforts ' + controls['effort-min'].value + ' to ' + controls['effort-max'].value) : 'every effort level') + ' of each plan’s models on the best-tradeoff line.<span class="hint-extra"> ' + (bugMode ? 'Cost efficiency favours cheap fixes, bug-fixing favours a high bug-fix rating' : 'Throughput favours tasks per $1, intelligence favours score') + ', overall weighs both. Each rating is the share of the score–value range, across the plans compared, that a plan’s options cover.' + (!bugMode && floor === defaultIntelligenceFloor() ? ' The default minimum, ' + scoreName() + ' ' + floor + ', matches GPT-6.1 Terra High.' : '') + '</span> <a href="#balance-method" data-open-method>How plans are rated</a>';
       // Three distinct plans: each lens takes its top plan; a lens whose top plan already has a card takes the next best.
       const top = (lens,pool) => pool.reduce((a,b) => b[lens] > a[lens] + 1e-12 || (Math.abs(b[lens] - a[lens]) <= 1e-12 && b.tier.price < a.tier.price) ? b : a,pool[0]);
       const groups = [];
@@ -5851,11 +5896,14 @@ td.tasks-cell{white-space:nowrap}
     }
     // The whole selection pipeline, from the current controls. A pinned plan applies before `pareto`,
     // so the pareto term finds the best tradeoffs within that plan.
+    const inEffortRange = model => {const rank = effortOrder.indexOf(model.reasoning);return rank >= effortOrder.indexOf(controls['effort-min'].value) && rank <= effortOrder.indexOf(controls['effort-max'].value);};
+    const effortFiltered = () => controls['effort-min'].value !== 'Low' || controls['effort-max'].value !== 'Max';
+    const anyEffort = () => {controls['effort-min'].value = 'Low';controls['effort-max'].value = 'Max';};
     function compute(){
       const metric = controls.metric.value, terms = controls.search.value.toLowerCase().split(',').map(query => query.replace(/\s*·\s*/g,' ').trim()).filter(Boolean);
       const includePareto = terms.includes('pareto'), queries = terms.filter(query => query !== 'pareto');
       tierQueries = queries;
-      const available = models.filter(model => (!planFilter || (model.provider === planFilter.provider && tierPinned(model.provider,selectedTier(model)))) && matchesCostRange(model) && metricValue(model,metric) !== null);
+      const available = models.filter(model => inEffortRange(model) && (!planFilter || (model.provider === planFilter.provider && tierPinned(model.provider,selectedTier(model)))) && matchesCostRange(model) && metricValue(model,metric) !== null);
       const unfilteredFrontier = includePareto ? pareto(available,metric) : [];
       const chosen = available.filter(model => rating(model,metric) >= Number(controls.floor.value) && (unfilteredFrontier.includes(model) || (!queries.length && !includePareto) || queries.some(query => searchHit(model,query))));
       const best = includePareto ? unfilteredFrontier.filter(model => chosen.includes(model)) : pareto(chosen,metric);
@@ -5867,20 +5915,21 @@ td.tasks-cell{white-space:nowrap}
     const anyPrice = () => {controls.budget.value = 'best';budget = 'best';};
     function applyWiden(key){
       if(key === 'floor') anyFloor();
+      else if(key === 'effort') anyEffort();
       else if(key === 'budget') anyPrice();
       else if(key === 'frontier') controls['frontier-only'].checked = false;
       else if(key === 'search') controls.search.value = '';
       else if(key === 'plan') planFilter = null;
       else if(key === 'broaden') controls.search.value = broadenedSearch();
-      else if(key === 'all'){planFilter = null;anyFloor();anyPrice();}
-      else if(key === 'clear'){planFilter = null;anyFloor();anyPrice();controls.search.value = '';controls['frontier-only'].checked = false;}
+      else if(key === 'all'){planFilter = null;anyFloor();anyPrice();anyEffort();}
+      else if(key === 'clear'){planFilter = null;anyFloor();anyPrice();anyEffort();controls.search.value = '';controls['frontier-only'].checked = false;}
       else if(key?.startsWith('range-')){controls.budget.value = key.slice(6);budget = Number(controls.budget.value);planFilter = null;}
       else return false;
       return true;
     }
     const withoutPareto = value => value.split(',').map(term => term.trim()).filter(term => term && term.toLowerCase() !== 'pareto').join(', ');
-    const snapshot = () => ({caret:[controls.search.selectionStart,controls.search.selectionEnd,controls.search.selectionDirection],search:controls.search.value,floor:controls.floor.value,budgetValue:controls.budget.value,budget,planFilter,frontierOnly:controls['frontier-only'].checked,tierQueries});
-    const restore = saved => {if(controls.search.value !== saved.search){controls.search.value = saved.search;if(saved.caret[0] !== null) controls.search.setSelectionRange(...saved.caret);}controls.floor.value = saved.floor;controls.budget.value = saved.budgetValue;budget = saved.budget;planFilter = saved.planFilter;controls['frontier-only'].checked = saved.frontierOnly;tierQueries = saved.tierQueries;};
+    const snapshot = () => ({caret:[controls.search.selectionStart,controls.search.selectionEnd,controls.search.selectionDirection],search:controls.search.value,floor:controls.floor.value,effort:[controls['effort-min'].value,controls['effort-max'].value],budgetValue:controls.budget.value,budget,planFilter,frontierOnly:controls['frontier-only'].checked,tierQueries});
+    const restore = saved => {if(controls.search.value !== saved.search){controls.search.value = saved.search;if(saved.caret[0] !== null) controls.search.setSelectionRange(...saved.caret);}controls.floor.value = saved.floor;[controls['effort-min'].value,controls['effort-max'].value] = saved.effort;controls.budget.value = saved.budgetValue;budget = saved.budget;planFilter = saved.planFilter;controls['frontier-only'].checked = saved.frontierOnly;tierQueries = saved.tierQueries;};
     // What a change would do to the visible results: rows added, rows removed (a recomputed frontier can swap rows), and the new total.
     function effectOf(change,current = shown){
       const signature = list => list.map(model => model.id + '@' + selectedTier(model)?.name).sort().join('|'), before = signature(current);
@@ -5916,12 +5965,13 @@ td.tasks-cell{white-space:nowrap}
       const tierMatch = !shown.length && queries.length ? Object.entries(subscriptionTiers).flatMap(([provider,tiers]) => tiers.map(tier => ({provider,tier}))).find(({provider,tier}) => tierNamed(provider,tier,queries)) : null;
       const rangeKey = tierMatch && Object.keys(costRanges).find(key => tierMatch.tier.price >= costRanges[key][0] && tierMatch.tier.price <= costRanges[key][1]);
       const rangeGain = rangeKey && String(budget) !== rangeKey && !(planFilter && widenEffect('plan').total) ? widenEffect('range-' + rangeKey).total : 0;
-      const floorEffect = widenEffect('floor'), priceEffect = budget === 'best' || rangeGain ? null : widenEffect('budget'), tradeoffEffect = controls['frontier-only'].checked ? widenEffect('frontier') : null;
+      const floorEffect = widenEffect('floor'), priceEffect = budget === 'best' || rangeGain ? null : widenEffect('budget'), tradeoffEffect = controls['frontier-only'].checked ? widenEffect('frontier') : null, effortEffect = effortFiltered() ? widenEffect('effort') : null;
       if(rangeGain) parts.push(part(planName(tierMatch.provider,tierMatch.tier) + ' costs $' + tierMatch.tier.price + '/mo','range-' + rangeKey,'Show that price'));
       if(floorEffect.gained) parts.push(part(delta(floorEffect,'with any ' + (bugAxis() ? 'rating' : scoreName() + ' score'),'with any ' + (bugAxis() ? 'rating' : 'score')),'floor',bugAxis() ? 'Show all ratings' : 'Show all scores'));
+      if(effortEffect?.gained) parts.push(part(delta(effortEffect,'at other efforts','at any effort'),'effort','Show all efforts'));
       if(priceEffect?.gained) parts.push(part(delta(priceEffect,'at other prices','at any price'),'budget','Show all prices'));
       if(tradeoffEffect?.gained) parts.push(part(tradeoffEffect.gained + ' hidden by Best tradeoffs only','frontier','Show them'));
-      if(!shown.length && !rangeGain && !floorEffect.gained && !priceEffect?.gained && !tradeoffEffect?.gained && !(planFilter && widenEffect('plan').total)){
+      if(!shown.length && !rangeGain && !floorEffect.gained && !priceEffect?.gained && !tradeoffEffect?.gained && !effortEffect?.gained && !(planFilter && widenEffect('plan').total)){
         // Otherwise the narrowest fix that actually shows something: widen price and score, clear the search, or clear every filter.
         if(widenEffect('all').total) parts.push(part('Matches exist outside these filters','all',planFilter ? 'Show all plans, prices and scores' : 'Show all prices and scores'));
         else if(queries.length && widenEffect('search').total) parts.push(part('Nothing in the comparison matches this search','search','Clear search'));
@@ -5945,6 +5995,7 @@ td.tasks-cell{white-space:nowrap}
       document.getElementById('bug-method-note').hidden = !bugAxis();
       document.getElementById('early-resets-state').hidden = !controls['early-resets'].checked;
       document.getElementById('chart-caption').textContent = (bugAxis() ? 'Higher means a lower cost per fix (log scale); further right means a better bug-fix rating. The solid line links the best tradeoffs. The dotted line joins the selected model’s other effort levels.' : 'Higher means more tasks per $1; further right means a higher ' + scoreName() + ' score. The solid line links the best tradeoffs: nothing shown beats them on both. Dotted lines join one model’s effort levels.') + (compactQuery.matches ? ' Tap a point for details.' : ' Click a point for details.') + ' Values use each plan’s estimated usage allowance; see Assumptions & caveats.';
+      document.getElementById('effort-legend').parentElement.hidden = controls['effort-min'].value === controls['effort-max'].value;
       document.getElementById('effort-legend').textContent = bugAxis() ? 'Selected model at other effort levels' : 'Same model at other effort levels';
       controls.budget.closest('label').hidden = false;
       document.querySelectorAll('.bug-option').forEach(option => option.hidden = !bugAxis());
@@ -5955,7 +6006,7 @@ td.tasks-cell{white-space:nowrap}
       const scopeChart = document.getElementById('scope-chart');scopeChart.innerHTML = scopeNote();scopeChart.hidden = !planFilter;
       // The legend lists only subscriptions with points on the chart.
       document.getElementById('provider-legend').innerHTML = Object.keys(colors).filter(provider => shown.some(model => model.provider === provider)).map(provider => '<span>' + markIcon(provider) + (legendNames[provider] || provider) + '</span>').join('');
-      closeChooser();renderChart();renderTable();renderDetail();syncRowDetail();renderBugWeights();renderPicks();renderFilterNote(queries);
+      closeChooser();renderChart();renderTable();renderDetail();syncRowDetail();renderBugWeights();renderPicks();renderVerdicts();renderFilterNote(queries);
       document.getElementById('chart-status').textContent = shown.length + ' configurations visible · ' + frontier.length + (includePareto ? ' best tradeoffs for this price range' : ' best tradeoffs among them');
     }
     controls.search.addEventListener('input',render);
@@ -5964,10 +6015,13 @@ td.tasks-cell{white-space:nowrap}
     controls['intelligence-basis'].addEventListener('change',() => {configureFloor();render();});
     controls.floor.addEventListener('change',() => {savedFloors[floorKey()] = controls.floor.value;});
     ['floor','frontier-only','early-resets','include-extras'].forEach(id => controls[id].addEventListener('change',render));
+    // The range never inverts: moving one end past the other drags the other end with it.
+    ['effort-min','effort-max'].forEach(id => controls[id].addEventListener('change',() => {const [low,high] = [controls['effort-min'],controls['effort-max']];if(effortOrder.indexOf(low.value) > effortOrder.indexOf(high.value)) (id === 'effort-min' ? high : low).value = controls[id].value;render();}));
+    document.getElementById('verdicts').addEventListener('click',event => {const band = event.target.closest('[data-band]');if(!band) return;controls.budget.value = band.getAttribute('aria-pressed') === 'true' ? 'best' : band.dataset.band;controls.budget.dispatchEvent(new Event('change'));});
     controls.budget.addEventListener('change',() => {const valid = controls.budget.checkValidity();controls.budget.setAttribute('aria-invalid',String(!valid));document.getElementById('budget-error').hidden = valid;if(!valid) return;budget = controls.budget.value === 'best' ? 'best' : Number(controls.budget.value);if(planFilter && budget !== 'best'){const price = subscriptionTiers[planFilter.provider].find(tier => tier.name === planFilter.name).price;if(price < costRanges[budget][0] || price > costRanges[budget][1]) planFilter = null;}render();});
     controls.penalty.addEventListener('input',() => {const value = controls.penalty.valueAsNumber, valid = controls.penalty.checkValidity() && Number.isFinite(value * Object.values(bugCalibration.missWeights).reduce((sum,weight) => sum + weight,0) * 100);controls.penalty.setAttribute('aria-invalid',String(!valid));document.getElementById('penalty-error').hidden = valid;if(!valid) return;penaltyStrength = value;savedFloors[floorKey()] = controls.floor.value;configureFloor();render();});
 
-    document.getElementById('reset').addEventListener('click',() => {for(const key in savedFloors) delete savedFloors[key];controls.search.value = '';controls['intelligence-basis'].value = 'engineering';controls.metric.value = 'tasks';controls.budget.value = 'best';controls.penalty.value = '0';penaltyStrength = 0;controls['include-extras'].checked = false;controls.penalty.removeAttribute('aria-invalid');document.getElementById('penalty-error').hidden = true;controls.budget.removeAttribute('aria-invalid');document.getElementById('budget-error').hidden = true;controls['frontier-only'].checked = false;controls['early-resets'].checked = false;budget = 'best';sortKey = 'tasks20';sortDirection = -1;selected = null;pinned = false;expanded = null;planFilter = null;configureFloor();render();});
+    document.getElementById('reset').addEventListener('click',() => {for(const key in savedFloors) delete savedFloors[key];controls.search.value = '';anyEffort();controls['intelligence-basis'].value = 'engineering';controls.metric.value = 'tasks';controls.budget.value = 'best';controls.penalty.value = '0';penaltyStrength = 0;controls['include-extras'].checked = false;controls.penalty.removeAttribute('aria-invalid');document.getElementById('penalty-error').hidden = true;controls.budget.removeAttribute('aria-invalid');document.getElementById('budget-error').hidden = true;controls['frontier-only'].checked = false;controls['early-resets'].checked = false;budget = 'best';sortKey = 'tasks20';sortDirection = -1;selected = null;pinned = false;expanded = null;planFilter = null;configureFloor();render();});
     document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click',() => {const key = button.dataset.sort;sortDirection = sortKey === key ? -sortDirection : (['model','provider','reasoning'].includes(key) || (key === 'tasks20' && bugAxis()) ? 1 : -1);sortKey = key;render();}));
     // Clicks pick the nearest mark, so overlapping hit areas never hand the click to whichever painted last.
     chart.addEventListener('mousedown',event => {if(event.target.closest('[data-id]')) event.preventDefault();});
