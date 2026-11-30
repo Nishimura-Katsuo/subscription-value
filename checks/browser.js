@@ -11,17 +11,18 @@
   const assertRows = (expected,message) => assert([...get('rows').querySelectorAll('.model-button')].map(button => button.dataset.id).sort().join(',') === expected.map(model => model.id).sort().join(','),message);
   const taskModels = models.filter(model => metricValue(model,'tasks') !== null);
   const bugModels = models.filter(model => metricValue(model,'bugs') !== null);
-  const defaultTasks = taskModels.filter(model => model.engineering >= 46);
+  const defaultTasks = taskModels.filter(model => model.engineering >= 47);
   const familyMatch = model => /Haiku|Luna|DeepSeek/.test(model.model);
   const goTasks = taskModels.filter(model => model.provider === 'OpenCode Go');
   const goBugs = bugModels.filter(model => model.provider === 'OpenCode Go');
-  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '46', 'Engineering and its default floor are selected on load');
+  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '47', 'Engineering and its default floor are selected on load');
   assertRows(defaultTasks, 'Default Engineering task configurations');
   assert(get('budget').options[0].value === 'best' && get('budget').value === 'best' && budget === 'best' && estimate(shown[0]) === metricValue(shown[0],'tasks') / 20, 'Best is the first and default cost option, with values per subscription dollar');
   assert(get('task-sort-label').textContent.includes('Tasks / $1 subscription spend'), 'Default throughput labels use one dollar');
   assert(!get('provider'), 'The separate subscription picker is removed');
   const bestCases = [
-    ['deepseek-flash-1017-max',10,10],['go-glm-5-3-max',40,3],
+    ['deepseek-flash-1017-max',10,10],['go-glm-5-3-max',10,20],
+    ['antigravity-neon-high',199.99,52.2],['antigravity-carbon-high',199.99,17.4],
     ['sol-medium',100,21.2],
     [models.find(model => model.provider === 'ChatGPT' && model.model.includes('Astra')).id,100,25.7],
     [models.find(model => model.provider === 'X Subscription').id,200,41.4],
@@ -38,12 +39,12 @@
   }
   const rangeRating = bugScore(models.find(model => model.id === 'sol-medium'));
   const knownRangeMatch = (model,amount) => {
-    if(amount === 5) return model.provider.startsWith('Muse ');
+    if(amount === 5) return model.provider.startsWith('Muse ') || model.model === 'Gemini 4 Hydrogen';
     if(amount === 15) return ['Muse Standard','Muse Contributor','OpenCode Go'].includes(model.provider);
-    if(amount === 30) return ['ChatGPT','X Subscription','Claude','Kimi'].includes(model.provider) && model.model !== 'Claude Fable 5.2';
+    if(amount === 30) return ['ChatGPT','X Subscription','Claude','Kimi','Antigravity'].includes(model.provider) && model.model !== 'Claude Fable 5.2';
     if(amount === 60) return ['Muse Standard','Muse Contributor','OpenCode Go','Kimi'].includes(model.provider);
-    if(amount === 100) return ['ChatGPT','X Subscription','Antigravity Ultra 5x','Claude','Kimi'].includes(model.provider);
-    return ['ChatGPT','X Subscription','Muse Standard','Muse Contributor','Claude','Kimi'].includes(model.provider);
+    if(amount === 100) return ['ChatGPT','X Subscription','Antigravity','Claude','Kimi'].includes(model.provider);
+    return ['ChatGPT','X Subscription','Muse Standard','Muse Contributor','Claude','Kimi','Antigravity'].includes(model.provider);
   };
   for(const metric of ['tasks','bugs']){
     mode(metric);
@@ -102,9 +103,9 @@
   assertRows(sol62, 'Sol 6.2 search shows the task configurations');
   change('budget','30');
   assertRows(sol62, 'Sol 6.2 is eligible on Plus');
-  assert(sol62.every(model => tierMultiplier(model) === 12.85), 'Sol 6.2 uses the Plus estimate');
+  assert(sol62.every(model => tierMultiplier(model) === 10.28), 'Sol 6.2 uses the billing-corrected Plus estimate');
   mode('bugs');
-  assertRows([], 'Sol 6.2 has no matching Bug Hunt result');
+  assertRows(sol62, 'Sol 6.2 has Bug Hunt results at all five efforts');
   mode('tasks');
   change('floor','0');
   change('search','GPT-6.2 Astra','input');
@@ -119,13 +120,23 @@
   const argonModels = taskModels.filter(model => model.model === 'Gemini 4 Argon');
   const carbonModels = taskModels.filter(model => model.model === 'Gemini 4 Carbon');
   const neonModels = taskModels.filter(model => model.model === 'Gemini 4 Neon');
-  const geminiModels = [...argonModels,...carbonModels,...neonModels];
+  const hydrogenModels = taskModels.filter(model => model.model === 'Gemini 4 Hydrogen');
+  const geminiModels = [...argonModels,...carbonModels,...neonModels,...hydrogenModels];
   change('search','gemini','input');
-  assert(argonModels.length === 2 && carbonModels.length === 3 && neonModels.length === 4, 'Gemini has Argon High/Medium, Carbon Low/Medium/High and Neon Low/Medium/High/XHigh');
-  assertRows(geminiModels, 'Gemini search shows all published Argon, Carbon and Neon configurations');
+  assert(argonModels.length === 2 && carbonModels.length === 3 && neonModels.length === 4 && hydrogenModels.length === 4, 'Gemini has Argon High/Medium, Carbon Low/Medium/High, and Neon and Hydrogen Low/Medium/High/XHigh');
+  assertRows(geminiModels, 'Gemini search shows all published Argon, Carbon, Neon and Hydrogen configurations');
   change('search','antigravity','input');
-  assertRows(geminiModels, 'Antigravity subscription search shows all three Gemini models');
-  assert(get('detail').textContent.includes('8.7×') && get('provider-legend').textContent.includes('Antigravity Ultra 5x'), 'Antigravity multiplier and legend are visible');
+  assertRows(geminiModels, 'Antigravity subscription search shows all four Gemini models');
+  assert(get('detail').textContent.includes('Ultra 20x (interpolated)') && get('provider-legend').textContent.includes('Antigravity'), 'Best names the interpolated Ultra 20x tier and the legend is visible');
+  change('budget','30');
+  assertRows(geminiModels, 'Every Gemini configuration is on Pro');
+  assert(geminiModels.every(model => selectedTier(model).price === 19.99), 'Pro is the $19–$30 Antigravity tier');
+  change('budget','5');
+  assertRows(hydrogenModels, 'Plus admits Hydrogen only');
+  change('budget','best');
+  change('search','hydrogen','input');
+  assertRows(hydrogenModels, 'Hydrogen has its own task results');
+  assert(get('detail').textContent.includes('Measured quota rate') && get('detail').textContent.includes('Plus ($4.99)'), 'Hydrogen details disclose its rate and the Plus interpolation');
   change('search','carbon','input');
   assertRows(carbonModels, 'Carbon has its own task result');
   assert(get('detail').textContent.includes('Measured quota rate') && get('detail').textContent.includes('3.00×'), 'Carbon details disclose the measured quota rate');
@@ -173,13 +184,13 @@
   assertRows(goBugs, 'Subscription search includes all matching bug configurations');
   get('reset').click();
   change('search','china','input');
-  assert(shown.length > 0 && shown.every(model => model.country === 'China' && model.engineering >= 46), 'Country search respects the intelligence floor');
+  assert(shown.length > 0 && shown.every(model => model.country === 'China' && model.engineering >= 47), 'Country search respects the intelligence floor');
   get('reset').click();
   const unfilteredTaskFrontier = pareto(models.filter(model => metricValue(model,'tasks') !== null));
   const unfilteredTaskIds = unfilteredTaskFrontier.map(model => model.id).sort().join(',');
-  const aboveDefaultFloor = unfilteredTaskFrontier.filter(model => model.engineering >= 46);
+  const aboveDefaultFloor = unfilteredTaskFrontier.filter(model => model.engineering >= 47);
   const aboveDefaultIds = aboveDefaultFloor.map(model => model.id).sort().join(',');
-  assert(unfilteredTaskFrontier.some(model => model.engineering < 46), 'Fixture distinguishes unfiltered frontier from the default floor');
+  assert(unfilteredTaskFrontier.some(model => model.engineering < 47), 'Fixture distinguishes unfiltered frontier from the default floor');
   for(const term of ['pareto',' PaReTo ']){
     change('search',term,'input');
     assert(shown.map(model => model.id).sort().join(',') === aboveDefaultIds, 'Pareto search uses global membership and respects the default intelligence floor: ' + term);
@@ -217,7 +228,7 @@
   assert(get('frontier-only').checked && shown.every(model => frontier.includes(model)), 'Keyword changes preserve a manually selected frontier-only checkbox');
   get('reset').click();
   const taskFloors = [...get('floor').options].map(option => Number(option.value));
-  const taskScores = [...new Set([0,46,...JSON.parse(get('comparison-data').textContent).filter(model => model.tasks20 !== null && model.engineering !== null).map(model => model.engineering)])].sort((a,b) => a-b);
+  const taskScores = [...new Set([0,47,...JSON.parse(get('comparison-data').textContent).filter(model => model.tasks20 !== null && model.engineering !== null).map(model => model.engineering)])].sort((a,b) => a-b);
   assert(taskFloors.join(',') === taskScores.join(','), 'AA floor covers every published task score in order');
   change('floor', '46');
   assert([...get('rows').querySelectorAll('tr')].every(row => Number(row.cells[4].textContent) >= 46), 'New AA floor cutoff filters configurations');
@@ -372,7 +383,7 @@
   change('search','GPT-6.1 Terra','input');
   const terraTasks = taskModels.filter(model => model.model === 'GPT-6.1 Terra');
   const terraBugs = bugModels.filter(model => model.model === 'GPT-6.1 Terra');
-  assertRows(terraTasks.filter(model => model.engineering >= 46), 'Terra default view follows the configured floor');
+  assertRows(terraTasks.filter(model => model.engineering >= 47), 'Terra default view follows the configured floor');
   change('floor','0');
   assertRows(terraTasks, 'All Terra reasoning configurations appear with no floor');
   assert(document.querySelectorAll('.chart-point').length === terraTasks.length, 'Each matching Terra configuration has a chart point');
@@ -397,7 +408,7 @@
   change('search','kimi','input');
   const kimiTasks = taskModels.filter(model => model.model.toLowerCase().includes('kimi'));
   const kimiBugs = bugModels.filter(model => model.model.toLowerCase().includes('kimi'));
-  assertRows(kimiTasks.filter(model => model.engineering >= 46), 'Kimi search respects the default floor');
+  assertRows(kimiTasks.filter(model => model.engineering >= 47), 'Kimi search respects the default floor');
   change('floor', '0');
   assertRows(kimiTasks, 'Kimi search includes all matching subscription configurations');
   assert(document.querySelectorAll('.chart-point').length === kimiTasks.length, 'Each matching Kimi configuration has a chart point');
@@ -407,7 +418,7 @@
   assert(get('detail').textContent.includes('36 / 105') && get('detail').textContent.includes('(25 in every run)') && get('detail').textContent.includes('verified source API bill'), 'K3.1 Pro coverage and bill provenance');
   get('reset').click();
   change('search','opencode go','input');
-  assertRows(goTasks.filter(model => model.engineering >= 46), 'Go task rows respect the default floor');
+  assertRows(goTasks.filter(model => model.engineering >= 47), 'Go task rows respect the default floor');
   change('floor','0');
   assert(get('rows').querySelector('[data-id="deepseek-flash-1017-max"]'), 'Flash task row appears without a floor');
   get('rows').querySelector('[data-id="deepseek-flash-1017-max"]').click();
@@ -451,7 +462,7 @@
   get('reset').click();
   change('search','chatgpt','input');
   const subscriptionMatches = shown.map(model => model.id);
-  const globalMatches = pareto(models.filter(model => metricValue(model,'tasks') !== null)).filter(model => model.engineering >= 46).map(model => model.id);
+  const globalMatches = pareto(models.filter(model => metricValue(model,'tasks') !== null)).filter(model => model.engineering >= 47).map(model => model.id);
   change('search','chatgpt,pareto','input');
   assert(shown.map(model => model.id).sort().join(',') === [...new Set([...subscriptionMatches,...globalMatches])].sort().join(','), 'Subscription terms combine with the global Pareto frontier using OR');
   change('search','opencode go','input');
@@ -472,15 +483,15 @@
   const axis = document.querySelector('.chart-axis');
   assert(parseFloat(getComputedStyle(axis).fontSize) * get('chart').getBoundingClientRect().width / 1000 >= 11.9, 'Chart type remains at least 12 CSS pixels');
   get('reset').click();
-  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '46', 'Reset uses Engineering Intelligence and its configured default floor');
+  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '47', 'Reset uses Engineering Intelligence and its configured default floor');
   change('intelligence-basis','intelligence');
-  assert(get('floor').value === '42', 'General retains its independent default floor');
+  assert(get('floor').value === '43', 'General retains its independent default floor');
   const probeBasis = models.find(model => model.id === 'sol-medium');
   const generalTasks = metricValue(probeBasis,'tasks'), generalCost = metricValue(probeBasis,'bugs'), generalRating = bugScore(probeBasis);
   change('floor','50');
   change('intelligence-basis','engineering');
-  assert(get('floor').value === '46', 'Engineering starts at its independent default floor');
-  assertRows(taskModels.filter(model => model.engineering >= 46), 'Engineering filters use the active score');
+  assert(get('floor').value === '47', 'Engineering starts at its independent default floor');
+  assertRows(taskModels.filter(model => model.engineering >= 47), 'Engineering filters use the active score');
   assert(get('chart').textContent.includes('Engineering'), 'Chart identifies Engineering Intelligence');
   assert([...get('rows').querySelectorAll('tr')].every(row => Number(row.cells[4].textContent) === models.find(model => model.id === row.querySelector('.model-button').dataset.id).engineering), 'Table score column uses Engineering Intelligence');
   assert([...document.querySelectorAll('.chart-point')].every(point => point.getAttribute('aria-label').includes('engineering intelligence')), 'Chart accessible names identify the active task basis');
@@ -506,7 +517,7 @@
   assert(shown.filter(model => bugScore(model) < 0).length === bugModels.filter(model => bugScore(model) < 0).length, 'Engineering preserves all negative ratings');
   const engineeringScore = bugScore(probeBasis);
   change('search','haiku','input');
-  assert(bugScore(probeBasis) === engineeringScore && calibration().evidenceSets === 61, 'Calibration uses the full dataset despite search');
+  assert(bugScore(probeBasis) === engineeringScore && calibration().evidenceSets === 75, 'Calibration uses the full dataset despite search');
   change('search','','input');
   change('floor','10');
   mode('tasks');
@@ -521,7 +532,7 @@
   assert(Math.abs(metricValue(probeBasis,'tasks') / generalTasks - 7/3) < 1e-12 && bugScore(probeBasis) === engineeringScore, 'Engineering early resets alter cost and throughput, preserving ratings');
   get('reset').click();
   assertRows(defaultTasks, 'Reset restores default Engineering task configurations');
-  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '46' && !get('early-resets').checked && get('penalty').value === '0', 'Reset clears basis, all floor memories, reset scenario, and penalty');
+  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '47' && !get('early-resets').checked && get('penalty').value === '0', 'Reset clears basis, all floor memories, reset scenario, and penalty');
   const urls = [], downloads = [];
   const createURL = URL.createObjectURL, revokeURL = URL.revokeObjectURL, click = HTMLAnchorElement.prototype.click;
   try {
@@ -544,8 +555,8 @@
       assert(row[column('Monthly cost range')] === get('budget').selectedOptions[0].textContent && row[column('Cost range ceiling (USD)')] === '' && row[column('Selected multiplier tier')] === tierLabel(model), 'Best CSV records its label and selected tier with an empty ceiling');
       assert(Number(row[column('Bug-fix rating')]) === bugScore(model), 'CSV retains full signed rating precision');
       assert(Number(row[column('Difficulty credit')]) === bugCredit(model) && Number(row[column('Miss penalty')]) === bugPenalty(model), 'CSV rating components agree with calculations');
-      assert(Number(row[column('General Intelligence')]) === model.intelligence && Number(row[column('Engineering Index')]) === model.engineering && row[column('Intelligence basis')] === 'Engineering Intelligence' && row[column('AA index version')] === '5.0.1', 'CSV records both scores and active basis');
-      assert(Number(row[column('Calibration evidence sets')]) === 61 && row[column('Extras counted in cost')] === 'No' && Number(row[column('Fixes counted in cost')]) === model.bugHunt.fixed, 'CSV records calibration and the planted-only cost basis');
+      assert(Number(row[column('General Intelligence')]) === model.intelligence && Number(row[column('Engineering Index')]) === model.engineering && row[column('Intelligence basis')] === 'Engineering Intelligence' && row[column('AA index version')] === '5.0.2', 'CSV records both scores and active basis');
+      assert(Number(row[column('Calibration evidence sets')]) === 75 && row[column('Extras counted in cost')] === 'No' && Number(row[column('Fixes counted in cost')]) === model.bugHunt.fixed, 'CSV records calibration and the planted-only cost basis');
       assert(Number(row[column('AA General Intelligence exact')]) === model.aaIntelligenceExact && Number(row[column('AA Engineering Intelligence exact')]) === model.aaEngineeringExact && Number(row[column('Task benchmark cost used (USD)')]) === model.benchmarkCost, 'CSV preserves raw AA provenance and converted task cost');
       assert(Number(row[column('Penalty strength')]) === 3, 'CSV records the selected nondefault penalty strength');
     }
