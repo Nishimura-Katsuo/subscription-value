@@ -851,7 +851,12 @@
   assert(get('search').value === '' && shown.length > 0, 'Clear search restores results');
   get('reset').click();
   // Effort range: both ends filter, the range never inverts, and the status line offers the way back.
+  assert(get('filter-bar').hidden, 'The status row stays hidden when the visible controls explain the view');
+  change('search','zzz','input');
+  assert(!get('filter-bar').hidden, 'The status row appears when nothing matches');
+  get('reset').click();
   change('effort-max','High');change('effort-min','Medium');
+  assert(!get('filter-bar').hidden, 'The status row appears when a filter inside More options hides results');
   assert(shown.length > 0 && shown.every(model => ['Medium','High'].includes(model.reasoning)) && widen('effort'), 'Effort range keeps only efforts inside it and offers Show all efforts');
   assert(planRatings().every(plan => plan.configs.every(model => ['Medium','High'].includes(model.reasoning))), 'Cards rate plans only at efforts inside the range');
   change('effort-min','XHigh');
