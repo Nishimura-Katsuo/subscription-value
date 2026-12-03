@@ -365,7 +365,7 @@ td.tasks-cell{white-space:nowrap}
     </section>
     <section class="table-section" aria-labelledby="table-title"><div class="section-title"><div><h2 id="table-title">All results</h2><p id="table-meta" class="table-meta">Sorted by tasks per $1 of subscription spend · descending</p></div><button class="export" id="export" type="button">Download CSV ↓</button></div><div class="panel table-scroll" role="region" aria-label="Configuration comparison" tabindex="0"><table><caption class="sr-only">Filtered model, subscription, and reasoning configurations. Column buttons change sort order. Model buttons select chart points.</caption><thead><tr><th scope="col">#</th><th scope="col" id="sort-model" aria-sort="none"><button data-sort="model" type="button">Model ↕</button></th><th scope="col" class="sub-col" id="sort-provider" aria-sort="none"><button data-sort="provider" type="button">Plan ↕</button></th><th scope="col" class="opt-col" id="sort-reasoning" aria-sort="none"><button data-sort="reasoning" type="button">Effort ↕</button></th><th scope="col" class="num opt-col" id="sort-intelligence" aria-sort="none"><button data-sort="intelligence" type="button">Intelligence ↕</button></th><th scope="col" class="num opt-col wide-col" id="sort-multiplier" aria-sort="none"><button data-sort="multiplier" type="button" title="API-priced usage each $1 of subscription fee buys">Usage multiplier ↕</button></th><th scope="col" class="num opt-col" id="sort-bugScore" aria-sort="none" hidden><button data-sort="bugScore" type="button">Bug-fix rating ↕</button></th><th scope="col" class="num opt-col wide-col" id="sort-fixed" aria-sort="none" hidden><button data-sort="fixed" type="button">Bugs fixed / run ↕</button></th><th scope="col" class="num" id="sort-tasks20" aria-sort="descending"><button data-sort="tasks20" type="button" id="task-sort-label">Tasks per $1 ↓</button></th></tr></thead><tbody id="rows"></tbody></table></div></section>
     <details class="method" id="method"><summary>Method, assumptions &amp; sources</summary><div class="method-grid"><div>
-<h3>Data snapshot</h3><p>72 configurations from OpenAI, Anthropic, Google, Meta and xAI subscriptions, each with an Artificial Analysis v5.0.2 General Intelligence and Engineering Intelligence score and an AA task cost matched to its model, effort and route. 68 also have complete Bug Hunt results; the four Muse Wonder High and Ember rows are tasks-only. Every AA input was rechecked on 29 November 2026, and Bug Hunt’s 25 November update was checked the same day. Scores are rounded to whole numbers; task costs to cents, or four decimals below a cent. Configuration details and CSV exports keep the exact AA inputs, source links and each row’s assumptions. <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">General Intelligence methodology</a> · <a href="https://artificialanalysis.ai/indexes/engineering">Engineering Index</a></p>
+<h3>Data snapshot</h3><p>72 configurations from OpenAI, Anthropic, Google, Meta and xAI subscriptions, each with an Artificial Analysis v5.0.2 General Intelligence and Engineering Intelligence score and an AA task cost matched to its model, effort and route. 68 also have complete Bug Hunt results; the four Muse Wonder High and Ember rows are tasks-only. Every AA input was rechecked on 29 November 2026, and Bug Hunt’s 25 November update was checked the same day. Claude, GPT-6.2 and Muse Wonder multipliers were updated on 2 December from SemiAnalysis’s limit tests. Scores are rounded to whole numbers; task costs to cents, or four decimals below a cent. Configuration details and CSV exports keep the exact AA inputs, source links and each row’s assumptions. <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">General Intelligence methodology</a> · <a href="https://artificialanalysis.ai/indexes/engineering">Engineering Index</a></p>
 <h3>Scores</h3><p><strong>Score type</strong> chooses the capability axis: Engineering (the default) combines seven evaluations across broad engineering work, so it is not solely a software engineering score; General is AA’s Intelligence Index. It changes scores, minimums, sorting and best tradeoffs only. Task counts always use AA’s General Intelligence workload, and bug ratings come from Bug Hunt in either case. The default minimums, Engineering 47 and General 43, match GPT-6.1 Terra High. Each tab and score type remembers its own minimum; bug ratings default to any rating.</p>
 <h3>Tasks per $1</h3><div class="formula">Tasks per $1 = round(plan multiplier ÷ AA cost per task, 1 decimal)</div><p>The multiplier is the API-priced usage a plan’s fee buys per $1. <strong>Any price</strong> uses each configuration’s highest-value plan, with ties going to the cheaper plan; a price range keeps only plans in that range and uses the best one within it. Values stay per $1 of subscription fee, excluding API credits and on-demand charges. Gemini Carbon task costs are converted to its launch API prices (factor 0.5); Neon and Hydrogen have no launch discount. Conversions use AA’s token-cost breakdown at identical token use and caching, and the displayed cost already includes them.</p>
 <h3>Bug-fix rating and cost</h3><div class="formula">Fix rate = share of a configuration’s runs that fixed the bug<br>Field fix rate = mean fix rate across Bug Hunt evidence sets<br>Bug weight = 1 − field fix rate<br>Difficulty credit = sum(fix rate × bug weight)<br>Miss penalty = strength × sum((1 − fix rate) × field fix rate)<br>Bug-fix rating = difficulty credit − miss penalty<br>Cost per fix = run cost × price factor ÷ multiplier ÷ planted fixes (+ extras if counted)</div><p>Each planted bug earns partial credit for the share of runs that fixed it, so single and repeated runs are scored alike. A bug few configurations fix is worth up to 1; one nearly all fix is worth close to 0. Field fix rates are calibrated once from every current Bug Hunt result with complete per-bug coverage, 151 evidence sets including the many models not compared here, so bug difficulty reflects the whole field. Superseded rows are skipped, shared evidence counts once, and filters never recalibrate it. 19 bugs no run has fixed earn nothing and cost nothing. Penalty strength defaults to 0. At 1× the rating equals mean planted fixes minus the field average; higher values favour fixing the bugs most configurations fix. Extras have no answer key, so they never affect the rating and count toward cost only when selected. Repeated runs use published means; partial and claimed-only fixes are excluded. Single runs are included and labelled. This empirical difficulty proxy is not an official benchmark score.</p>
@@ -374,12 +374,12 @@ td.tasks-cell{white-space:nowrap}
 <h3 id="balance-method">How plans are rated</h3><p>The cards below the chart rate plans, not single settings. A model counts if any of its settings is on the best-tradeoff line for the configurations shown. It then counts at every effort level that passes the filters, on every plan that offers it, valued at that plan’s multiplier. Score is scaled linearly to 0–1 across the rated plans. Value, tasks per $1 or fixes per $1, is scaled to 0–1 on a log scale because it spans two orders of magnitude. A plan’s own best tradeoffs form a step curve: f(s) is the best value it reaches at a score of at least s. <strong>Overall</strong> is the area under that curve; <strong>throughput</strong> (cost efficiency on the Bugs tab) weights it by 2 − 2s, and <strong>intelligence</strong> (bug-fixing) by 2s. Each weight integrates to 1, so a plan with the top value at every score would rate 100. The cards show three different plans; a lens whose leader already has a card shows the next plan. A pricier tier with the same curve, such as ChatGPT Pro $200 beside Pro $100, is grouped with the cheaper one.</p>
 </div><div>
 <h3>Subscription multipliers</h3><p>Multipliers are comparison assumptions, not live quotas. Each is an API-dollar allowance per $1 of fee from a measurement, published allowance or stated scenario, and transfers across a model’s effort levels by assumption. Five-hour windows are excluded where the estimate is weekly, and actual account limits still apply. The optional ChatGPT early-reset scenario assumes limits reset every 3 days rather than 7: costs ×3/7 and tasks ×7/3.</p>
-<h3>Anthropic: Claude</h3><p><a href="https://claude.com/pricing">Claude plans</a> are Pro $20, Max $100 and Ultra $200; <a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan">Ultra replaces Max 20x</a>. Opus uses 73.3× and Fable 30.2× from <a href="https://x.com/theo/status/2119960608816988596">Theo’s 10 November usage estimates</a> (<a href="https://herald.jaaaames.com/">reproduced charts</a>): $14,662 / $200 for Opus and $3,021 / ($200 × 50%) for Fable, one-account Ultra estimates with temporary launch resets excluded. Fable is capped at half the plan, so its values are per $1 allocated to Fable; it is offered on Max and Ultra only. Sonnet and Haiku use 73.3× inferred from Opus by API-price ratios, following a <a href="https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json">community derivation</a>, not separate measurements. Each multiplier transfers across eligible tiers by user direction. <a href="https://raw.githubusercontent.com/phuryn/experiments/main/subscription-multipliers/README.md">October experiments</a> measured Pro at 42.0× and the former Max 20x at 45.3× on Opus; neither measures current Ultra.</p>
-<h3 id="gpt-6-2-launch">OpenAI: ChatGPT and GPT-6.2</h3><p>Plus is $20; Pro is $100, $200 or $500. Pro tiers use twice Plus’s value per dollar by user direction. <a href="https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/">Community Plus estimates</a> give Terra 6.85×, Luna 8.35× and GPT-6 Astra 12.85×, so Pro is 13.7×, 16.7× and 25.7×; GPT-6.1 Sol keeps 10.6× / 21.2×. These are one-account five-hour tests extrapolated to six windows a week and a 30-day month. <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">GPT-6.2 Astra and Sol launched on 17 November</a> at $8 / $0.40 / $40 and $2 / $0.10 / $10 per million input, cached and output tokens. Sol starts from a 12.85× launch-period Plus estimate; after <a href="https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/">OpenAI fixed a billing bug</a> that had discounted usage, Sol reaches limits 25% faster, so it uses 10.28× on Plus and 20.56× on Pro. Astra uses 9.15× / 18.3×: GPT-6 Astra’s 12.85× × 50/45, the smaller rise in <a href="https://learn.chatgpt.com/docs/pricing#included-usage">OpenAI’s local-message estimates</a>, × $4.00/$6.24, the ratio of AA Max task costs. That derivation does not depend on usage during the bug, so it is not reduced. GPT-6.2 Bug Hunt means are of three runs, five for Astra High and XHigh, through Codex CLI 0.166.0, judged by Grok 4.7. Terra Max includes long-context pricing.</p>
+<h3>Anthropic: Claude</h3><p><a href="https://claude.com/pricing">Claude plans</a> are Pro $20, Max $100 and Ultra $200; <a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan">Ultra replaces Max 20x</a>. Every Claude multiplier comes from <a href="https://x.com/SemiAnalysis_/status/2128294227326926985">SemiAnalysis’s 2 December limit tests</a>, which measure each plan, model and token type against the usage meter and price a typical agentic coding mix at API list prices, assuming the full weekly limit is used (<a href="https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x">method</a>). Opus is 58.9× on Pro, 57.3× on Max and 58.6× on Ultra; Sonnet is 41.9×, 42.1× and 42.7×; Haiku is 46.7× on Pro and 38.4× on Max, which Ultra carries because SemiAnalysis reported no Ultra value. Fable is capped at half the plan, so its values are per $1 allocated to Fable: $2,460 a month on Ultra is 12.3× the full fee, or 24.6× per allocated dollar, and Max measured the same 12.3×. Fable is offered on Max and Ultra only. Each multiplier transfers across effort levels by assumption.</p>
+<h3 id="gpt-6-2-launch">OpenAI: ChatGPT and GPT-6.2</h3><p>Plus is $20; Pro is $100, $200 or $500. <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">GPT-6.2 Astra and Sol launched on 17 November</a> at $8 / $0.40 / $40 and $2 / $0.10 / $10 per million input, cached and output tokens. GPT-6.2 uses <a href="https://x.com/SemiAnalysis_/status/2128294227326926985">SemiAnalysis’s 2 December limit tests</a>, taken after <a href="https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/">OpenAI fixed a launch billing bug</a> that had discounted usage. Sol is 9.3× on Plus, 21.8× on Pro $100 and 22.4× on Pro $200 and $500; Astra is 17.6×, 17.7× and 16.7× on the three Pro tiers. SemiAnalysis reported no Plus value for Astra, so Plus keeps 9.15×: GPT-6 Astra’s 12.85× × 50/45, the smaller rise in <a href="https://learn.chatgpt.com/docs/pricing#included-usage">OpenAI’s local-message estimates</a>, × $4.00/$6.24, the ratio of AA Max task costs. Earlier models have no per-plan measurement, so their Pro tiers use twice Plus’s value per dollar by user direction. <a href="https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/">Community Plus estimates</a> give Terra 6.85×, Luna 8.35× and GPT-6 Astra 12.85×, so Pro is 13.7×, 16.7× and 25.7×; GPT-6.1 Sol keeps 10.6× / 21.2×. These are one-account five-hour tests extrapolated to six windows a week and a 30-day month. GPT-6.2 Bug Hunt means are of three runs, five for Astra High and XHigh, through Codex CLI 0.166.0, judged by Grok 4.7. Terra Max includes long-context pricing.</p>
 <div class="table-scroll"><table><caption class="sr-only">GPT-6.2 Astra benchmark results</caption><thead><tr><th scope="col">Astra effort</th><th scope="col" class="num">General</th><th scope="col" class="num">Engineering</th><th scope="col" class="num">AA API cost / task</th></tr></thead><tbody><tr><th scope="row"><a href="https://artificialanalysis.ai/models/gpt-6-2-astra-low">Low</a></th><td class="num">46</td><td class="num">51</td><td class="num">$0.66</td></tr><tr><th scope="row"><a href="https://artificialanalysis.ai/models/gpt-6-2-astra-medium">Medium</a></th><td class="num">57</td><td class="num">60</td><td class="num">$1.62</td></tr><tr><th scope="row"><a href="https://artificialanalysis.ai/models/gpt-6-2-astra-high">High</a></th><td class="num">60</td><td class="num">64</td><td class="num">$2.07</td></tr><tr><th scope="row"><a href="https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh">XHigh</a></th><td class="num">62</td><td class="num">65</td><td class="num">$2.52</td></tr><tr><th scope="row"><a href="https://artificialanalysis.ai/models/gpt-6-2-astra">Max</a></th><td class="num">62</td><td class="num">67</td><td class="num">$4.00</td></tr></tbody></table></div>
 <h3>Google: Antigravity</h3><p>All four paid tiers draw one shared weekly Gemini pool; only weekly usage enters the monthly estimate (weekly × 30.4375 / 7). <a href="https://subvalue.app/plans/google-ai-ultra-5x/">Ultra 5x ($99.99)</a> is measured: a 19 November per-call reading of <code>/quota</code> over 109 calls on one account found $600/week at API price for Neon and Hydrogen, or 26.1×, and $200/week of Carbon, which draws at 3× its launch price, as Argon did, or 8.7×. <a href="https://subvalue.app/plans/google-ai-pro/">Pro ($19.99)</a> prices at about $120/week, also 26.1×, after Google <a href="https://x.com/_mohansolo/status/2124971131312734707">merged its Argon bucket into the pool on 23 November</a>, confirmed by a <a href="https://discuss.ai.google.dev/t/205982">27 November Neon High A/B</a>; its Carbon rate is assumed to match Ultra’s 3×. Ultra 20x ($199.99) is interpolated at 4× Ultra 5x from Google’s 1:5:20 ratios: 52.2× and 17.4×. Plus ($4.99), with Hydrogen as its only Gemini 4 model, is interpolated by price from Pro at 26.1×. Any price therefore picks the interpolated Ultra 20x for every Gemini row. Estimates assume the default agent; custom and plugin agents <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890">draw quota at 4×</a>. <a href="https://antigravity.google/docs/plans">Plans</a> · <a href="https://antigravity.google/docs/models">Models by plan</a> · <a href="https://one.google.com/intl/en/about/google-ai-plans/?gl=US">Prices</a></p>
 <p>Carbon uses launch API prices, which <a href="https://ai.google.dev/gemini-api/docs/pricing">Google confirms</a> run through 30 November 2026 before rising to $4 / $20 / $0.20. If the 3× quota rate stays, standard prices double both the multiplier and the task cost, leaving throughput unchanged. Argon was retired from Antigravity on 30 November 2026 and is no longer compared; its Bug Hunt runs still calibrate bug difficulty. Users <a href="https://discuss.ai.google.dev/t/ultra-feedback-telemetry-0-cache-hit-rate-on-carbon-argon-120k-tokens-21s-interval-vs-98-on-neon-unacceptable-quota-drain-for-long-context-workflows/203048">report 0% cache hits</a> on Carbon at long contexts, so its subscription throughput may read high. Neon uses Bug Hunt’s 25 November reruns on Antigravity CLI 1.5.16, judged by Grok 4.7; Hydrogen’s runs on CLI 1.5.8 were judged by Codex gpt-6.1-sol. CLI-reported token costs may read low. <a href="https://www.reddit.com/r/google_antigravity/comments/1xfnvds/measured_antigravity_bills_gemini_4_argon_at_3x/">3× quota measurement</a> · <a href="https://discuss.ai.google.dev/t/gemini-4-argon-draws-antigravity-quota-at-3x-gemini-3-8-flash-per-published-dollar-clean-a-b-same-bucket/196351">Carbon and Hydrogen rate check</a> · <a href="https://artificialanalysis.ai/models/gemini-4-neon">Neon</a>, <a href="https://artificialanalysis.ai/models/gemini-4-hydrogen">Hydrogen</a> and <a href="https://artificialanalysis.ai/models/gemini-4-carbon">Carbon</a> AA evidence</p>
-<h3>Meta: Muse</h3><p>Muse plans are Everyday $5, High $15, Power $50 and Maximum $200 with relative quotas 1/5/20/80. Only High was <a href="https://github.com/phuryn/experiments/tree/main/subscription-multipliers/04-muse-code">measured</a>; the other tiers scale from it. Standard uses 5.6× / 9.3× / 11.1× / 11.1× and Contributor 68.4× / 114× / 137× / 137× at Standard API prices. Contributor lets Meta train on submitted content and inherits Standard’s benchmark results by assumption. Wonder and Ember have no measured multiplier and inherit Spark’s tier values; Ember is Standard only, and Wonder Full has no API price, so it is excluded. <a href="https://dev.meta.ai/docs/muse-code/subscriptions">Subscription terms</a> · <a href="https://dev.meta.ai/products/muse-code">Plans</a></p>
+<h3>Meta: Muse</h3><p>Muse plans are Everyday $5, High $15, Power $50 and Maximum $200 with relative quotas 1/5/20/80. Wonder uses <a href="https://x.com/SemiAnalysis_/status/2128294227326926985">SemiAnalysis’s 2 December limit tests</a>: 5.1×, 8.1× and 10.1× in Standard mode on the first three, with Maximum carrying Power’s value by the quota ratios. Wonder Contributor applies Spark’s measured Contributor uplift to those values: 62.3×, 99.3×, 125× and 125×. Spark’s High was <a href="https://github.com/phuryn/experiments/tree/main/subscription-multipliers/04-muse-code">measured</a> in October and its other tiers scale from it: Standard 5.6× / 9.3× / 11.1× / 11.1× and Contributor 68.4× / 114× / 137× / 137× at Standard API prices. Ember has no measured multiplier and inherits Spark’s Standard values. Contributor lets Meta train on submitted content and inherits Standard’s benchmark results by assumption. Ember is Standard only, and Wonder Full has no API price, so it is excluded. <a href="https://dev.meta.ai/docs/muse-code/subscriptions">Subscription terms</a> · <a href="https://dev.meta.ai/products/muse-code">Plans</a></p>
 <h3>xAI: X Subscription</h3><p>X estimates are provisional: Plus $8 at 20.7×, Premium $30 at 22.08×, Super $100 at 24.84× and Ultra $200 at 41.4×. Cursor maps legacy Pro+ $60 to Super $100 with at least twice the coding usage, so Super = 20.7 × $60 × 2 / $100, and the other tiers follow X’s 1/4/15/50 quota ratios. The legacy 20.7× mixed Grok and Claude usage and is assigned entirely to Grok as an assumption. Plus fixes Grok 4.7 at Medium effort, which AA does not publish, so Plus has no rows. Grok Bug Hunt costs are reconstructed lower bounds. <a href="https://prod.cursor.com/docs/account/pricing/legacy-cursor-plans">Legacy-to-new comparison</a> · <a href="https://forum.cursor.com/t/introducing-the-x-subscription/174450/191">2× clarification</a> · <a href="https://docs.x.ai/x-subscription/pricing">Pricing</a> · <a href="https://docs.x.ai/x-subscription/usage-limits">Quota terms</a></p>
 <h3>Bug Hunt sources</h3><p>Fable 5.2 and GPT-6.2 runs use Grok 4.7 as their blind judge, unlike many earlier runs. Costs are list-rate estimates from token counts unless marked as lower bounds. These are workload estimates, not usage guarantees. <a href="https://bughunt.productcompass.pm/">Results and run details</a> · <a href="https://bughunt.productcompass.pm/data/benchmark.json">Source data</a> · <a href="https://bughunt.productcompass.pm/method">Method and caveats</a> · <a href="https://github.com/phuryn/bug-hunt-bench/blob/main/results/repo1-metrics.csv">Token-price receipts</a></p>
 </div></div></details>
@@ -394,9 +394,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "High",
     "intelligence": 41,
-    "multiplier": 73.3,
+    "multiplier": 42.7,
     "benchmarkCost": 1.64,
-    "tasks20": 894,
+    "tasks20": 520,
     "bugHunt": {
       "id": "Sonnet 5.5 (high effort) - mean of 3",
       "fixed": 34.3,
@@ -456,7 +456,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-high",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (High, Default Fallback). 73.3× inferred from the adopted Opus 5.5 anchor by user direction on 10 November 2026. The community derivation assumes shared subscription quota weights follow API-price ratios, so API-equivalent allowance per dollar matches Opus. Method: https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json . Rebased to Theo’s current 73.3× Opus estimate rather than the source’s older Opus allowance. This is not a measured Sonnet/Haiku allowance; different internal quota weights would change the result. Applied across Pro $20, Max $100, Ultra $200 and efforts as comparison assumptions."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (High, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "sol-medium",
@@ -532,9 +532,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Medium",
     "intelligence": 48,
-    "multiplier": 73.3,
+    "multiplier": 58.9,
     "benchmarkCost": 2.45,
-    "tasks20": 598,
+    "tasks20": 480,
     "bugHunt": {
       "id": "Opus 5.5 (medium effort) - mean of 3",
       "fixed": 30.3,
@@ -591,7 +591,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-medium",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Medium, Default Fallback). Opus 5.5 uses 73.3× by user direction from Theo's 10 November 2026 estimate of $14,662 API-equivalent usage per 30 days on Ultra $200. One account and workload; source: https://x.com/theo/status/2119960608816988596 ; charts reproduced at https://herald.jaaaames.com/ . Transferred to Pro $20 and Max $100 and across efforts as comparison assumptions, not separately measured allowances."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Medium, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "sol-high",
@@ -678,9 +678,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "High",
     "intelligence": 52,
-    "multiplier": 73.3,
+    "multiplier": 58.9,
     "benchmarkCost": 3.46,
-    "tasks20": 424,
+    "tasks20": 340,
     "bugHunt": {
       "id": "Opus 5.5 (high effort) - mean of 3",
       "fixed": 31.7,
@@ -738,7 +738,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-high",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (High, Default Fallback). Opus 5.5 uses 73.3× by user direction from Theo's 10 November 2026 estimate of $14,662 API-equivalent usage per 30 days on Ultra $200. One account and workload; source: https://x.com/theo/status/2119960608816988596 ; charts reproduced at https://herald.jaaaames.com/ . Transferred to Pro $20 and Max $100 and across efforts as comparison assumptions, not separately measured allowances."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (High, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "sonnet-xhigh",
@@ -748,9 +748,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "XHigh",
     "intelligence": 50,
-    "multiplier": 73.3,
+    "multiplier": 42.7,
     "benchmarkCost": 4.09,
-    "tasks20": 358,
+    "tasks20": 208,
     "bugHunt": {
       "id": "Sonnet 5.5 (xhigh effort) - mean of 3",
       "fixed": 36,
@@ -815,7 +815,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-xhigh",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Xhigh, Default Fallback). 73.3× inferred from the adopted Opus 5.5 anchor by user direction on 10 November 2026. The community derivation assumes shared subscription quota weights follow API-price ratios, so API-equivalent allowance per dollar matches Opus. Method: https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json . Rebased to Theo’s current 73.3× Opus estimate rather than the source’s older Opus allowance. This is not a measured Sonnet/Haiku allowance; different internal quota weights would change the result. Applied across Pro $20, Max $100, Ultra $200 and efforts as comparison assumptions."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Xhigh, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "sol-xhigh",
@@ -910,9 +910,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "XHigh",
     "intelligence": 58,
-    "multiplier": 73.3,
+    "multiplier": 58.9,
     "benchmarkCost": 6.05,
-    "tasks20": 242,
+    "tasks20": 194,
     "bugHunt": {
       "id": "Opus 5.5 (xhigh effort) - mean of 3",
       "fixed": 36,
@@ -976,7 +976,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Xhigh, Default Fallback). Opus 5.5 uses 73.3× by user direction from Theo's 10 November 2026 estimate of $14,662 API-equivalent usage per 30 days on Ultra $200. One account and workload; source: https://x.com/theo/status/2119960608816988596 ; charts reproduced at https://herald.jaaaames.com/ . Transferred to Pro $20 and Max $100 and across efforts as comparison assumptions, not separately measured allowances."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Xhigh, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "grok-high",
@@ -1124,9 +1124,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Low",
     "intelligence": 26,
-    "multiplier": 73.3,
+    "multiplier": 42.7,
     "benchmarkCost": 0.51,
-    "tasks20": 2874,
+    "tasks20": 1674,
     "bugHunt": {
       "id": "Sonnet 5.5 (low effort) - mean of 3",
       "fixed": 19,
@@ -1170,7 +1170,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-low",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Low, Default Fallback). 73.3× inferred from the adopted Opus 5.5 anchor by user direction on 10 November 2026. The community derivation assumes shared subscription quota weights follow API-price ratios, so API-equivalent allowance per dollar matches Opus. Method: https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json . Rebased to Theo’s current 73.3× Opus estimate rather than the source’s older Opus allowance. This is not a measured Sonnet/Haiku allowance; different internal quota weights would change the result. Applied across Pro $20, Max $100, Ultra $200 and efforts as comparison assumptions."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Low, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "sonnet-medium",
@@ -1180,9 +1180,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Medium",
     "intelligence": 31,
-    "multiplier": 73.3,
+    "multiplier": 42.7,
     "benchmarkCost": 0.78,
-    "tasks20": 1880,
+    "tasks20": 1094,
     "bugHunt": {
       "id": "Sonnet 5.5 (medium effort) - mean of 3",
       "fixed": 23.3,
@@ -1238,7 +1238,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-medium",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Medium, Default Fallback). 73.3× inferred from the adopted Opus 5.5 anchor by user direction on 10 November 2026. The community derivation assumes shared subscription quota weights follow API-price ratios, so API-equivalent allowance per dollar matches Opus. Method: https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json . Rebased to Theo’s current 73.3× Opus estimate rather than the source’s older Opus allowance. This is not a measured Sonnet/Haiku allowance; different internal quota weights would change the result. Applied across Pro $20, Max $100, Ultra $200 and efforts as comparison assumptions."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Medium, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "sonnet-max",
@@ -1248,9 +1248,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Max",
     "intelligence": 55,
-    "multiplier": 73.3,
+    "multiplier": 42.7,
     "benchmarkCost": 10.02,
-    "tasks20": 146,
+    "tasks20": 86,
     "bugHunt": {
       "id": "Sonnet 5.5 (max effort) - mean of 3",
       "fixed": 51.3,
@@ -1335,7 +1335,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Max, Default Fallback). 73.3× inferred from the adopted Opus 5.5 anchor by user direction on 10 November 2026. The community derivation assumes shared subscription quota weights follow API-price ratios, so API-equivalent allowance per dollar matches Opus. Method: https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json . Rebased to Theo’s current 73.3× Opus estimate rather than the source’s older Opus allowance. This is not a measured Sonnet/Haiku allowance; different internal quota weights would change the result. Applied across Pro $20, Max $100, Ultra $200 and efforts as comparison assumptions."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Max, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "opus-low",
@@ -1345,9 +1345,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Low",
     "intelligence": 35,
-    "multiplier": 73.3,
+    "multiplier": 58.9,
     "benchmarkCost": 0.98,
-    "tasks20": 1496,
+    "tasks20": 1202,
     "bugHunt": {
       "id": "Opus 5.5 (low effort) - mean of 3",
       "fixed": 22.3,
@@ -1400,7 +1400,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-low",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Low, Default Fallback). Opus 5.5 uses 73.3× by user direction from Theo's 10 November 2026 estimate of $14,662 API-equivalent usage per 30 days on Ultra $200. One account and workload; source: https://x.com/theo/status/2119960608816988596 ; charts reproduced at https://herald.jaaaames.com/ . Transferred to Pro $20 and Max $100 and across efforts as comparison assumptions, not separately measured allowances."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Low, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "opus-max",
@@ -1410,9 +1410,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Max",
     "intelligence": 59,
-    "multiplier": 73.3,
+    "multiplier": 58.9,
     "benchmarkCost": 10.04,
-    "tasks20": 146,
+    "tasks20": 118,
     "bugHunt": {
       "id": "Opus 5.5 (max effort) - mean of 3",
       "fixed": 41.7,
@@ -1481,7 +1481,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Max, Default Fallback). Opus 5.5 uses 73.3× by user direction from Theo's 10 November 2026 estimate of $14,662 API-equivalent usage per 30 days on Ultra $200. One account and workload; source: https://x.com/theo/status/2119960608816988596 ; charts reproduced at https://herald.jaaaames.com/ . Transferred to Pro $20 and Max $100 and across efforts as comparison assumptions, not separately measured allowances."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Max, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "sol-low",
@@ -2226,9 +2226,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Low",
     "intelligence": 19,
-    "multiplier": 73.3,
+    "multiplier": 46.7,
     "benchmarkCost": 0.04,
-    "tasks20": 36650,
+    "tasks20": 23350,
     "bugHunt": {
       "id": "Haiku 5.5 (low effort)",
       "fixed": 11,
@@ -2260,7 +2260,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-low",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Low). 73.3× inferred from the adopted Opus 5.5 anchor by user direction on 10 November 2026. The community derivation assumes shared subscription quota weights follow API-price ratios, so API-equivalent allowance per dollar matches Opus. Method: https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json . Rebased to Theo’s current 73.3× Opus estimate rather than the source’s older Opus allowance. This is not a measured Sonnet/Haiku allowance; different internal quota weights would change the result. Applied across Pro $20, Max $100, Ultra $200 and efforts as comparison assumptions."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Low). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "haiku-medium",
@@ -2270,9 +2270,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Medium",
     "intelligence": 25,
-    "multiplier": 73.3,
+    "multiplier": 46.7,
     "benchmarkCost": 0.09,
-    "tasks20": 16288,
+    "tasks20": 10378,
     "bugHunt": {
       "id": "Haiku 5.5 (medium effort)",
       "fixed": 12,
@@ -2305,7 +2305,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Medium). 73.3× inferred from the adopted Opus 5.5 anchor by user direction on 10 November 2026. The community derivation assumes shared subscription quota weights follow API-price ratios, so API-equivalent allowance per dollar matches Opus. Method: https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json . Rebased to Theo’s current 73.3× Opus estimate rather than the source’s older Opus allowance. This is not a measured Sonnet/Haiku allowance; different internal quota weights would change the result. Applied across Pro $20, Max $100, Ultra $200 and efforts as comparison assumptions."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Medium). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "haiku-high",
@@ -2315,9 +2315,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "High",
     "intelligence": 30,
-    "multiplier": 73.3,
+    "multiplier": 46.7,
     "benchmarkCost": 0.16,
-    "tasks20": 9162,
+    "tasks20": 5838,
     "bugHunt": {
       "id": "Haiku 5.5 (high effort) - mean of 2",
       "fixed": 16,
@@ -2358,7 +2358,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-high",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (High). 73.3× inferred from the adopted Opus 5.5 anchor by user direction on 10 November 2026. The community derivation assumes shared subscription quota weights follow API-price ratios, so API-equivalent allowance per dollar matches Opus. Method: https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json . Rebased to Theo’s current 73.3× Opus estimate rather than the source’s older Opus allowance. This is not a measured Sonnet/Haiku allowance; different internal quota weights would change the result. Applied across Pro $20, Max $100, Ultra $200 and efforts as comparison assumptions."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (High). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "haiku-xhigh",
@@ -2368,9 +2368,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "XHigh",
     "intelligence": 35,
-    "multiplier": 73.3,
+    "multiplier": 46.7,
     "benchmarkCost": 0.25,
-    "tasks20": 5864,
+    "tasks20": 3736,
     "bugHunt": {
       "id": "Haiku 5.5 (xhigh effort) - mean of 3",
       "fixed": 18.3,
@@ -2421,7 +2421,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Xhigh). 73.3× inferred from the adopted Opus 5.5 anchor by user direction on 10 November 2026. The community derivation assumes shared subscription quota weights follow API-price ratios, so API-equivalent allowance per dollar matches Opus. Method: https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json . Rebased to Theo’s current 73.3× Opus estimate rather than the source’s older Opus allowance. This is not a measured Sonnet/Haiku allowance; different internal quota weights would change the result. Applied across Pro $20, Max $100, Ultra $200 and efforts as comparison assumptions."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Xhigh). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "haiku-max",
@@ -2431,9 +2431,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Max",
     "intelligence": 37,
-    "multiplier": 73.3,
+    "multiplier": 46.7,
     "benchmarkCost": 0.41,
-    "tasks20": 3576,
+    "tasks20": 2278,
     "bugHunt": {
       "id": "Haiku 5.5 (max effort) - mean of 2",
       "fixed": 21.5,
@@ -2479,7 +2479,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Max). 73.3× inferred from the adopted Opus 5.5 anchor by user direction on 10 November 2026. The community derivation assumes shared subscription quota weights follow API-price ratios, so API-equivalent allowance per dollar matches Opus. Method: https://github.com/Fei2411/real-api-pricing/blob/main/data/research/claude-haiku55-round1-2026-10-08.json . Rebased to Theo’s current 73.3× Opus estimate rather than the source’s older Opus allowance. This is not a measured Sonnet/Haiku allowance; different internal quota weights would change the result. Applied across Pro $20, Max $100, Ultra $200 and efforts as comparison assumptions."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Max). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
   },
   {
     "id": "grok-low",
@@ -2545,10 +2545,10 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Low",
     "intelligence": 54,
-    "multiplier": 30.2,
+    "multiplier": 24.6,
     "benchmarkCost": 3.1,
-    "tasks20": 194,
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Fable 5.2 (Low, Default Fallback). Fable 5.2 uses 30.2× per allocated subscription dollar by user direction from Theo's 10 November 2026 estimate: $3,021 API-equivalent usage per 30 days / ($200 Ultra fee × 50% allocation). The estimate already uses Fable 5.2 API prices and excludes temporary launch resets. One account, extrapolated from 47% of one Fable allowance with about ±10% estimated uncertainty; source: https://x.com/theo/status/2119960608816988596 ; charts reproduced at https://herald.jaaaames.com/ . It does not increase the actual half-plan allowance or value the remaining half. Transferred to Max $100 and across efforts as comparison assumptions, not separate measurements. Current plans include Fable on Max $100 and Ultra $200, up to half the weekly allowance; Pro access uses separately paid credits and is excluded. Bug Hunt uses the published Claude Code mean of 2, with list cost at Fable 5.2 API rates and Grok 4.7 as the blind judge. The judge differs from many earlier rows.",
+    "tasks20": 158,
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Fable 5.2 (Low, Default Fallback). Fable 5.2 uses 24.6× per allocated subscription dollar from SemiAnalysis's measurement: $2,460 of Fable a month on Ultra $200, 12.3× the full fee, / ($200 × 50% allocation). Max $100 measured the same 12.3× of its fee. SemiAnalysis reports that Fable draws the plan's limit 3.6× faster than Opus 5.5 and is capped at half the weekly limit; $2,460 is the capped value. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. It does not increase the actual half-plan allowance or value the remaining half. Transferred across efforts as a comparison assumption. Current plans include Fable on Max $100 and Ultra $200, up to half the weekly allowance; Pro access uses separately paid credits and is excluded. Bug Hunt uses the published Claude Code mean of 2, with list cost at Fable 5.2 API rates and Grok 4.7 as the blind judge. The judge differs from many earlier rows.",
     "bugHunt": {
       "id": "Fable 5.2 (low effort) - mean of 2",
       "fixed": 41,
@@ -2624,10 +2624,10 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Medium",
     "intelligence": 56,
-    "multiplier": 30.2,
+    "multiplier": 24.6,
     "benchmarkCost": 3.8,
-    "tasks20": 158,
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Fable 5.2 (Medium, Default Fallback). Fable 5.2 uses 30.2× per allocated subscription dollar by user direction from Theo's 10 November 2026 estimate: $3,021 API-equivalent usage per 30 days / ($200 Ultra fee × 50% allocation). The estimate already uses Fable 5.2 API prices and excludes temporary launch resets. One account, extrapolated from 47% of one Fable allowance with about ±10% estimated uncertainty; source: https://x.com/theo/status/2119960608816988596 ; charts reproduced at https://herald.jaaaames.com/ . It does not increase the actual half-plan allowance or value the remaining half. Transferred to Max $100 and across efforts as comparison assumptions, not separate measurements. Current plans include Fable on Max $100 and Ultra $200, up to half the weekly allowance; Pro access uses separately paid credits and is excluded. Bug Hunt uses the published Claude Code mean of 2, with list cost at Fable 5.2 API rates and Grok 4.7 as the blind judge. The judge differs from many earlier rows.",
+    "tasks20": 130,
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Fable 5.2 (Medium, Default Fallback). Fable 5.2 uses 24.6× per allocated subscription dollar from SemiAnalysis's measurement: $2,460 of Fable a month on Ultra $200, 12.3× the full fee, / ($200 × 50% allocation). Max $100 measured the same 12.3× of its fee. SemiAnalysis reports that Fable draws the plan's limit 3.6× faster than Opus 5.5 and is capped at half the weekly limit; $2,460 is the capped value. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. It does not increase the actual half-plan allowance or value the remaining half. Transferred across efforts as a comparison assumption. Current plans include Fable on Max $100 and Ultra $200, up to half the weekly allowance; Pro access uses separately paid credits and is excluded. Bug Hunt uses the published Claude Code mean of 2, with list cost at Fable 5.2 API rates and Grok 4.7 as the blind judge. The judge differs from many earlier rows.",
     "bugHunt": {
       "id": "Fable 5.2 (medium effort) - mean of 2",
       "fixed": 41.5,
@@ -2704,10 +2704,10 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "High",
     "intelligence": 62,
-    "multiplier": 30.2,
+    "multiplier": 24.6,
     "benchmarkCost": 9.08,
-    "tasks20": 66,
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Fable 5.2 (High, Default Fallback). Fable 5.2 uses 30.2× per allocated subscription dollar by user direction from Theo's 10 November 2026 estimate: $3,021 API-equivalent usage per 30 days / ($200 Ultra fee × 50% allocation). The estimate already uses Fable 5.2 API prices and excludes temporary launch resets. One account, extrapolated from 47% of one Fable allowance with about ±10% estimated uncertainty; source: https://x.com/theo/status/2119960608816988596 ; charts reproduced at https://herald.jaaaames.com/ . It does not increase the actual half-plan allowance or value the remaining half. Transferred to Max $100 and across efforts as comparison assumptions, not separate measurements. Current plans include Fable on Max $100 and Ultra $200, up to half the weekly allowance; Pro access uses separately paid credits and is excluded. Bug Hunt uses the published Claude Code mean of 2, with list cost at Fable 5.2 API rates and Grok 4.7 as the blind judge. The judge differs from many earlier rows.",
+    "tasks20": 54,
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Fable 5.2 (High, Default Fallback). Fable 5.2 uses 24.6× per allocated subscription dollar from SemiAnalysis's measurement: $2,460 of Fable a month on Ultra $200, 12.3× the full fee, / ($200 × 50% allocation). Max $100 measured the same 12.3× of its fee. SemiAnalysis reports that Fable draws the plan's limit 3.6× faster than Opus 5.5 and is capped at half the weekly limit; $2,460 is the capped value. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. It does not increase the actual half-plan allowance or value the remaining half. Transferred across efforts as a comparison assumption. Current plans include Fable on Max $100 and Ultra $200, up to half the weekly allowance; Pro access uses separately paid credits and is excluded. Bug Hunt uses the published Claude Code mean of 2, with list cost at Fable 5.2 API rates and Grok 4.7 as the blind judge. The judge differs from many earlier rows.",
     "bugHunt": {
       "id": "Fable 5.2 (high effort) - mean of 2",
       "fixed": 43,
@@ -2785,10 +2785,10 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "XHigh",
     "intelligence": 62,
-    "multiplier": 30.2,
+    "multiplier": 24.6,
     "benchmarkCost": 14.83,
-    "tasks20": 40,
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Fable 5.2 (Xhigh, Default Fallback). Fable 5.2 uses 30.2× per allocated subscription dollar by user direction from Theo's 10 November 2026 estimate: $3,021 API-equivalent usage per 30 days / ($200 Ultra fee × 50% allocation). The estimate already uses Fable 5.2 API prices and excludes temporary launch resets. One account, extrapolated from 47% of one Fable allowance with about ±10% estimated uncertainty; source: https://x.com/theo/status/2119960608816988596 ; charts reproduced at https://herald.jaaaames.com/ . It does not increase the actual half-plan allowance or value the remaining half. Transferred to Max $100 and across efforts as comparison assumptions, not separate measurements. Current plans include Fable on Max $100 and Ultra $200, up to half the weekly allowance; Pro access uses separately paid credits and is excluded. Bug Hunt uses the published Claude Code mean of 3, with list cost at Fable 5.2 API rates and Grok 4.7 as the blind judge. The judge differs from many earlier rows.",
+    "tasks20": 34,
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Fable 5.2 (Xhigh, Default Fallback). Fable 5.2 uses 24.6× per allocated subscription dollar from SemiAnalysis's measurement: $2,460 of Fable a month on Ultra $200, 12.3× the full fee, / ($200 × 50% allocation). Max $100 measured the same 12.3× of its fee. SemiAnalysis reports that Fable draws the plan's limit 3.6× faster than Opus 5.5 and is capped at half the weekly limit; $2,460 is the capped value. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. It does not increase the actual half-plan allowance or value the remaining half. Transferred across efforts as a comparison assumption. Current plans include Fable on Max $100 and Ultra $200, up to half the weekly allowance; Pro access uses separately paid credits and is excluded. Bug Hunt uses the published Claude Code mean of 3, with list cost at Fable 5.2 API rates and Grok 4.7 as the blind judge. The judge differs from many earlier rows.",
     "bugHunt": {
       "id": "Fable 5.2 (xhigh effort) - mean of 3",
       "fixed": 49,
@@ -2878,10 +2878,10 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Max",
     "intelligence": 65,
-    "multiplier": 30.2,
+    "multiplier": 24.6,
     "benchmarkCost": 26.54,
-    "tasks20": 22,
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Fable 5.2 (Max, Default Fallback). Fable 5.2 uses 30.2× per allocated subscription dollar by user direction from Theo's 10 November 2026 estimate: $3,021 API-equivalent usage per 30 days / ($200 Ultra fee × 50% allocation). The estimate already uses Fable 5.2 API prices and excludes temporary launch resets. One account, extrapolated from 47% of one Fable allowance with about ±10% estimated uncertainty; source: https://x.com/theo/status/2119960608816988596 ; charts reproduced at https://herald.jaaaames.com/ . It does not increase the actual half-plan allowance or value the remaining half. Transferred to Max $100 and across efforts as comparison assumptions, not separate measurements. Current plans include Fable on Max $100 and Ultra $200, up to half the weekly allowance; Pro access uses separately paid credits and is excluded. Bug Hunt uses the published Claude Code mean of 3, with list cost at Fable 5.2 API rates and Grok 4.7 as the blind judge. The judge differs from many earlier rows.",
+    "tasks20": 18,
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Fable 5.2 (Max, Default Fallback). Fable 5.2 uses 24.6× per allocated subscription dollar from SemiAnalysis's measurement: $2,460 of Fable a month on Ultra $200, 12.3× the full fee, / ($200 × 50% allocation). Max $100 measured the same 12.3× of its fee. SemiAnalysis reports that Fable draws the plan's limit 3.6× faster than Opus 5.5 and is capped at half the weekly limit; $2,460 is the capped value. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. It does not increase the actual half-plan allowance or value the remaining half. Transferred across efforts as a comparison assumption. Current plans include Fable on Max $100 and Ultra $200, up to half the weekly allowance; Pro access uses separately paid credits and is excluded. Bug Hunt uses the published Claude Code mean of 3, with list cost at Fable 5.2 API rates and Grok 4.7 as the blind judge. The judge differs from many earlier rows.",
     "bugHunt": {
       "id": "Fable 5.2 (max effort) - mean of 3",
       "fixed": 58,
@@ -3142,12 +3142,12 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Max",
     "intelligence": 44,
-    "multiplier": 11.1,
+    "multiplier": 10.1,
     "benchmarkCost": 6.95,
-    "tasks20": 32.0,
+    "tasks20": 30.0,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-wonder",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (Max). Muse Code Power Usage ($50/month). Standard multiplier 11.1× uses Spark 1.3's derived Power value. Meta's Muse Ember documentation says requests over 200K input tokens use a Muse Code plan's usage faster, matching Ember's long-context API price tier, so Standard-mode plan usage is inferred to be metered at API-price weight; Spark 1.3's measured Standard multiplier therefore transfers by inference. No direct measurement exists for this model. Meta lists Muse Wonder on every Muse Code plan in both Standard and Contributor mode. Bug Hunt Max is a three-run Muse Code mean at Wonder's published list rates; its runs used a subscription whose recorded model IDs span Standard and Contributor mode, and its effort is first-party, not magnitude-probed. Both subscriptions duplicate the same evidence.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (Max). Muse Code Power Usage ($50/month). Standard multiplier 10.1× is SemiAnalysis's measurement of Wonder on Power; it measured 5.1× on Everyday $5 and 8.1× on High $15. Maximum $200 carries Power's per-dollar value under Meta's 1/5/20/80 quota ratios. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Meta lists Muse Wonder on every Muse Code plan in both Standard and Contributor mode. Bug Hunt Max is a three-run Muse Code mean at Wonder's published list rates; its runs used a subscription whose recorded model IDs span Standard and Contributor mode, and its effort is first-party, not magnitude-probed. Both subscriptions duplicate the same evidence.",
     "bugHunt": {
       "id": "Muse Wonder 1.0 (max effort, Muse Code, Meta API) - mean of 3",
       "fixed": 31.7,
@@ -3216,12 +3216,12 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "High",
     "intelligence": 41,
-    "multiplier": 11.1,
+    "multiplier": 10.1,
     "benchmarkCost": 4.56,
-    "tasks20": 48.0,
+    "tasks20": 44.0,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-wonder-high",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (High). Muse Code Power Usage ($50/month). Standard multiplier 11.1× uses Spark 1.3's derived Power value. Meta's Muse Ember documentation says requests over 200K input tokens use a Muse Code plan's usage faster, matching Ember's long-context API price tier, so Standard-mode plan usage is inferred to be metered at API-price weight; Spark 1.3's measured Standard multiplier therefore transfers by inference. No direct measurement exists for this model. Meta lists Muse Wonder on every Muse Code plan in both Standard and Contributor mode. No matching Bug Hunt High run; tasks only.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (High). Muse Code Power Usage ($50/month). Standard multiplier 10.1× is SemiAnalysis's measurement of Wonder on Power; it measured 5.1× on Everyday $5 and 8.1× on High $15. Maximum $200 carries Power's per-dollar value under Meta's 1/5/20/80 quota ratios. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Meta lists Muse Wonder on every Muse Code plan in both Standard and Contributor mode. No matching Bug Hunt High run; tasks only.",
     "engineering": 47,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 40.5266079185604,
@@ -3237,12 +3237,12 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Max",
     "intelligence": 44,
-    "multiplier": 137,
+    "multiplier": 125,
     "benchmarkCost": 6.95,
-    "tasks20": 394.0,
+    "tasks20": 360.0,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-wonder",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (Max). Muse Code Power Usage ($50/month). Contributor multiplier 137× at Standard API prices transfers Spark 1.3's measured Contributor-to-Standard usage ratio (137 / 11.1 ≈ 12.3×) by assumption: Meta confirms Wonder's Contributor mode in Muse Code but does not state its usage uplift, and Wonder has no Contributor API price. Contributor allows Meta to train on submitted content. No extra Contributor API discount is applied. The Standard 11.1× base is itself inferred: Meta's Muse Ember documentation says requests over 200K input tokens use a Muse Code plan's usage faster, matching Ember's long-context API price tier, so Standard-mode plan usage is inferred to be metered at API-price weight; Spark 1.3's measured Standard multiplier therefore transfers by inference. No direct measurement exists for this model. Contributor shares Standard benchmark results by assumption. Bug Hunt Max is a three-run Muse Code mean at Wonder's published list rates; its runs used a subscription whose recorded model IDs span Standard and Contributor mode, and its effort is first-party, not magnitude-probed. Both subscriptions duplicate the same evidence.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (Max). Muse Code Power Usage ($50/month). Contributor multiplier 125× at Standard API prices applies Spark 1.3's measured Contributor-to-Standard usage ratio at each tier (137 / 11.1 ≈ 12.3× on Power) to SemiAnalysis's measured Wonder Standard values (5.1× / 8.1× / 10.1× / 10.1×), giving 62.3× / 99.3× / 125× / 125×. This is an assumption: Meta confirms Wonder's Contributor mode in Muse Code but does not state its usage uplift, and Wonder has no Contributor API price. Contributor allows Meta to train on submitted content. No extra Contributor API discount is applied. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Contributor shares Standard benchmark results by assumption. Bug Hunt Max is a three-run Muse Code mean at Wonder's published list rates; its runs used a subscription whose recorded model IDs span Standard and Contributor mode, and its effort is first-party, not magnitude-probed. Both subscriptions duplicate the same evidence.",
     "bugHunt": {
       "id": "Muse Wonder 1.0 (max effort, Muse Code, Meta API) - mean of 3",
       "fixed": 31.7,
@@ -3311,12 +3311,12 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "High",
     "intelligence": 41,
-    "multiplier": 137,
+    "multiplier": 125,
     "benchmarkCost": 4.56,
-    "tasks20": 600.0,
+    "tasks20": 548.0,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-wonder-high",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (High). Muse Code Power Usage ($50/month). Contributor multiplier 137× at Standard API prices transfers Spark 1.3's measured Contributor-to-Standard usage ratio (137 / 11.1 ≈ 12.3×) by assumption: Meta confirms Wonder's Contributor mode in Muse Code but does not state its usage uplift, and Wonder has no Contributor API price. Contributor allows Meta to train on submitted content. No extra Contributor API discount is applied. The Standard 11.1× base is itself inferred: Meta's Muse Ember documentation says requests over 200K input tokens use a Muse Code plan's usage faster, matching Ember's long-context API price tier, so Standard-mode plan usage is inferred to be metered at API-price weight; Spark 1.3's measured Standard multiplier therefore transfers by inference. No direct measurement exists for this model. Contributor shares Standard benchmark results by assumption. No matching Bug Hunt High run; tasks only.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (High). Muse Code Power Usage ($50/month). Contributor multiplier 125× at Standard API prices applies Spark 1.3's measured Contributor-to-Standard usage ratio at each tier (137 / 11.1 ≈ 12.3× on Power) to SemiAnalysis's measured Wonder Standard values (5.1× / 8.1× / 10.1× / 10.1×), giving 62.3× / 99.3× / 125× / 125×. This is an assumption: Meta confirms Wonder's Contributor mode in Muse Code but does not state its usage uplift, and Wonder has no Contributor API price. Contributor allows Meta to train on submitted content. No extra Contributor API discount is applied. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Contributor shares Standard benchmark results by assumption. No matching Bug Hunt High run; tasks only.",
     "engineering": 47,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 40.5266079185604,
@@ -4542,9 +4542,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Low",
     "intelligence": 41,
-    "multiplier": 20.56,
+    "multiplier": 22.4,
     "benchmarkCost": 0.18,
-    "tasks20": 2284.0,
+    "tasks20": 2488.0,
     "engineering": 44,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 40.552508943285,
@@ -4553,7 +4553,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-sol-low",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Sol (Low). Standard-speed ChatGPT Work/Codex scenario. The community Plus test reports $10 API-equivalent per five-hour window, extrapolated to six windows per week and $257 per 30 days on one account, giving 12.85× on Plus $20: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . That test ran during the discounted launch period: on 26 November OpenAI said a billing bug had discounted GPT-6.2 usage and that Sol would now reach limits 25% faster, so 12.85 / 1.25 = 10.28× on Plus. The existing 2× Pro scaling gives 20.56× on Pro $100/$200/$500. https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/ Transfer across efforts and Pro tiers is assumed. Bug Hunt uses the Codex CLI 0.166.0 low mean of three on a ChatGPT account, with 41, 35 and 32 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Sol (Low). Standard-speed ChatGPT Work/Codex scenario. SemiAnalysis measured GPT-6.2 Sol after OpenAI's 26 November billing fix at 9.3× on Plus $20, 21.8× on Pro $100 and 22.4× on Pro $200 and Pro $500; on Pro $200 a month of Sol fell from $5,980 to $4,484 with the fix. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transfer across efforts is assumed. Bug Hunt uses the Codex CLI 0.166.0 low mean of three on a ChatGPT account, with 41, 35 and 32 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates.",
     "bugHunt": {
       "id": "GPT-6.2 Sol (low effort) - mean of 3",
       "fixed": 36,
@@ -4625,9 +4625,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Medium",
     "intelligence": 52,
-    "multiplier": 20.56,
+    "multiplier": 22.4,
     "benchmarkCost": 0.41,
-    "tasks20": 1002.0,
+    "tasks20": 1092.0,
     "engineering": 56,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 52.4252053351351,
@@ -4636,7 +4636,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Sol (Medium). Standard-speed ChatGPT Work/Codex scenario. The community Plus test reports $10 API-equivalent per five-hour window, extrapolated to six windows per week and $257 per 30 days on one account, giving 12.85× on Plus $20: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . That test ran during the discounted launch period: on 26 November OpenAI said a billing bug had discounted GPT-6.2 usage and that Sol would now reach limits 25% faster, so 12.85 / 1.25 = 10.28× on Plus. The existing 2× Pro scaling gives 20.56× on Pro $100/$200/$500. https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/ Transfer across efforts and Pro tiers is assumed. Bug Hunt uses the Codex CLI 0.166.0 medium mean of three on a ChatGPT account, with 47, 46 and 44 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Sol (Medium). Standard-speed ChatGPT Work/Codex scenario. SemiAnalysis measured GPT-6.2 Sol after OpenAI's 26 November billing fix at 9.3× on Plus $20, 21.8× on Pro $100 and 22.4× on Pro $200 and Pro $500; on Pro $200 a month of Sol fell from $5,980 to $4,484 with the fix. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transfer across efforts is assumed. Bug Hunt uses the Codex CLI 0.166.0 medium mean of three on a ChatGPT account, with 47, 46 and 44 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates.",
     "bugHunt": {
       "id": "GPT-6.2 Sol (medium effort) - mean of 3",
       "fixed": 45.7,
@@ -4712,9 +4712,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "High",
     "intelligence": 55,
-    "multiplier": 20.56,
+    "multiplier": 22.4,
     "benchmarkCost": 0.56,
-    "tasks20": 734.0,
+    "tasks20": 800.0,
     "engineering": 59,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 54.8393607736891,
@@ -4723,7 +4723,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-sol-high",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Sol (High). Standard-speed ChatGPT Work/Codex scenario. The community Plus test reports $10 API-equivalent per five-hour window, extrapolated to six windows per week and $257 per 30 days on one account, giving 12.85× on Plus $20: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . That test ran during the discounted launch period: on 26 November OpenAI said a billing bug had discounted GPT-6.2 usage and that Sol would now reach limits 25% faster, so 12.85 / 1.25 = 10.28× on Plus. The existing 2× Pro scaling gives 20.56× on Pro $100/$200/$500. https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/ Transfer across efforts and Pro tiers is assumed. Bug Hunt uses the Codex CLI 0.166.0 high mean of three on a ChatGPT account, with 49, 48 and 52 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Sol (High). Standard-speed ChatGPT Work/Codex scenario. SemiAnalysis measured GPT-6.2 Sol after OpenAI's 26 November billing fix at 9.3× on Plus $20, 21.8× on Pro $100 and 22.4× on Pro $200 and Pro $500; on Pro $200 a month of Sol fell from $5,980 to $4,484 with the fix. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transfer across efforts is assumed. Bug Hunt uses the Codex CLI 0.166.0 high mean of three on a ChatGPT account, with 49, 48 and 52 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates.",
     "bugHunt": {
       "id": "GPT-6.2 Sol (high effort) - mean of 3",
       "fixed": 49.7,
@@ -4807,9 +4807,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "XHigh",
     "intelligence": 56,
-    "multiplier": 20.56,
+    "multiplier": 22.4,
     "benchmarkCost": 0.65,
-    "tasks20": 632.0,
+    "tasks20": 690.0,
     "engineering": 60,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 55.6340966236337,
@@ -4818,7 +4818,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-sol-xhigh",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Sol (XHigh). Standard-speed ChatGPT Work/Codex scenario. The community Plus test reports $10 API-equivalent per five-hour window, extrapolated to six windows per week and $257 per 30 days on one account, giving 12.85× on Plus $20: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . That test ran during the discounted launch period: on 26 November OpenAI said a billing bug had discounted GPT-6.2 usage and that Sol would now reach limits 25% faster, so 12.85 / 1.25 = 10.28× on Plus. The existing 2× Pro scaling gives 20.56× on Pro $100/$200/$500. https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/ Transfer across efforts and Pro tiers is assumed. Bug Hunt uses the Codex CLI 0.166.0 xhigh mean of three on a ChatGPT account, with 46, 49 and 52 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Sol (XHigh). Standard-speed ChatGPT Work/Codex scenario. SemiAnalysis measured GPT-6.2 Sol after OpenAI's 26 November billing fix at 9.3× on Plus $20, 21.8× on Pro $100 and 22.4× on Pro $200 and Pro $500; on Pro $200 a month of Sol fell from $5,980 to $4,484 with the fix. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transfer across efforts is assumed. Bug Hunt uses the Codex CLI 0.166.0 xhigh mean of three on a ChatGPT account, with 46, 49 and 52 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates.",
     "bugHunt": {
       "id": "GPT-6.2 Sol (xhigh effort) - mean of 3",
       "fixed": 49,
@@ -4898,9 +4898,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Max",
     "intelligence": 57,
-    "multiplier": 20.56,
+    "multiplier": 22.4,
     "benchmarkCost": 1.01,
-    "tasks20": 408.0,
+    "tasks20": 444.0,
     "engineering": 61,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 57.2576209885477,
@@ -4909,7 +4909,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-sol",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Sol (Max). Standard-speed ChatGPT Work/Codex scenario. The community Plus test reports $10 API-equivalent per five-hour window, extrapolated to six windows per week and $257 per 30 days on one account, giving 12.85× on Plus $20: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . That test ran during the discounted launch period: on 26 November OpenAI said a billing bug had discounted GPT-6.2 usage and that Sol would now reach limits 25% faster, so 12.85 / 1.25 = 10.28× on Plus. The existing 2× Pro scaling gives 20.56× on Pro $100/$200/$500. https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/ Transfer across efforts and Pro tiers is assumed. Bug Hunt uses the Codex CLI 0.166.0 max mean of three on a ChatGPT account, with 54, 54 and 56 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Sol (Max). Standard-speed ChatGPT Work/Codex scenario. SemiAnalysis measured GPT-6.2 Sol after OpenAI's 26 November billing fix at 9.3× on Plus $20, 21.8× on Pro $100 and 22.4× on Pro $200 and Pro $500; on Pro $200 a month of Sol fell from $5,980 to $4,484 with the fix. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transfer across efforts is assumed. Bug Hunt uses the Codex CLI 0.166.0 max mean of three on a ChatGPT account, with 54, 54 and 56 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates.",
     "bugHunt": {
       "id": "GPT-6.2 Sol (max effort) - mean of 3",
       "fixed": 54.7,
@@ -4992,9 +4992,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Low",
     "intelligence": 46,
-    "multiplier": 18.3,
+    "multiplier": 17.7,
     "benchmarkCost": 0.66,
-    "tasks20": 554,
+    "tasks20": 536,
     "engineering": 51,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 45.6504174923967,
@@ -5003,7 +5003,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-low",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Astra (Low). Standard-speed ChatGPT Work/Codex scenario. The GPT-6 Astra Plus anchor of 12.85× is scaled by 50/45, the smaller proportional increase in OpenAI’s published Plus message estimates, and $4.00/$6.24, the rounded AA Max cost-per-task ratio. This gives 9.15× on Plus and 18.3× under the existing 2× Pro assumption. The proxy treats message capacity as task capacity and applies the Max-derived allowance across all five efforts. https://learn.chatgpt.com/docs/pricing#included-usage Bug Hunt uses the Codex CLI 0.166.0 low mean of three on a ChatGPT account, with 49, 46 and 44 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates. On 26 November OpenAI said a launch billing bug had discounted GPT-6.2 usage and that Astra would now reach limits 40% faster; this estimate comes from OpenAI message estimates rather than usage observed during the bug, so it is not reduced.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Astra (Low). Standard-speed ChatGPT Work/Codex scenario. SemiAnalysis measured GPT-6.2 Astra after OpenAI's 26 November billing fix at 17.6× on Pro $100, 17.7× on Pro $200 and 16.7× on Pro $500; on Pro $200 a month of Astra fell from $5,998 to $3,538 with the fix. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. SemiAnalysis reported no Plus value, so Plus keeps the earlier 9.15× estimate: the GPT-6 Astra Plus anchor of 12.85× scaled by 50/45, the smaller proportional increase in OpenAI’s published Plus message estimates, and $4.00/$6.24, the rounded AA Max cost-per-task ratio. That proxy treats message capacity as task capacity. Transfer across efforts is assumed. https://learn.chatgpt.com/docs/pricing#included-usage Bug Hunt uses the Codex CLI 0.166.0 low mean of three on a ChatGPT account, with 49, 46 and 44 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates. On 26 November OpenAI said a launch billing bug had discounted GPT-6.2 usage and that Astra would now reach limits 40% faster; the Plus estimate comes from OpenAI message estimates rather than usage observed during the bug, so it is not reduced.",
     "bugHunt": {
       "id": "GPT-6.2 Astra (low effort) - mean of 3",
       "fixed": 46.3,
@@ -5079,9 +5079,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Medium",
     "intelligence": 57,
-    "multiplier": 18.3,
+    "multiplier": 17.7,
     "benchmarkCost": 1.62,
-    "tasks20": 226,
+    "tasks20": 218,
     "engineering": 60,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 57.0491302643707,
@@ -5090,7 +5090,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Astra (Medium). Standard-speed ChatGPT Work/Codex scenario. The GPT-6 Astra Plus anchor of 12.85× is scaled by 50/45, the smaller proportional increase in OpenAI’s published Plus message estimates, and $4.00/$6.24, the rounded AA Max cost-per-task ratio. This gives 9.15× on Plus and 18.3× under the existing 2× Pro assumption. The proxy treats message capacity as task capacity and applies the Max-derived allowance across all five efforts. https://learn.chatgpt.com/docs/pricing#included-usage Bug Hunt uses the Codex CLI 0.166.0 medium mean of three on a ChatGPT account, with 49, 49 and 53 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates. On 26 November OpenAI said a launch billing bug had discounted GPT-6.2 usage and that Astra would now reach limits 40% faster; this estimate comes from OpenAI message estimates rather than usage observed during the bug, so it is not reduced.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Astra (Medium). Standard-speed ChatGPT Work/Codex scenario. SemiAnalysis measured GPT-6.2 Astra after OpenAI's 26 November billing fix at 17.6× on Pro $100, 17.7× on Pro $200 and 16.7× on Pro $500; on Pro $200 a month of Astra fell from $5,998 to $3,538 with the fix. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. SemiAnalysis reported no Plus value, so Plus keeps the earlier 9.15× estimate: the GPT-6 Astra Plus anchor of 12.85× scaled by 50/45, the smaller proportional increase in OpenAI’s published Plus message estimates, and $4.00/$6.24, the rounded AA Max cost-per-task ratio. That proxy treats message capacity as task capacity. Transfer across efforts is assumed. https://learn.chatgpt.com/docs/pricing#included-usage Bug Hunt uses the Codex CLI 0.166.0 medium mean of three on a ChatGPT account, with 49, 49 and 53 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates. On 26 November OpenAI said a launch billing bug had discounted GPT-6.2 usage and that Astra would now reach limits 40% faster; the Plus estimate comes from OpenAI message estimates rather than usage observed during the bug, so it is not reduced.",
     "bugHunt": {
       "id": "GPT-6.2 Astra (medium effort) - mean of 3",
       "fixed": 50.3,
@@ -5170,9 +5170,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "High",
     "intelligence": 60,
-    "multiplier": 18.3,
+    "multiplier": 17.7,
     "benchmarkCost": 2.07,
-    "tasks20": 176,
+    "tasks20": 172,
     "engineering": 64,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 60.2902482358449,
@@ -5181,7 +5181,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Astra (High). Standard-speed ChatGPT Work/Codex scenario. The GPT-6 Astra Plus anchor of 12.85× is scaled by 50/45, the smaller proportional increase in OpenAI’s published Plus message estimates, and $4.00/$6.24, the rounded AA Max cost-per-task ratio. This gives 9.15× on Plus and 18.3× under the existing 2× Pro assumption. The proxy treats message capacity as task capacity and applies the Max-derived allowance across all five efforts. https://learn.chatgpt.com/docs/pricing#included-usage Bug Hunt uses the Codex CLI 0.166.0 high mean of five on a ChatGPT account, with 57, 65, 62, 57 and 57 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates. On 26 November OpenAI said a launch billing bug had discounted GPT-6.2 usage and that Astra would now reach limits 40% faster; this estimate comes from OpenAI message estimates rather than usage observed during the bug, so it is not reduced.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Astra (High). Standard-speed ChatGPT Work/Codex scenario. SemiAnalysis measured GPT-6.2 Astra after OpenAI's 26 November billing fix at 17.6× on Pro $100, 17.7× on Pro $200 and 16.7× on Pro $500; on Pro $200 a month of Astra fell from $5,998 to $3,538 with the fix. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. SemiAnalysis reported no Plus value, so Plus keeps the earlier 9.15× estimate: the GPT-6 Astra Plus anchor of 12.85× scaled by 50/45, the smaller proportional increase in OpenAI’s published Plus message estimates, and $4.00/$6.24, the rounded AA Max cost-per-task ratio. That proxy treats message capacity as task capacity. Transfer across efforts is assumed. https://learn.chatgpt.com/docs/pricing#included-usage Bug Hunt uses the Codex CLI 0.166.0 high mean of five on a ChatGPT account, with 57, 65, 62, 57 and 57 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates. On 26 November OpenAI said a launch billing bug had discounted GPT-6.2 usage and that Astra would now reach limits 40% faster; the Plus estimate comes from OpenAI message estimates rather than usage observed during the bug, so it is not reduced.",
     "bugHunt": {
       "id": "GPT-6.2 Astra (high effort) - mean of 5",
       "fixed": 59.6,
@@ -5275,9 +5275,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "XHigh",
     "intelligence": 62,
-    "multiplier": 18.3,
+    "multiplier": 17.7,
     "benchmarkCost": 2.52,
-    "tasks20": 146,
+    "tasks20": 140,
     "engineering": 65,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 61.762252739159,
@@ -5286,7 +5286,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Astra (XHigh). Standard-speed ChatGPT Work/Codex scenario. The GPT-6 Astra Plus anchor of 12.85× is scaled by 50/45, the smaller proportional increase in OpenAI’s published Plus message estimates, and $4.00/$6.24, the rounded AA Max cost-per-task ratio. This gives 9.15× on Plus and 18.3× under the existing 2× Pro assumption. The proxy treats message capacity as task capacity and applies the Max-derived allowance across all five efforts. https://learn.chatgpt.com/docs/pricing#included-usage Bug Hunt uses the Codex CLI 0.166.0 xhigh mean of five on a ChatGPT account, with 60, 61, 59, 59 and 62 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates. On 26 November OpenAI said a launch billing bug had discounted GPT-6.2 usage and that Astra would now reach limits 40% faster; this estimate comes from OpenAI message estimates rather than usage observed during the bug, so it is not reduced.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Astra (XHigh). Standard-speed ChatGPT Work/Codex scenario. SemiAnalysis measured GPT-6.2 Astra after OpenAI's 26 November billing fix at 17.6× on Pro $100, 17.7× on Pro $200 and 16.7× on Pro $500; on Pro $200 a month of Astra fell from $5,998 to $3,538 with the fix. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. SemiAnalysis reported no Plus value, so Plus keeps the earlier 9.15× estimate: the GPT-6 Astra Plus anchor of 12.85× scaled by 50/45, the smaller proportional increase in OpenAI’s published Plus message estimates, and $4.00/$6.24, the rounded AA Max cost-per-task ratio. That proxy treats message capacity as task capacity. Transfer across efforts is assumed. https://learn.chatgpt.com/docs/pricing#included-usage Bug Hunt uses the Codex CLI 0.166.0 xhigh mean of five on a ChatGPT account, with 60, 61, 59, 59 and 62 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates. On 26 November OpenAI said a launch billing bug had discounted GPT-6.2 usage and that Astra would now reach limits 40% faster; the Plus estimate comes from OpenAI message estimates rather than usage observed during the bug, so it is not reduced.",
     "bugHunt": {
       "id": "GPT-6.2 Astra (xhigh effort) - mean of 5",
       "fixed": 60.2,
@@ -5377,9 +5377,9 @@ td.tasks-cell{white-space:nowrap}
     "country": "United States",
     "reasoning": "Max",
     "intelligence": 62,
-    "multiplier": 18.3,
+    "multiplier": 17.7,
     "benchmarkCost": 4,
-    "tasks20": 92,
+    "tasks20": 88,
     "engineering": 67,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 62.189304109902,
@@ -5388,7 +5388,7 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Astra (Max). Standard-speed ChatGPT Work/Codex scenario. The GPT-6 Astra Plus anchor of 12.85× is scaled by 50/45, the smaller proportional increase in OpenAI’s published Plus message estimates, and $4.00/$6.24, the rounded AA Max cost-per-task ratio. This gives 9.15× on Plus and 18.3× under the existing 2× Pro assumption. The proxy treats message capacity as task capacity and applies the Max-derived allowance across all five efforts. https://learn.chatgpt.com/docs/pricing#included-usage Bug Hunt uses the Codex CLI 0.166.0 max mean of three on a ChatGPT account, with 65, 62 and 61 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates. On 26 November OpenAI said a launch billing bug had discounted GPT-6.2 usage and that Astra would now reach limits 40% faster; this estimate comes from OpenAI message estimates rather than usage observed during the bug, so it is not reduced.",
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6.2 Astra (Max). Standard-speed ChatGPT Work/Codex scenario. SemiAnalysis measured GPT-6.2 Astra after OpenAI's 26 November billing fix at 17.6× on Pro $100, 17.7× on Pro $200 and 16.7× on Pro $500; on Pro $200 a month of Astra fell from $5,998 to $3,538 with the fix. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. SemiAnalysis reported no Plus value, so Plus keeps the earlier 9.15× estimate: the GPT-6 Astra Plus anchor of 12.85× scaled by 50/45, the smaller proportional increase in OpenAI’s published Plus message estimates, and $4.00/$6.24, the rounded AA Max cost-per-task ratio. That proxy treats message capacity as task capacity. Transfer across efforts is assumed. https://learn.chatgpt.com/docs/pricing#included-usage Bug Hunt uses the Codex CLI 0.166.0 max mean of three on a ChatGPT account, with 65, 62 and 61 planted fixes, judged by Grok 4.7 because an OpenAI judge may not score an OpenAI model. These runs flattened file timestamps and ran on Linux cloud machines, unlike the earlier OpenAI rows; cost is a list estimate at GPT-6.2 rates. On 26 November OpenAI said a launch billing bug had discounted GPT-6.2 usage and that Astra would now reach limits 40% faster; the Plus estimate comes from OpenAI message estimates rather than usage observed during the bug, so it is not reduced.",
     "bugHunt": {
       "id": "GPT-6.2 Astra (max effort) - mean of 3",
       "fixed": 62.7,
@@ -5603,9 +5603,10 @@ td.tasks-cell{white-space:nowrap}
     const fixLabel = () => countExtras() ? 'bug fixed' : 'planted bug fixed';
     const totalFixes = model => model.bugHunt.fixed + (countExtras() ? model.bugHunt.extras : 0);
     const resetCostFactor = model => controls['early-resets'].checked && model.provider === 'ChatGPT' ? 3 / 7 : 1;
-    const subscriptionTiers = {Claude:[{price:20,name:'Pro',factor:1,excludedModels:['Claude Fable 5.2']},{price:100,name:'Max $100',factor:1},{price:200,name:'Ultra',factor:1}],Antigravity:[{price:4.99,name:'Plus (interpolated)',factor:1,excludedModels:['Gemini 4 Neon','Gemini 4 Carbon']},{price:19.99,name:'Pro',factor:1},{price:99.99,name:'Ultra 5x',factor:1},{price:199.99,name:'Ultra 20x (interpolated)',factor:2}],'X Subscription':[{price:8,name:'Plus (provisional)',factor:1,reasoning:['Medium']},{price:30,name:'Premium (provisional)',factor:16/15},{price:100,name:'Super (provisional)',factor:1.2},{price:200,name:'Ultra (provisional)',factor:2}],ChatGPT:[{price:20,name:'Plus',factor:.5},{price:100,name:'Pro $100',factor:1},{price:200,name:'Pro $200',factor:1},{price:500,name:'Pro $500',factor:1}],'Muse Standard':[{price:5,name:'Everyday',multiplier:5.6},{price:15,name:'High Usage',multiplier:9.3},{price:50,name:'Power Usage',multiplier:11.1},{price:200,name:'Maximum',multiplier:11.1}],'Muse Contributor':[{price:5,name:'Everyday',multiplier:68.4},{price:15,name:'High Usage',multiplier:114},{price:50,name:'Power Usage',multiplier:137},{price:200,name:'Maximum',multiplier:137}]};
+    const subscriptionTiers = {Claude:[{price:20,name:'Pro',factor:1,excludedModels:['Claude Fable 5.2'],multipliers:{'Claude Opus 5.5':58.9,'Claude Sonnet 5.5':41.9,'Claude Haiku 5.5':46.7}},{price:100,name:'Max $100',factor:1,multipliers:{'Claude Opus 5.5':57.3,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.1,'Claude Haiku 5.5':38.4}},{price:200,name:'Ultra',factor:1,multipliers:{'Claude Opus 5.5':58.6,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.7,'Claude Haiku 5.5':38.4}}],Antigravity:[{price:4.99,name:'Plus (interpolated)',factor:1,excludedModels:['Gemini 4 Neon','Gemini 4 Carbon']},{price:19.99,name:'Pro',factor:1},{price:99.99,name:'Ultra 5x',factor:1},{price:199.99,name:'Ultra 20x (interpolated)',factor:2}],'X Subscription':[{price:8,name:'Plus (provisional)',factor:1,reasoning:['Medium']},{price:30,name:'Premium (provisional)',factor:16/15},{price:100,name:'Super (provisional)',factor:1.2},{price:200,name:'Ultra (provisional)',factor:2}],ChatGPT:[{price:20,name:'Plus',factor:.5,multipliers:{'GPT-6.2 Sol':9.3,'GPT-6.2 Astra':9.15}},{price:100,name:'Pro $100',factor:1,multipliers:{'GPT-6.2 Sol':21.8,'GPT-6.2 Astra':17.6}},{price:200,name:'Pro $200',factor:1,multipliers:{'GPT-6.2 Sol':22.4,'GPT-6.2 Astra':17.7}},{price:500,name:'Pro $500',factor:1,multipliers:{'GPT-6.2 Sol':22.4,'GPT-6.2 Astra':16.7}}],'Muse Standard':[{price:5,name:'Everyday',multiplier:5.6,multipliers:{'Muse Wonder Standard':5.1}},{price:15,name:'High Usage',multiplier:9.3,multipliers:{'Muse Wonder Standard':8.1}},{price:50,name:'Power Usage',multiplier:11.1,multipliers:{'Muse Wonder Standard':10.1}},{price:200,name:'Maximum',multiplier:11.1,multipliers:{'Muse Wonder Standard':10.1}}],'Muse Contributor':[{price:5,name:'Everyday',multiplier:68.4,multipliers:{'Muse Wonder Contributor':62.3}},{price:15,name:'High Usage',multiplier:114,multipliers:{'Muse Wonder Contributor':99.3}},{price:50,name:'Power Usage',multiplier:137,multipliers:{'Muse Wonder Contributor':125}},{price:200,name:'Maximum',multiplier:137,multipliers:{'Muse Wonder Contributor':125}}]};
     const costRanges = {5:[4.99,5],15:[8,15],30:[19,30],60:[39,60],100:[99,100],500:[199,500]};
-    const multiplierForTier = (model,tier) => tier?.multiplier ?? model.multiplier * (tier?.modelFactors?.[model.id] ?? tier?.factor ?? 1);
+    // A tier's per-model multipliers (measured plan by plan) win over its shared multiplier or factor.
+    const multiplierForTier = (model,tier) => tier?.multipliers?.[model.model] ?? tier?.multiplier ?? model.multiplier * (tier?.modelFactors?.[model.id] ?? tier?.factor ?? 1);
     // A search that names a plan, such as "chatgpt pro $500" or "opencode go plus", values matching models on that plan.
     const providerNames = provider => [provider,legendNames[provider],provider === 'X Subscription' ? 'cursor' : null].filter(Boolean).map(name => name.toLowerCase());
     const tierNamed = (provider,tier,queries = tierQueries) => !!tier && queries.some(query => providerNames(provider).some(name => query.startsWith(name) && query.length > name.length && (' ' + tier.name.toLowerCase().replace(/\s*\(.*?\)/g,'') + ' $' + tier.price + ' ').includes(' ' + query.slice(name.length).replace(/\s*\(.*?\)/g,'').replace(/\s*·\s*/g,' ').replace(/\s*\/\s*mo(nth)?$/,'').trim().replace(/(^|\s)(\d[\d.]*)$/,'$1$$$2') + ' ')));

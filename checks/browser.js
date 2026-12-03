@@ -27,9 +27,14 @@
     [models.find(model => model.provider === 'X Subscription').id,200,41.4],
     [models.find(model => model.provider === 'Muse Standard').id,50,11.1],
     [models.find(model => model.provider === 'Muse Contributor').id,50,137],
-    [models.find(model => model.provider === 'Claude' && !model.model.includes('Fable')).id,20,73.3],
-    [models.find(model => model.provider === 'Claude' && model.model.includes('Fable')).id,100,30.2],
-    [models.find(model => model.model === 'Claude Opus 5.5').id,20,73.3]
+    [models.find(model => model.model === 'Claude Sonnet 5.5').id,200,42.7],
+    [models.find(model => model.model === 'Claude Haiku 5.5').id,20,46.7],
+    [models.find(model => model.provider === 'Claude' && model.model.includes('Fable')).id,100,24.6],
+    [models.find(model => model.model === 'Claude Opus 5.5').id,20,58.9],
+    [models.find(model => model.model === 'GPT-6.2 Sol').id,200,22.4],
+    [models.find(model => model.model === 'GPT-6.2 Astra').id,200,17.7],
+    [models.find(model => model.model === 'Muse Wonder Standard').id,50,10.1],
+    [models.find(model => model.model === 'Muse Wonder Contributor').id,50,125]
   ];
   for(const [id,price,multiplier] of bestCases){
     const model = models.find(model => model.id === id);
@@ -63,11 +68,13 @@
   get('reset').click();
   change('floor','0');
   change('search','claude','input');
+  // SemiAnalysis's per-plan Claude values; Haiku's Ultra carries Max.
+  const claudeTiers = {20:{'Claude Opus 5.5':58.9,'Claude Sonnet 5.5':41.9,'Claude Haiku 5.5':46.7},100:{'Claude Opus 5.5':57.3,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.1,'Claude Haiku 5.5':38.4},200:{'Claude Opus 5.5':58.6,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.7,'Claude Haiku 5.5':38.4}};
   for(const [amount,price] of [[30,20],[100,100],[500,200]]){
     change('budget',String(amount));
     assertRows(taskModels.filter(model => model.provider === 'Claude' && (price !== 20 || !model.model.includes('Fable'))), 'Included Claude models on the priced tier: ' + price);
     for(const model of shown){
-      assert(selectedTier(model)?.price === price && effectiveMultiplier(model) === (model.model.includes('Fable') ? 30.2 : 73.3), 'Claude tiers retain each model multiplier: ' + model.id + ' at ' + price);
+      assert(selectedTier(model)?.price === price && effectiveMultiplier(model) === claudeTiers[price][model.model], 'Claude tiers use the measured multiplier for each model and plan: ' + model.id + ' at ' + price);
     }
   }
   const tierProbe4 = bugModels.find(model => model.provider === 'Muse Standard');
@@ -101,7 +108,7 @@
   assertRows(sol62, 'Sol 6.2 search shows the task configurations');
   change('budget','30');
   assertRows(sol62, 'Sol 6.2 is eligible on Plus');
-  assert(sol62.every(model => tierMultiplier(model) === 10.28), 'Sol 6.2 uses the billing-corrected Plus estimate');
+  assert(sol62.every(model => tierMultiplier(model) === 9.3), 'Sol 6.2 uses the measured post-fix Plus value');
   mode('bugs');
   assertRows(sol62, 'Sol 6.2 has Bug Hunt results at all five efforts');
   mode('tasks');
@@ -111,7 +118,7 @@
   assert(astra62.length === 5 && astra62.every(model => tierMultiplier(model) === 9.15), 'Astra 6.2 uses the Plus estimate at all five efforts');
   assertRows(astra62, 'Astra 6.2 search shows all five task configurations on Plus');
   change('budget','best');
-  assert(astra62.every(model => tierMultiplier(model) === 18.3), 'Astra 6.2 uses the Pro estimate in Best');
+  assert(astra62.every(model => tierMultiplier(model) === 17.7 && selectedTier(model).name === 'Pro $200'), 'Astra 6.2 uses the measured Pro $200 value in Best');
   assertRows(astra62, 'Astra 6.2 search shows all five task configurations in Best');
   get('reset').click();
   change('floor','0');
@@ -574,7 +581,8 @@
       return {...plan,...sums};
     });
   };
-  const cardPlans = () => [...get('picks').querySelectorAll('.pick')].map(card => card.querySelector('.pick-name').textContent);
+  // Plans sharing a name (ChatGPT Pro $100 and Pro $200) are told apart by the price on the card.
+  const cardPlans = () => [...get('picks').querySelectorAll('.pick')].map(card => card.querySelector('.pick-name').textContent + ' ' + card.querySelector('.pick-price').textContent);
   for(const metric of ['tasks','bugs']){
     mode(metric);
     const brute = bruteRatings(metric), app = planRatings();
@@ -591,7 +599,7 @@
     assert(shownNames.length === Math.min(3,app.length) && new Set(shownNames).size === shownNames.length, 'Cards show distinct plans: ' + metric);
     for(const lens of ['throughput','intelligence','overall']){
       const name = planName(leader(lens).provider,leader(lens).tier).replace(' $' + leader(lens).tier.price,'');
-      const card = [...get('picks').querySelectorAll('.pick')].find(item => item.querySelector('.pick-name').textContent === name);
+      const card = [...get('picks').querySelectorAll('.pick')].find(item => item.querySelector('.pick-name').textContent === name && item.querySelector('.pick-price').textContent === '$' + leader(lens).tier.price + '/mo');
       assert(card && card.classList.contains('pick-' + lens), 'The ' + lens + ' leader is labelled on its card: ' + metric);
     }
     assert(ids.length > 0, 'Plans are rated: ' + metric);
@@ -667,8 +675,15 @@
   get('reset').click();
   change('search','chatgpt plus','input');
   assert(![...get('picks').querySelectorAll('[data-plan-provider]')].some(button => button.dataset.planTier === 'Plus'), 'No pin button when the results already show only that plan');
+  // GPT-6.2 is measured per Pro tier, so a ChatGPT Pro search rates each model on its best Pro tier.
   change('search','chatgpt pro','input');
-  assert(get('picks').querySelector('.pick-kind').textContent === 'Only plan shown' && get('picks').textContent.includes('Same value on Pro $200 and Pro $500'), 'Grouped equivalent tiers are named on the card');
+  assert(cardPlans().join('|') === 'ChatGPT Pro $200/mo|ChatGPT Pro $100/mo' && [...get('picks').querySelectorAll('.pick')][0].textContent.includes('GPT-6.2'), 'A ChatGPT Pro search rates GPT-6.2 on Pro $200 and earlier models on Pro $100');
+  get('reset').click();
+  const solCard = [...get('picks').querySelectorAll('.pick')].find(card => card.querySelector('.pick-name').textContent === 'ChatGPT Pro');
+  assert(solCard && solCard.querySelector('.pick-price').textContent === '$200/mo' && solCard.textContent.includes('Same value on Pro $500'), 'Grouped equivalent tiers are named on the card');
+  change('floor','0');
+  change('search','muse standard power','input');
+  assert(get('picks').querySelector('.pick-kind').textContent === 'Only plan shown' && get('picks').textContent.includes('Same value on Maximum'), 'A named plan names its equivalent tier');
   get('reset').click();
   mode('bugs');
   document.querySelector('[data-sort="model"]').click();
@@ -734,7 +749,8 @@
   get('filter-note').querySelector('[data-widen="plan"]').click();
   assert(shown.length > 0 && shown.every(model => model.model.includes('Fable')), 'Search all plans restores the blocked matches');
   get('reset').click();
-  change('search','claude pro,fable','input');
+  // Ultra 20x is already the best tier for every Gemini model, so broadening it changes nothing.
+  change('search','antigravity ultra 20x,fable','input');
   assert(!get('filter-note').querySelector('[data-widen="broaden"]') && get('filter-note').textContent.includes('Plan'), 'A typed plan whose broadening changes nothing names the plan without a no-op button');
   change('search','chatgpt pro $200,fable','input');
   get('filter-note').querySelector('[data-widen="broaden"]').click();

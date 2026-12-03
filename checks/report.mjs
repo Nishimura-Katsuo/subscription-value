@@ -12,18 +12,18 @@ new Script(code);
 const expected = {
   "count": 72,
   "noBugIds": ["muse-wonder-standard-high", "muse-wonder-contributor-high", "muse-ember-standard-max", "muse-ember-standard-xhigh"],
-  "firstTenTasks": [894, 1178.0, 598, 718.0, 424, 358, 558.0, 242, 66.0, 54.0],
+  "firstTenTasks": [520, 1178.0, 480, 718.0, 340, 208, 558.0, 194, 66.0, 54.0],
   "bases": {
     "intelligence": {
       "defaultFloor": 43,
       "defaultTaskCount": 43,
-      "allTaskFrontier": ["luna-low", "haiku-low", "haiku-medium", "haiku-high", "haiku-xhigh", "haiku-max", "sol-6-2-low", "antigravity-neon-low", "sol-medium", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-max"],
+      "allTaskFrontier": ["luna-low", "haiku-low", "haiku-medium", "haiku-high", "haiku-xhigh", "sol-6-2-low", "antigravity-neon-low", "sol-medium", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-max"],
       "defaultTaskFrontier": ["antigravity-neon-low", "sol-medium", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-max"]
     },
     "engineering": {
       "defaultFloor": 47,
       "defaultTaskCount": 46,
-      "allTaskFrontier": ["luna-low", "haiku-low", "haiku-medium", "haiku-high", "haiku-xhigh", "haiku-max", "sol-6-2-low", "antigravity-hydrogen-medium", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-high", "fable-max"],
+      "allTaskFrontier": ["luna-low", "haiku-low", "haiku-medium", "haiku-high", "haiku-xhigh", "sol-low", "sol-6-2-low", "antigravity-hydrogen-medium", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-high", "fable-max"],
       "defaultTaskFrontier": ["antigravity-hydrogen-medium", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-high", "fable-max"]
     }
   },
@@ -35,26 +35,26 @@ const expected = {
     "scores": {"sonnet-high": 13.557657941763901, "sol-medium": 10.672406181015452, "opus-medium": 10.992746767581204, "sol-high": 16.3480605487228, "opus-high": 11.623977714706191, "sonnet-xhigh": 14.80643330179754, "sol-xhigh": 20.231283506780194, "opus-xhigh": 14.282613266056973, "grok-high": 6.050341637758856, "grok-xhigh": 11.320946073793756, "sonnet-low": 5.679407127089246, "sonnet-medium": 8.020361610427836, "sonnet-max": 27.49102281089036, "opus-low": 7.057910228108903, "opus-max": 18.81431725007884, "sol-low": 8.410296436455377, "sol-max": 21.8123935666982, "astra-low": 11.402806685588143, "astra-medium": 14.763639230526648, "astra-high": 14.71286660359508, "astra-xhigh": 20.040618101545252, "astra-max": 22.003132555450435, "luna-low": 0.7706086408073163, "luna-medium": 0.5823399558498895, "luna-high": 1.9233364869126457, "luna-xhigh": 3.292273730684326, "luna-max": 5.778976137916535, "haiku-low": 2.7543361715547143, "haiku-medium": 2.951687164932198, "haiku-high": 4.3375906654052345, "haiku-xhigh": 5.814527488699674, "haiku-max": 7.0530274361400185, "grok-low": 5.536980973404814, "fable-low": 18.429580573951434, "fable-medium": 18.61959949542731, "fable-high": 19.99157994323557, "fable-xhigh": 25.1416377588563, "fable-max": 32.463428991905815, "muse-standard-max": 12.817187007253233, "muse-contributor-max": 12.817187007253233, "muse-wonder-standard-max": 12.713181961526331, "muse-wonder-contributor-max": 12.713181961526331, "terra-low": 1.600946073793756, "terra-medium": 2.559392410385788, "terra-high": 2.954115421002838, "terra-xhigh": 3.46062230631767, "terra-max": 19.862314727215388, "antigravity-carbon-high": 32.14732471354988, "antigravity-carbon-low": 22.9145590244928, "antigravity-carbon-medium": 30.630442552296856, "antigravity-neon-low": 11.227740986019132, "antigravity-neon-medium": 24.516934720908232, "antigravity-neon-high": 30.901303479449176, "antigravity-neon-xhigh": 35.23789551140545, "antigravity-hydrogen-low": 3.126595185535583, "antigravity-hydrogen-medium": 8.830148218227688, "antigravity-hydrogen-high": 10.817880794701987, "antigravity-hydrogen-xhigh": 14.076169452328392, "sol-6-2-low": 17.697382529170607, "sol-6-2-medium": 25.12954903815831, "sol-6-2-high": 26.78253968253968, "sol-6-2-xhigh": 26.380773678124672, "sol-6-2-max": 30.254241564175338, "astra-6-2-low": 25.387532849784506, "astra-6-2-medium": 27.613181961526333, "astra-6-2-high": 34.98949227373068, "astra-6-2-xhigh": 35.342951750236516, "astra-6-2-max": 37.81354987911279},
     "negativeAtOne": 23,
     "allBugFrontier": ["antigravity-hydrogen-low", "antigravity-hydrogen-medium", "sol-6-2-low", "sol-6-2-medium", "sol-6-2-xhigh", "sol-6-2-high", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "astra-6-2-xhigh", "astra-6-2-max"],
-    "allBugFrontierWithExtras": ["luna-high", "antigravity-hydrogen-low", "luna-max", "antigravity-hydrogen-medium", "sol-medium", "sol-6-2-low", "sol-6-2-medium", "sol-6-2-xhigh", "sol-6-2-high", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "astra-6-2-xhigh", "astra-6-2-max"]
+    "allBugFrontierWithExtras": ["luna-high", "antigravity-hydrogen-low", "luna-max", "antigravity-hydrogen-medium", "sol-6-2-low", "sol-6-2-medium", "sol-6-2-xhigh", "sol-6-2-high", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "astra-6-2-xhigh", "astra-6-2-max"]
   }
 };
 // Published v5.0.2 inputs and converted task costs from the 2026-11-29 AA snapshot.
 const inputs = [
-  ["sonnet-high",41,46,1.64,894,41.4835446931087,46.1776191558442,1.6361294399784785,1],
+  ["sonnet-high",41,46,1.64,520,41.4835446931087,46.1776191558442,1.6361294399784785,1],
   ["sol-medium",46,52,0.36,1178.0,46.3468797067114,52.0526137445887,0.3593898648025732,1],
-  ["opus-medium",48,54,2.45,598,48.2586075465741,53.7869299242424,2.4510894376611723,1],
+  ["opus-medium",48,54,2.45,480,48.2586075465741,53.7869299242424,2.4510894376611723,1],
   ["sol-high",50,55,0.59,718.0,50.2786181431485,55.33827754329,0.5909853515780825,1],
-  ["opus-high",52,58,3.46,424,51.7854907722244,57.8076463744589,3.4646622820973185,1],
-  ["sonnet-xhigh",50,54,4.09,358,49.8735277282191,53.7911547077922,4.091984916321919,1],
+  ["opus-high",52,58,3.46,340,51.7854907722244,57.8076463744589,3.4646622820973185,1],
+  ["sonnet-xhigh",50,54,4.09,208,49.8735277282191,53.7911547077922,4.091984916321919,1],
   ["sol-xhigh",52,57,0.76,558.0,52.407714202786,57.4127773809524,0.7639949356156494,1],
-  ["opus-xhigh",58,63,6.05,242,57.5154105625052,62.9568564935065,6.047194490848774,1],
+  ["opus-xhigh",58,63,6.05,194,57.5154105625052,62.9568564935065,6.047194490848774,1],
   ["grok-high",35,42,6.18,66.0,35.1761675080915,41.6482498917749,6.18359556537658,1],
   ["grok-xhigh",35,42,7.77,54.0,35.3663261006589,41.670770021645,7.771539401587139,1],
-  ["sonnet-low",26,33,0.51,2874,25.599199499284,33.3325773809524,0.5113424463897498,1],
-  ["sonnet-medium",31,37,0.78,1880,30.8700572653482,37.3295354978355,0.7806560352024481,1],
-  ["sonnet-max",55,59,10.02,146,54.7282014953324,58.6309738636364,10.020621343395753,1],
-  ["opus-low",35,43,0.98,1496,34.752785007759,43.2168683982684,0.9755293224458845,1],
-  ["opus-max",59,65,10.04,146,59.1249717392035,65.2728736471861,10.036409719512749,1],
+  ["sonnet-low",26,33,0.51,1674,25.599199499284,33.3325773809524,0.5113424463897498,1],
+  ["sonnet-medium",31,37,0.78,1094,30.8700572653482,37.3295354978355,0.7806560352024481,1],
+  ["sonnet-max",55,59,10.02,86,54.7282014953324,58.6309738636364,10.020621343395753,1],
+  ["opus-low",35,43,0.98,1202,34.752785007759,43.2168683982684,0.9755293224458845,1],
+  ["opus-max",59,65,10.04,118,59.1249717392035,65.2728736471861,10.036409719512749,1],
   ["sol-low",35,43,0.16,2650.0,34.8029244314559,42.5704755952381,0.16147357831822573,1],
   ["sol-max",55,59,1.27,334.0,54.6592388643199,59.3904946428571,1.2720632679446995,1],
   ["astra-low",43,50,1.42,362,43.4864974743676,49.9375830627706,1.4237229635663595,1],
@@ -67,23 +67,23 @@ const inputs = [
   ["luna-high",21,27,0.07,4772,21.4795221369633,27.2949658008658,0.07294776473194697,1],
   ["luna-xhigh",23,29,0.1,3340,23.4508728089378,28.9893617965368,0.10409320921120957,1],
   ["luna-max",28,33,0.15,2226,27.8552004938153,33.298545508658,0.15195575732105837,1],
-  ["haiku-low",19,27,0.04,36650,18.6180055310996,26.8470458874459,0.043757686381988486,1],
-  ["haiku-medium",25,32,0.09,16288,24.6013254343023,31.8447239718615,0.0917645584066771,1],
-  ["haiku-high",30,37,0.16,9162,29.9753255687531,36.5786742424242,0.15856031956679498,1],
-  ["haiku-xhigh",35,41,0.25,5864,34.5882708981578,40.5221704004329,0.24836110126596478,1],
-  ["haiku-max",37,43,0.41,3576,36.5350486385192,42.5762912878788,0.41100741536816304,1],
+  ["haiku-low",19,27,0.04,23350,18.6180055310996,26.8470458874459,0.043757686381988486,1],
+  ["haiku-medium",25,32,0.09,10378,24.6013254343023,31.8447239718615,0.0917645584066771,1],
+  ["haiku-high",30,37,0.16,5838,29.9753255687531,36.5786742424242,0.15856031956679498,1],
+  ["haiku-xhigh",35,41,0.25,3736,34.5882708981578,40.5221704004329,0.24836110126596478,1],
+  ["haiku-max",37,43,0.41,2278,36.5350486385192,42.5762912878788,0.41100741536816304,1],
   ["grok-low",31,38,2.92,142.0,31.132077602567,37.6871954004329,2.9222013011913153,1],
-  ["fable-low",54,62,3.1,194,53.8923138799182,61.5353175324675,3.097241904274546,1],
-  ["fable-medium",56,65,3.8,158,56.3220356596468,64.6877088203463,3.8026050641787634,1],
-  ["fable-high",62,70,9.08,66,61.8723835945334,69.6829439393939,9.078414777860381,1],
-  ["fable-xhigh",62,70,14.83,40,62.2167392403357,70.2200483225108,14.828587632511116,1],
-  ["fable-max",65,73,26.54,22,64.7656159586463,72.7903746212121,26.53855780398091,1],
+  ["fable-low",54,62,3.1,158,53.8923138799182,61.5353175324675,3.097241904274546,1],
+  ["fable-medium",56,65,3.8,130,56.3220356596468,64.6877088203463,3.8026050641787634,1],
+  ["fable-high",62,70,9.08,54,61.8723835945334,69.6829439393939,9.078414777860381,1],
+  ["fable-xhigh",62,70,14.83,34,62.2167392403357,70.2200483225108,14.828587632511116,1],
+  ["fable-max",65,73,26.54,18,64.7656159586463,72.7903746212121,26.53855780398091,1],
   ["muse-standard-max",37,44,2.39,92.0,36.6172039139368,44.0583411255411,2.3857813858107244,1],
   ["muse-contributor-max",37,44,2.39,1146.0,36.6172039139368,44.0583411255411,2.3857813858107244,1],
-  ["muse-wonder-standard-max",44,50,6.95,32.0,43.7263377513583,49.6671028138528,6.9520364786062245,1],
-  ["muse-wonder-standard-high",41,47,4.56,48.0,40.5266079185604,46.5172061147186,4.560546278670271,1],
-  ["muse-wonder-contributor-max",44,50,6.95,394.0,43.7263377513583,49.6671028138528,6.9520364786062245,1],
-  ["muse-wonder-contributor-high",41,47,4.56,600.0,40.5266079185604,46.5172061147186,4.560546278670271,1],
+  ["muse-wonder-standard-max",44,50,6.95,30.0,43.7263377513583,49.6671028138528,6.9520364786062245,1],
+  ["muse-wonder-standard-high",41,47,4.56,44.0,40.5266079185604,46.5172061147186,4.560546278670271,1],
+  ["muse-wonder-contributor-max",44,50,6.95,360.0,43.7263377513583,49.6671028138528,6.9520364786062245,1],
+  ["muse-wonder-contributor-high",41,47,4.56,548.0,40.5266079185604,46.5172061147186,4.560546278670271,1],
   ["muse-ember-standard-max",36,42,0.14,1586.0,36.0920058571983,41.823659469697,0.1359356168986363,1],
   ["muse-ember-standard-xhigh",34,41,0.12,1850.0,34.1654659114838,40.9748411255411,0.1162277983030469,1],
   ["terra-low",29,35,0.07,3914,29.4169280792131,35.2157104437229,0.07133756205169729,1],
@@ -102,16 +102,16 @@ const inputs = [
   ["antigravity-hydrogen-medium",41,49,0.8,652.0,41.1319465982478,48.9925170995671,0.7979866055252406,1],
   ["antigravity-hydrogen-high",51,57,1.87,280.0,50.9891028971506,57.102216991342,1.8733140062520008,1],
   ["antigravity-hydrogen-xhigh",54,60,3.16,166.0,54.0707438832693,60.2164332251082,3.1601590757006157,1],
-  ["sol-6-2-low",41,44,0.18,2284.0,40.552508943285,44.4074372294372,0.18358471526572703,1],
-  ["sol-6-2-medium",52,56,0.41,1002.0,52.4252053351351,56.0195319264069,0.40605590960076604,1],
-  ["sol-6-2-high",55,59,0.56,734.0,54.8393607736891,58.6676577922078,0.563644652221075,1],
-  ["sol-6-2-xhigh",56,60,0.65,632.0,55.6340966236337,59.8421556818182,0.6479676730055945,1],
-  ["sol-6-2-max",57,61,1.01,408.0,57.2576209885477,61.164913474026,1.014379970300768,1],
-  ["astra-6-2-low",46,51,0.66,554,45.6504174923967,50.5458653679654,0.661705400010306,1],
-  ["astra-6-2-medium",57,60,1.62,226,57.0491302643707,59.9453435064935,1.6176877362867854,1],
-  ["astra-6-2-high",60,64,2.07,176,60.2902482358449,63.7221212662338,2.073874957362806,1],
-  ["astra-6-2-xhigh",62,65,2.52,146,61.762252739159,65.251639448052,2.5211433764120375,1],
-  ["astra-6-2-max",62,67,4,92,62.189304109902,66.6541219155844,3.9979061566801852,1]
+  ["sol-6-2-low",41,44,0.18,2488.0,40.552508943285,44.4074372294372,0.18358471526572703,1],
+  ["sol-6-2-medium",52,56,0.41,1092.0,52.4252053351351,56.0195319264069,0.40605590960076604,1],
+  ["sol-6-2-high",55,59,0.56,800.0,54.8393607736891,58.6676577922078,0.563644652221075,1],
+  ["sol-6-2-xhigh",56,60,0.65,690.0,55.6340966236337,59.8421556818182,0.6479676730055945,1],
+  ["sol-6-2-max",57,61,1.01,444.0,57.2576209885477,61.164913474026,1.014379970300768,1],
+  ["astra-6-2-low",46,51,0.66,536,45.6504174923967,50.5458653679654,0.661705400010306,1],
+  ["astra-6-2-medium",57,60,1.62,218,57.0491302643707,59.9453435064935,1.6176877362867854,1],
+  ["astra-6-2-high",60,64,2.07,172,60.2902482358449,63.7221212662338,2.073874957362806,1],
+  ["astra-6-2-xhigh",62,65,2.52,140,61.762252739159,65.251639448052,2.5211433764120375,1],
+  ["astra-6-2-max",62,67,4,88,62.189304109902,66.6541219155844,3.9979061566801852,1]
 ];
 const plain = value => JSON.parse(JSON.stringify(value));
 const near = (actual,wanted) => assert.ok(Math.abs(actual - wanted) < 1e-9,`${actual} != ${wanted}`);
@@ -203,21 +203,34 @@ for(const [id,fixed,extras,cost,reliable] of [['terra-low',6,5,.30,4],['terra-me
   assert.deepEqual([bug.fixed,bug.extras,bug.cost_usd,bug.n_runs,bug.coverage_runs],[fixed,extras,cost,3,3]);
   assert.equal(create().reliableBugs(model).length,reliable);
 }
+// SemiAnalysis's 2 December grid, per plan fee. Fable is per allocated dollar: $2,460 / ($200 × 50%).
+// Haiku's Ultra and Astra's Plus are not in the grid: Haiku carries Max, Astra keeps its 9.15× Plus estimate.
+// Wonder Contributor applies Spark's per-tier Contributor/Standard ratio to the measured Wonder Standard values.
+const semiAnalysis = {
+  Claude:{20:{'Claude Opus 5.5':58.9,'Claude Sonnet 5.5':41.9,'Claude Haiku 5.5':46.7},100:{'Claude Opus 5.5':57.3,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.1,'Claude Haiku 5.5':38.4},200:{'Claude Opus 5.5':58.6,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.7,'Claude Haiku 5.5':38.4}},
+  ChatGPT:{20:{'GPT-6.2 Sol':9.3,'GPT-6.2 Astra':9.15},100:{'GPT-6.2 Sol':21.8,'GPT-6.2 Astra':17.6},200:{'GPT-6.2 Sol':22.4,'GPT-6.2 Astra':17.7},500:{'GPT-6.2 Sol':22.4,'GPT-6.2 Astra':16.7}},
+  'Muse Standard':{5:{'Muse Wonder Standard':5.1},15:{'Muse Wonder Standard':8.1},50:{'Muse Wonder Standard':10.1},200:{'Muse Wonder Standard':10.1}},
+  'Muse Contributor':{5:{'Muse Wonder Contributor':62.3},15:{'Muse Wonder Contributor':99.3},50:{'Muse Wonder Contributor':125},200:{'Muse Wonder Contributor':125}}
+};
+assert.equal(Math.round(2460 / (200 * .5) * 10) / 10,24.6);
+for(const [fee,spark,sparkContributor] of [[5,5.6,68.4],[15,9.3,114],[50,11.1,137],[200,11.1,137]]) near(semiAnalysis['Muse Contributor'][fee]['Muse Wonder Contributor'],Number((semiAnalysis['Muse Standard'][fee]['Muse Wonder Standard'] * sparkContributor / spark).toPrecision(3)));
+for(const [provider,fees] of Object.entries(semiAnalysis)) for(const [fee,values] of Object.entries(fees)){
+  const tier = create().subscriptionTiers[provider].find(tier => tier.price === Number(fee));
+  for(const [name,multiplier] of Object.entries(values)) for(const model of data.filter(model => model.model === name)) assert.equal(create().multiplierForTier(model,tier),multiplier);
+}
+const bestMeasured = name => Math.max(...Object.values(Object.values(semiAnalysis).find(fees => Object.values(fees).some(values => name in values))).map(values => values[name] ?? 0));
 for(const model of data){
-  if(model.model === 'Claude Fable 5.2') assert.equal(model.multiplier,30.2);
+  if(Object.values(semiAnalysis).some(fees => Object.values(fees).some(values => model.model in values))){
+    assert.equal(model.multiplier,bestMeasured(model.model));
+    assert.ok(model.sourceNote.includes('SemiAnalysis') && model.sourceNote.includes('2128294227326926985') && model.sourceNote.includes('anthropic-subscriptions-offer-5x'));
+  }
   else if(model.model === 'GPT-6 Astra') assert.equal(model.multiplier,25.7);
-  else if(model.model === 'GPT-6.2 Sol') assert.equal(model.multiplier,2 * 12.85 / 1.25);
-  else if(model.model === 'GPT-6.2 Astra') assert.equal(model.multiplier,2 * (Math.round(12.85 * Math.min(6/5,50/45) * 4/6.24 * 100) / 100));
   else if(model.model === 'GPT-6.1 Terra') assert.equal(model.multiplier,13.7);
   else if(model.model === 'GPT-6 Luna') assert.equal(model.multiplier,16.7);
-  else if(model.model === 'Claude Opus 5.5') assert.equal(model.multiplier,73.3);
-  else if(model.provider === 'Claude') assert.equal(model.multiplier,73.3);
+  else if(model.provider === 'Claude') assert.fail('Every Claude model has a SemiAnalysis value: ' + model.id);
   else if(model.provider === 'ChatGPT') assert.equal(model.multiplier,21.2);
 }
-for(const model of data.filter(model => ['Claude Opus 5.5','Claude Fable 5.2'].includes(model.model))){
-  assert.ok(model.sourceNote.includes('10 November 2026') && model.sourceNote.includes('2119960608816988596'));
-  assert.ok(model.sourceNote.includes('not separate') || model.sourceNote.includes('not separately measured'));
-}
+assert.ok(byId('haiku-low').sourceNote.includes('unmeasured assumption') && byId('astra-6-2-low').sourceNote.includes('keeps the earlier 9.15×'));
 assert.deepEqual(byId('muse-standard-max').bugHunt,byId('muse-contributor-max').bugHunt);
 const fableRows = data.filter(m => m.model.startsWith('Claude Fable'));
 assert.deepEqual(fableRows.map(m => m.reasoning),['Low','Medium','High','XHigh','Max']);
@@ -236,11 +249,11 @@ for(const [index, [fixed,extras,cost,runs,reliable]] of [
   assert.deepEqual([bug.fixed,bug.extras,bug.cost_usd,bug.n_runs,bug.coverage_runs,bug.cost_kind],[fixed,extras,cost,runs,runs,'list']);
   assert.equal(create().reliableBugs(model).length,reliable);
 }
-// Muse Wonder and Ember inherit Spark's plan multipliers by inference. Ember is Standard-only; Wonder Full has no API task cost.
+// Muse Wonder uses SemiAnalysis's measured Standard values; Ember inherits Spark's by inference. Ember is Standard-only; Wonder Full has no API task cost.
 assert.deepEqual(byId('muse-wonder-standard-max').bugHunt,byId('muse-wonder-contributor-max').bugHunt);
 assert.deepEqual([byId('muse-wonder-standard-max').bugHunt.id,byId('muse-wonder-standard-max').bugHunt.fixed,byId('muse-wonder-standard-max').bugHunt.extras,byId('muse-wonder-standard-max').bugHunt.cost_usd,byId('muse-wonder-standard-max').bugHunt.n_runs],['Muse Wonder 1.0 (max effort, Muse Code, Meta API) - mean of 3',31.7,13.3,27.87,3]);
 const newMuse = data.filter(m => /^Muse (Wonder|Ember) /.test(m.model));
-assert.deepEqual(newMuse.map(m => [m.id,m.provider,m.reasoning,m.multiplier]),[['muse-wonder-standard-max','Muse Standard','Max',11.1],['muse-wonder-standard-high','Muse Standard','High',11.1],['muse-wonder-contributor-max','Muse Contributor','Max',137],['muse-wonder-contributor-high','Muse Contributor','High',137],['muse-ember-standard-max','Muse Standard','Max',11.1],['muse-ember-standard-xhigh','Muse Standard','XHigh',11.1]]);
+assert.deepEqual(newMuse.map(m => [m.id,m.provider,m.reasoning,m.multiplier]),[['muse-wonder-standard-max','Muse Standard','Max',10.1],['muse-wonder-standard-high','Muse Standard','High',10.1],['muse-wonder-contributor-max','Muse Contributor','Max',125],['muse-wonder-contributor-high','Muse Contributor','High',125],['muse-ember-standard-max','Muse Standard','Max',11.1],['muse-ember-standard-xhigh','Muse Standard','XHigh',11.1]]);
 assert.ok(!data.some(m => m.model.includes('Wonder Full')));
 for(const [basis,facts] of Object.entries(expected.bases)){
   const api = create(data,basis), {context,calibration,bugIds,fixRate,bugCredit,bugPenalty,bugScore,metricValue,rating,pareto} = api;
@@ -365,7 +378,7 @@ const costOptions = [...html.match(/<select[^>]*id="budget"[^>]*>([\s\S]*?)<\/se
 assert.deepEqual(costOptions.map(option => option[1]),['best','5','15','30','60','100','500']);
 assert.equal(costOptions.find(option => option[2])[1],'best');
 assert.deepEqual(costOptions.map(option => option[3]),['Any price','$5','$8–$15','$19–$30','$39–$60','$99–$100','$199–$500']);
-for(const [model,price,multiplier] of [[sol,100,21.2],[astra,100,25.7],[grok,200,41.4],[standard,50,11.1],[contributor,50,137],[carbon,199.99,17.4],[byId('antigravity-neon-high'),199.99,52.2],[byId('antigravity-hydrogen-low'),199.99,52.2],[fable,100,30.2],[sonnet,20,73.3],[byId('opus-medium'),20,73.3]]){
+for(const [model,price,multiplier] of [[sol,100,21.2],[astra,100,25.7],[grok,200,41.4],[standard,50,11.1],[contributor,50,137],[carbon,199.99,17.4],[byId('antigravity-neon-high'),199.99,52.2],[byId('antigravity-hydrogen-low'),199.99,52.2],[fable,100,24.6],[sonnet,200,42.7],[byId('opus-medium'),20,58.9],[byId('haiku-low'),20,46.7],[byId('sol-6-2-medium'),200,22.4],[byId('astra-6-2-max'),200,17.7],[byId('muse-wonder-standard-max'),50,10.1],[byId('muse-wonder-contributor-max'),50,125]]){
   assert.equal(tierAPI.selectedTier(model).price,price);
   near(tierAPI.tierMultiplier(model),multiplier);
 }
@@ -376,8 +389,8 @@ assert.equal(tierAPI.matchesCostRange(grok),false);
 const mediumScenario = {...grok,reasoning:'Medium'};
 assert.equal(tierAPI.selectedTier(mediumScenario).price,8);
 near(tierAPI.tierMultiplier(mediumScenario),20.7);
-// Pro API value scales with the fee; per-dollar multipliers remain twice Plus.
-for(const [id,plus,pro] of [['sol-6-2-medium',10.28,20.56],['astra-6-2-max',9.15,18.3],['terra-low',6.85,13.7],['luna-low',8.35,16.7],['astra-low',12.85,25.7],['sol-medium',10.6,21.2]]){
+// Models without per-plan measurements: Pro API value scales with the fee and per-dollar multipliers remain twice Plus.
+for(const [id,plus,pro] of [['terra-low',6.85,13.7],['luna-low',8.35,16.7],['astra-low',12.85,25.7],['sol-medium',10.6,21.2]]){
   const model = byId(id);
   for(const fee of [20,100,200,500]){
     const tier = tierAPI.subscriptionTiers.ChatGPT.find(tier => tier.price === fee);
@@ -385,19 +398,17 @@ for(const [id,plus,pro] of [['sol-6-2-medium',10.28,20.56],['astra-6-2-max',9.15
     near(multiplier,fee === 20 ? plus : pro);
     near(multiplier * fee,plus * 20 * (fee === 20 ? 1 : 2 * fee / 20));
   }
-  if(id !== 'sol-medium' && id !== 'astra-6-2-max') assert.ok(model.sourceNote.includes('six windows per week') && model.sourceNote.includes('1xhhrxs'));
+  if(id !== 'sol-medium') assert.ok(model.sourceNote.includes('six windows per week') && model.sourceNote.includes('1xhhrxs'));
 }
-for(const model of data.filter(model => /Claude (Sonnet|Haiku)/.test(model.model))){
-  assert.ok(model.sourceNote.includes('73.3× inferred') && model.sourceNote.includes('not a measured Sonnet/Haiku allowance'));
-}
+for(const model of data.filter(model => /Claude (Sonnet|Haiku)/.test(model.model))) assert.ok(model.sourceNote.includes("uses SemiAnalysis's measured multipliers") && !model.sourceNote.includes('inferred from the adopted Opus'));
 const neon = byId('antigravity-neon-high'), hydrogen = byId('antigravity-hydrogen-low');
 const expectedRanges = [
-  [5,[[standard,5,5.6],[contributor,5,68.4],[hydrogen,4.99,26.1]]],
-  [15,[[standard,15,9.3],[contributor,15,114]]],
-  [30,[[sol,20,10.6],[astra,20,12.85],[grok,30,22.08],[sonnet,20,73.3],[byId('opus-medium'),20,73.3],[neon,19.99,26.1],[hydrogen,19.99,26.1],[carbon,19.99,8.7]]],
-  [60,[[standard,50,11.1],[contributor,50,137]]],
-  [100,[[sol,100,21.2],[astra,100,25.7],[grok,100,24.84],[carbon,99.99,8.7],[neon,99.99,26.1],[sonnet,100,73.3],[byId('opus-medium'),100,73.3],[fable,100,30.2]]],
-  [500,[[sol,200,21.2],[astra,200,25.7],[grok,200,41.4],[standard,200,11.1],[contributor,200,137],[sonnet,200,73.3],[byId('opus-medium'),200,73.3],[fable,200,30.2],[carbon,199.99,17.4],[neon,199.99,52.2]]]
+  [5,[[standard,5,5.6],[contributor,5,68.4],[byId('muse-wonder-standard-max'),5,5.1],[byId('muse-wonder-contributor-max'),5,62.3],[hydrogen,4.99,26.1]]],
+  [15,[[standard,15,9.3],[contributor,15,114],[byId('muse-wonder-standard-max'),15,8.1],[byId('muse-wonder-contributor-max'),15,99.3]]],
+  [30,[[sol,20,10.6],[astra,20,12.85],[byId('sol-6-2-medium'),20,9.3],[byId('astra-6-2-max'),20,9.15],[grok,30,22.08],[sonnet,20,41.9],[byId('opus-medium'),20,58.9],[byId('haiku-low'),20,46.7],[neon,19.99,26.1],[hydrogen,19.99,26.1],[carbon,19.99,8.7]]],
+  [60,[[standard,50,11.1],[contributor,50,137],[byId('muse-wonder-standard-max'),50,10.1],[byId('muse-wonder-contributor-max'),50,125]]],
+  [100,[[sol,100,21.2],[astra,100,25.7],[byId('sol-6-2-medium'),100,21.8],[byId('astra-6-2-max'),100,17.6],[grok,100,24.84],[carbon,99.99,8.7],[neon,99.99,26.1],[sonnet,100,42.1],[byId('opus-medium'),100,57.3],[byId('haiku-low'),100,38.4],[fable,100,24.6]]],
+  [500,[[sol,200,21.2],[astra,200,25.7],[byId('sol-6-2-medium'),200,22.4],[byId('astra-6-2-max'),200,17.7],[grok,200,41.4],[standard,200,11.1],[contributor,200,137],[byId('muse-wonder-standard-max'),200,10.1],[sonnet,200,42.7],[byId('opus-medium'),200,58.6],[byId('haiku-low'),200,38.4],[fable,200,24.6],[carbon,199.99,17.4],[neon,199.99,52.2]]]
 ];
 // Plus admits Hydrogen only; every other Gemini model is unavailable below Pro.
 tierAPI.context.budget = 5;
@@ -427,7 +438,7 @@ for(const [range,price] of [[30,20],[100,100],[500,200]]){
   for(const model of data.filter(model => model.provider === 'Claude')){
     if(price === 20 && model.model === 'Claude Fable 5.2'){assert.equal(tierAPI.matchesCostRange(model),false);continue;}
     assert.equal(tierAPI.selectedTier(model).price,price);
-    assert.equal(tierAPI.tierMultiplier(model),model.multiplier);
+    assert.equal(tierAPI.tierMultiplier(model),semiAnalysis.Claude[price][model.model]);
   }
 }
 // Multiple prices in one range must maximize value rather than prefer the highest price.
