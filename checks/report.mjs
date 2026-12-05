@@ -10,30 +10,30 @@ const code = html.match(/<script id="report-code">([\s\S]*?)<\/script>/)[1];
 new Script(code);
 // Independent Python refresh calculations, kept here so checks do not require source receipts or network access.
 const expected = {
-  "count": 83,
+  "count": 73,
   "noBugIds": ["muse-wonder-standard-high", "muse-wonder-contributor-high", "muse-ember-standard-max", "muse-ember-standard-xhigh"],
   "firstTenTasks": [520, 1178.0, 480, 718.0, 340, 208, 558.0, 194, 66.0, 54.0],
   "bases": {
     "intelligence": {
       "defaultFloor": 43,
-      "defaultTaskCount": 49,
+      "defaultTaskCount": 43,
       "allTaskFrontier": ["luna-low", "haiku-low", "haiku-medium", "haiku-high", "haiku-xhigh", "sol-6-2-low", "antigravity-neon-low", "sol-medium", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-max"],
       "defaultTaskFrontier": ["antigravity-neon-low", "sol-medium", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-max"]
     },
     "engineering": {
       "defaultFloor": 47,
-      "defaultTaskCount": 52,
+      "defaultTaskCount": 46,
       "allTaskFrontier": ["luna-low", "haiku-low", "haiku-medium", "haiku-high", "haiku-xhigh", "sol-low", "sol-6-2-low", "antigravity-hydrogen-medium", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-high", "fable-max"],
       "defaultTaskFrontier": ["antigravity-hydrogen-medium", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-high", "fable-max"]
     }
   },
   "bugs": {
-    "bugCount": 79,
+    "bugCount": 69,
     "evidenceSets": 153,
     "neverFixed": 19,
     "fieldRates": {"1": 0.0, "2": 0.0021786492374727667, "3": 0.004357298474945533, "4": 0.0013071895424836603, "5": 0.0, "6": 0.006535947712418301, "7": 0.0, "8": 0.0, "9": 0.0, "10": 0.0, "11": 0.0, "12": 0.0, "13": 0.5762527233115469, "14": 0.0, "15": 0.0026143790849673205, "16": 0.7394335511982572, "17": 0.14817927170868347, "18": 0.0, "19": 0.0, "20": 0.9074074074074074, "21": 0.28664799253034545, "22": 0.6065359477124183, "23": 0.23765950824774354, "24": 0.044880174291938996, "25": 0.6313725490196078, "26": 0.2980392156862745, "27": 0.4751633986928105, "28": 0.3021164021164021, "29": 0.569281045751634, "30": 0.917211328976035, "31": 0.004357298474945533, "32": 0.1151571739807034, "33": 0.5549953314659197, "34": 0.5519452225334578, "35": 0.14793028322440085, "36": 0.1093681917211329, "37": 0.25431061313414255, "38": 0.08362900715841892, "39": 0.6498910675381264, "40": 0.36501711795829445, "41": 0.2807967631497043, "42": 0.061344537815126055, "43": 0.7945533769063181, "44": 0.3997821350762527, "45": 0.6368502956738251, "46": 0.1559912854030501, "47": 0.6809212573918456, "48": 0.0, "49": 0.691005291005291, "50": 0.716557734204793, "51": 0.1516651104886399, "52": 0.01182695300342359, "53": 0.0547463429816371, "54": 0.0, "55": 0.10065359477124183, "56": 0.061718020541549956, "57": 0.014814814814814814, "58": 0.0, "59": 0.14186118892001245, "60": 0.49887955182072824, "61": 0.19956427015250544, "62": 0.5718954248366013, "63": 0.0, "64": 0.14291938997821352, "65": 0.00457516339869281, "66": 0.12116402116402117, "67": 0.01764705882352941, "68": 0.09324618736383442, "69": 0.15602240896358543, "70": 0.41873638344226577, "71": 0.6701525054466231, "72": 0.0, "73": 0.047245564892623715, "74": 0.13221288515406163, "75": 0.0021786492374727667, "76": 0.8986928104575164, "77": 0.655119825708061, "78": 0.18565203859321508, "79": 0.19066293183940242, "80": 0.2972922502334267, "81": 0.031185807656395892, "82": 0.45985060690943047, "83": 0.8790849673202614, "84": 0.7773420479302833, "85": 0.014814814814814814, "86": 0.0032679738562091504, "87": 0.026579520697167753, "88": 0.08888888888888889, "89": 0.01568627450980392, "90": 0.02309368191721133, "91": 0.2662309368191721, "92": 0.6611577964519141, "93": 0.13398692810457516, "94": 0.11854964207905386, "95": 0.21624649859943976, "96": 0.1932150638032991, "97": 0.6113289760348584, "98": 0.7032679738562091, "99": 0.9411764705882353, "100": 0.6900715841892313, "101": 0.0, "102": 0.5681605975723623, "103": 0.0, "104": 0.0, "105": 0.09498910675381264},
-    "scores": {"sonnet-high": 13.465836705052391, "sol-medium": 10.59912854030501, "opus-medium": 10.92602967112771, "sol-high": 16.279458450046686, "opus-high": 11.569633779437702, "sonnet-xhigh": 14.705840854860462, "sol-xhigh": 20.14372860255213, "opus-xhigh": 14.192353978628487, "grok-high": 6.025863678804855, "grok-xhigh": 11.263853096794273, "sonnet-low": 5.64946571221081, "sonnet-medium": 7.973617595186222, "sonnet-max": 27.385112563543935, "opus-low": 6.996877269426289, "opus-max": 18.701711795829443, "sol-low": 8.366370992841581, "sol-max": 21.726973752463948, "astra-low": 11.325645813881108, "astra-medium": 14.703112356053532, "astra-high": 14.637317149081856, "astra-xhigh": 19.931154684095862, "astra-max": 21.903018985371926, "luna-low": 0.7605353252412075, "luna-medium": 0.5790849673202613, "luna-high": 1.9134453781512604, "luna-xhigh": 3.271023965141612, "luna-max": 5.732192136113705, "haiku-low": 2.7270463741051976, "haiku-medium": 2.930532212885154, "haiku-high": 4.303765950824774, "haiku-xhigh": 5.769457412594667, "haiku-max": 7.000046685340803, "grok-low": 5.503963066708164, "fable-low": 18.33769063180828, "fable-medium": 18.523264861500156, "fable-high": 19.882321817615935, "fable-xhigh": 25.035646851333127, "fable-max": 32.34901960784314, "muse-standard-max": 12.738530967942733, "muse-contributor-max": 12.738530967942733, "muse-wonder-standard-max": 12.632980599647265, "muse-wonder-contributor-max": 12.632980599647265, "terra-low": 1.5909119203236848, "terra-medium": 2.5564373897707227, "terra-high": 2.9442577030812322, "terra-xhigh": 3.4473389355742294, "terra-max": 19.792364353148667, "antigravity-carbon-high": 32.04169519659715, "antigravity-carbon-low": 22.79846457101359, "antigravity-carbon-medium": 30.540719991700385, "antigravity-neon-low": 11.388588027803713, "antigravity-neon-medium": 20.846975827367984, "antigravity-neon-high": 31.87081232492997, "antigravity-neon-xhigh": 34.3012324929972, "antigravity-hydrogen-low": 3.1072206660441952, "antigravity-hydrogen-medium": 8.756406266210188, "antigravity-hydrogen-high": 10.751561365286856, "antigravity-hydrogen-xhigh": 14.009378566241312, "sol-6-2-low": 17.619421101774044, "sol-6-2-medium": 25.05131237680257, "sol-6-2-high": 26.699834007677143, "sol-6-2-xhigh": 26.297219628592178, "sol-6-2-max": 30.165950824774352, "astra-6-2-low": 25.300404606286957, "astra-6-2-medium": 27.523685029567382, "astra-6-2-high": 34.90091503267974, "astra-6-2-xhigh": 35.25890445066916, "astra-6-2-max": 37.72913165266107, "kiro-sonnet-high": 13.465836705052391, "kiro-opus-medium": 10.92602967112771, "kiro-opus-high": 11.569633779437702, "kiro-sonnet-xhigh": 14.705840854860462, "kiro-opus-xhigh": 14.192353978628487, "kiro-sonnet-low": 5.64946571221081, "kiro-sonnet-medium": 7.973617595186222, "kiro-sonnet-max": 27.385112563543935, "kiro-opus-low": 6.996877269426289, "kiro-opus-max": 18.701711795829443, "kiro-ergo": 19.14479717813051},
-    "negativeAtOne": 26,
+    "scores": {"sonnet-high": 13.465836705052391, "sol-medium": 10.59912854030501, "opus-medium": 10.92602967112771, "sol-high": 16.279458450046686, "opus-high": 11.569633779437702, "sonnet-xhigh": 14.705840854860462, "sol-xhigh": 20.14372860255213, "opus-xhigh": 14.192353978628487, "grok-high": 6.025863678804855, "grok-xhigh": 11.263853096794273, "sonnet-low": 5.64946571221081, "sonnet-medium": 7.973617595186222, "sonnet-max": 27.385112563543935, "opus-low": 6.996877269426289, "opus-max": 18.701711795829443, "sol-low": 8.366370992841581, "sol-max": 21.726973752463948, "astra-low": 11.325645813881108, "astra-medium": 14.703112356053532, "astra-high": 14.637317149081856, "astra-xhigh": 19.931154684095862, "astra-max": 21.903018985371926, "luna-low": 0.7605353252412075, "luna-medium": 0.5790849673202613, "luna-high": 1.9134453781512604, "luna-xhigh": 3.271023965141612, "luna-max": 5.732192136113705, "haiku-low": 2.7270463741051976, "haiku-medium": 2.930532212885154, "haiku-high": 4.303765950824774, "haiku-xhigh": 5.769457412594667, "haiku-max": 7.000046685340803, "grok-low": 5.503963066708164, "fable-low": 18.33769063180828, "fable-medium": 18.523264861500156, "fable-high": 19.882321817615935, "fable-xhigh": 25.035646851333127, "fable-max": 32.34901960784314, "muse-standard-max": 12.738530967942733, "muse-contributor-max": 12.738530967942733, "muse-wonder-standard-max": 12.632980599647265, "muse-wonder-contributor-max": 12.632980599647265, "terra-low": 1.5909119203236848, "terra-medium": 2.5564373897707227, "terra-high": 2.9442577030812322, "terra-xhigh": 3.4473389355742294, "terra-max": 19.792364353148667, "antigravity-carbon-high": 32.04169519659715, "antigravity-carbon-low": 22.79846457101359, "antigravity-carbon-medium": 30.540719991700385, "antigravity-neon-low": 11.388588027803713, "antigravity-neon-medium": 20.846975827367984, "antigravity-neon-high": 31.87081232492997, "antigravity-neon-xhigh": 34.3012324929972, "antigravity-hydrogen-low": 3.1072206660441952, "antigravity-hydrogen-medium": 8.756406266210188, "antigravity-hydrogen-high": 10.751561365286856, "antigravity-hydrogen-xhigh": 14.009378566241312, "sol-6-2-low": 17.619421101774044, "sol-6-2-medium": 25.05131237680257, "sol-6-2-high": 26.699834007677143, "sol-6-2-xhigh": 26.297219628592178, "sol-6-2-max": 30.165950824774352, "astra-6-2-low": 25.300404606286957, "astra-6-2-medium": 27.523685029567382, "astra-6-2-high": 34.90091503267974, "astra-6-2-xhigh": 35.25890445066916, "astra-6-2-max": 37.72913165266107, "kiro-ergo": 19.14479717813051},
+    "negativeAtOne": 23,
     "allBugFrontier": ["antigravity-hydrogen-low", "antigravity-hydrogen-medium", "sol-6-2-low", "sol-6-2-medium", "sol-6-2-xhigh", "sol-6-2-high", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "astra-6-2-high", "astra-6-2-xhigh", "astra-6-2-max"],
     "allBugFrontierWithExtras": ["luna-high", "antigravity-hydrogen-low", "luna-max", "antigravity-hydrogen-medium", "sol-6-2-low", "sol-6-2-medium", "sol-6-2-xhigh", "sol-6-2-high", "sol-6-2-max", "antigravity-neon-xhigh", "astra-6-2-high", "astra-6-2-xhigh", "astra-6-2-max"]
   }
@@ -112,16 +112,6 @@ const inputs = [
   ["astra-6-2-high",60,64,2.07,172,60.2902482358449,63.7221212662338,2.073874957362806,1],
   ["astra-6-2-xhigh",62,65,2.52,140,61.762252739159,65.251639448052,2.5211433764120375,1],
   ["astra-6-2-max",62,67,4,88,62.189304109902,66.6541219155844,3.9979061566801852,1],
-  ["kiro-sonnet-high",41,46,1.64,20.0,41.4835446931087,46.1776191558442,1.6361294399784785,1],
-  ["kiro-opus-medium",48,54,2.45,18.0,48.2586075465741,53.7869299242424,2.4510894376611723,1],
-  ["kiro-opus-high",52,58,3.46,14.0,51.7854907722244,57.8076463744589,3.4646622820973185,1],
-  ["kiro-sonnet-xhigh",50,54,4.09,8.0,49.8735277282191,53.7911547077922,4.091984916321919,1],
-  ["kiro-opus-xhigh",58,63,6.05,8.0,57.5154105625052,62.9568564935065,6.047194490848774,1],
-  ["kiro-sonnet-low",26,33,0.51,68.0,25.599199499284,33.3325773809524,0.5113424463897498,1],
-  ["kiro-sonnet-medium",31,37,0.78,42.0,30.8700572653482,37.3295354978355,0.7806560352024481,1],
-  ["kiro-sonnet-max",55,59,10.02,2.0,54.7282014953324,58.6309738636364,10.020621343395753,1],
-  ["kiro-opus-low",35,43,0.98,50.0,34.752785007759,43.2168683982684,0.9755293224458845,1],
-  ["kiro-opus-max",59,65,10.04,4.0,59.1249717392035,65.2728736471861,10.036409719512749,1],
   ["kiro-ergo",38,43,1.67,8.0,38.0205690673569,42.782133982684,1.674554817086041,1]
 ];
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -268,31 +258,23 @@ assert.deepEqual([byId('muse-wonder-standard-max').bugHunt.id,byId('muse-wonder-
 const newMuse = data.filter(m => /^Muse (Wonder|Ember) /.test(m.model));
 assert.deepEqual(newMuse.map(m => [m.id,m.provider,m.reasoning,m.multiplier]),[['muse-wonder-standard-max','Muse Standard','Max',10.1],['muse-wonder-standard-high','Muse Standard','High',10.1],['muse-wonder-contributor-max','Muse Contributor','Max',125],['muse-wonder-contributor-high','Muse Contributor','High',125],['muse-ember-standard-max','Muse Standard','Max',11.1],['muse-ember-standard-xhigh','Muse Standard','XHigh',11.1]]);
 assert.ok(!data.some(m => m.model.includes('Wonder Full')));
-// Kiro: AA's per-effort token cost breakdown (non-cache input, cache read, cache write, output, in API dollars) priced at
-// issue 12082's measured credits per million tokens, at $0.02 a credit. Cache writes are 1.25x input and bill as input credits.
-// Ergo is unmeasured: 1.2x the per-1x rates the measured models share (input 9.82, cache read 2.655, output 297).
-const kiroPrices = {'Claude Opus 5.5':[4,.2,5,20],'Claude Sonnet 5.5':[2,.1,2.5,10],'Amazon Ergo':[1,.03,1.25,3]};
-const kiroRates = {'Claude Opus 5.5':[19.64,5.31,593],'Claude Sonnet 5.5':[12.76,3.45,465],'Amazon Ergo':[11.784,3.186,356.4]};
+// Kiro: only Ergo is compared; models with first-party subscriptions stay on those plans.
+// Ergo's credit rates are 1.2x the per-1x rates issue 12082 measured on Claude models (input 9.82, cache read 2.655, output 297).
+// AA's Ergo token cost breakdown (non-cache input, cache read, cache write, output, in API dollars) is priced both ways at $0.02 a credit.
 near(11.784,1.2 * 9.82);near(3.186,1.2 * 2.655);near(356.4,1.2 * 297);
 for(const [measured,multiplier] of [[[19.64,5.31,593],2],[[12.76,3.45,465],1.3]]){near(Math.round(measured[0] / multiplier * 100) / 100,9.82);assert.ok(Math.abs(measured[1] / multiplier - 2.655) < .002);}
-const kiroMix = {
-  'kiro-opus-low':[75.5,220.6,261.3,422.3],'kiro-opus-medium':[75.4,626.3,478.9,850.6],'kiro-opus-high':[75.4,921.0,596.7,1122.9],'kiro-opus-xhigh':[75.4,1762.9,911.1,2016.5],'kiro-opus-max':[75.4,3055.6,1415.7,4362.9],
-  'kiro-sonnet-low':[37.7,100.9,147.0,213.5],'kiro-sonnet-medium':[37.7,156.8,190.7,294.0],'kiro-sonnet-high':[37.7,363.7,320.3,546.6],'kiro-sonnet-xhigh':[37.7,1094.7,663.0,1107.1],'kiro-sonnet-max':[37.6,2996.1,1594.7,3352.2],
-  'kiro-ergo':[4.3,446.2,452.1,514.5]
-};
 const kiroRows = data.filter(model => model.provider === 'Kiro');
-assert.deepEqual(kiroRows.map(model => model.id).sort(),Object.keys(kiroMix).sort());
-for(const model of kiroRows){
-  const [pin,pcr,pcw,pout] = kiroPrices[model.model], [rin,rcr,rout] = kiroRates[model.model], [nc,cr,cw,out] = kiroMix[model.id];
-  const credits = (nc / pin + cw / pcw) * rin + cr / pcr * rcr + out / pout * rout;
-  assert.ok(Math.abs((nc + cr + cw + out) / (credits * .02) - model.multiplier) < .006,model.id + ' Kiro multiplier');
-  assert.ok(model.sourceNote.includes('issues/12082') && model.sourceNote.includes('$0.02'));
-  for(const fee of [20,40,100,200]) assert.equal(create().multiplierForTier(model,create().subscriptionTiers.Kiro.find(tier => tier.price === fee)),model.multiplier);
-  assert.equal(create().selectedTier(model).name,'Pro');
-  const twin = model.model === 'Amazon Ergo' ? null : data.find(other => other.provider === 'Claude' && other.model === model.model && other.reasoning === model.reasoning);
-  if(twin) for(const key of ['intelligence','engineering','benchmarkCost','aaSource','bugHunt']) assert.deepEqual(model[key],twin[key]);
-}
+assert.deepEqual(kiroRows.map(model => model.id),['kiro-ergo']);
+assert.ok(!data.some(model => model.provider !== 'Claude' && model.model.startsWith('Claude')));
 const ergoRow = byId('kiro-ergo');
+{
+  const [nc,cr,cw,out] = [4.3,446.2,452.1,514.5];
+  const credits = (nc / 1 + cw / 1.25) * 11.784 + cr / .03 * 3.186 + out / 3 * 356.4;
+  assert.ok(Math.abs((nc + cr + cw + out) / (credits * .02) - ergoRow.multiplier) < .006,'Kiro Ergo multiplier');
+  assert.ok(ergoRow.sourceNote.includes('issues/12082') && ergoRow.sourceNote.includes('$0.02'));
+  for(const fee of [20,40,100,200]) assert.equal(create().multiplierForTier(ergoRow,create().subscriptionTiers.Kiro.find(tier => tier.price === fee)),ergoRow.multiplier);
+  assert.equal(create().selectedTier(ergoRow).name,'Pro');
+}
 assert.deepEqual([ergoRow.reasoning,ergoRow.multiplier,ergoRow.bugHunt.id,ergoRow.bugHunt.fixed,ergoRow.bugHunt.extras,ergoRow.bugHunt.cost_usd,ergoRow.bugHunt.date],['Default',.63,'Ergo 1.0 - mean of 3',41,38.3,9.63,'2026-12-03']);
 for(const [basis,facts] of Object.entries(expected.bases)){
   const api = create(data,basis), {context,calibration,bugIds,fixRate,bugCredit,bugPenalty,bugScore,metricValue,rating,pareto} = api;
@@ -405,8 +387,8 @@ assert.ok(code.includes('label.getBBox()') && html.includes('.chart-point[aria-p
 assert.ok(!html.includes('id="provider"') && !html.includes('id="scale"'));
 assert.ok(readme.includes('https://nishimura-katsuo.github.io/subscription-value/'));
 assert.ok(readme.includes('https://artificialanalysis.ai/indexes/engineering'));
-assert.ok(readme.includes('v5') && readme.includes('**83 configurations**') && readme.includes('**79 configurations have complete Bug Hunt evidence in this snapshot and 4 are tasks-only'));
-console.log('Report checks passed: 83 exact v5.0.2 inputs, Kiro credit conversions, both bases and full frontiers, 79 evidence records, 153 calibration evidence sets, hit-rate bug weights, penalty identities, planted and extras costs, task conversion, resets, search, and chart geometry.');
+assert.ok(readme.includes('v5') && readme.includes('**73 configurations**') && readme.includes('**69 configurations have complete Bug Hunt evidence in this snapshot and 4 are tasks-only'));
+console.log('Report checks passed: 73 exact v5.0.2 inputs, Kiro credit conversions, both bases and full frontiers, 69 evidence records, 153 calibration evidence sets, hit-rate bug weights, penalty identities, planted and extras costs, task conversion, resets, search, and chart geometry.');
 
 // Cost ranges filter known plan prices and choose the best multiplier per configuration.
 const tierAPI = create(), sol = byId('sol-medium'), astra = byId('astra-low');
@@ -444,9 +426,9 @@ const neon = byId('antigravity-neon-high'), hydrogen = byId('antigravity-hydroge
 const expectedRanges = [
   [5,[[standard,5,5.6],[contributor,5,68.4],[byId('muse-wonder-standard-max'),5,5.1],[byId('muse-wonder-contributor-max'),5,62.3],[hydrogen,4.99,26.1]]],
   [15,[[standard,15,9.3],[contributor,15,114],[byId('muse-wonder-standard-max'),15,8.1],[byId('muse-wonder-contributor-max'),15,99.3]]],
-  [30,[[sol,20,10.6],[astra,20,12.85],[byId('sol-6-2-medium'),20,9.3],[byId('astra-6-2-max'),20,9.15],[grok,30,22.08],[sonnet,20,41.9],[byId('opus-medium'),20,58.9],[byId('haiku-low'),20,46.7],[neon,19.99,26.1],[hydrogen,19.99,26.1],[carbon,19.99,8.7],[byId('kiro-opus-medium'),20,2.3],[byId('kiro-ergo'),20,.63]]],
-  [60,[[standard,50,11.1],[contributor,50,137],[byId('muse-wonder-standard-max'),50,10.1],[byId('muse-wonder-contributor-max'),50,125],[byId('kiro-opus-medium'),40,2.3],[byId('kiro-ergo'),40,.63]]],
-  [100,[[sol,100,21.2],[astra,100,25.7],[byId('sol-6-2-medium'),100,21.8],[byId('astra-6-2-max'),100,17.6],[grok,100,24.84],[carbon,99.99,8.7],[neon,99.99,26.1],[sonnet,100,42.1],[byId('opus-medium'),100,57.3],[byId('haiku-low'),100,38.4],[fable,100,24.6],[byId('kiro-sonnet-max'),100,1.49]]],
+  [30,[[sol,20,10.6],[astra,20,12.85],[byId('sol-6-2-medium'),20,9.3],[byId('astra-6-2-max'),20,9.15],[grok,30,22.08],[sonnet,20,41.9],[byId('opus-medium'),20,58.9],[byId('haiku-low'),20,46.7],[neon,19.99,26.1],[hydrogen,19.99,26.1],[carbon,19.99,8.7],[byId('kiro-ergo'),20,.63]]],
+  [60,[[standard,50,11.1],[contributor,50,137],[byId('muse-wonder-standard-max'),50,10.1],[byId('muse-wonder-contributor-max'),50,125],[byId('kiro-ergo'),40,.63]]],
+  [100,[[sol,100,21.2],[astra,100,25.7],[byId('sol-6-2-medium'),100,21.8],[byId('astra-6-2-max'),100,17.6],[grok,100,24.84],[carbon,99.99,8.7],[neon,99.99,26.1],[sonnet,100,42.1],[byId('opus-medium'),100,57.3],[byId('haiku-low'),100,38.4],[fable,100,24.6],[byId('kiro-ergo'),100,.63]]],
   [500,[[sol,200,21.2],[astra,200,25.7],[byId('sol-6-2-medium'),200,22.4],[byId('astra-6-2-max'),200,17.7],[grok,200,41.4],[standard,200,11.1],[contributor,200,137],[byId('muse-wonder-standard-max'),200,10.1],[sonnet,200,42.7],[byId('opus-medium'),200,58.6],[byId('haiku-low'),200,38.4],[fable,200,24.6],[carbon,199.99,17.4],[neon,199.99,52.2],[byId('kiro-ergo'),200,.63]]]
 ];
 // Plus admits Hydrogen only; every other Gemini model is unavailable below Pro.

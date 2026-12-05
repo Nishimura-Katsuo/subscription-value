@@ -72,10 +72,8 @@
   const claudeTiers = {20:{'Claude Opus 5.5':58.9,'Claude Sonnet 5.5':41.9,'Claude Haiku 5.5':46.7},100:{'Claude Opus 5.5':57.3,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.1,'Claude Haiku 5.5':38.4},200:{'Claude Opus 5.5':58.6,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.7,'Claude Haiku 5.5':38.4}};
   for(const [amount,price] of [[30,20],[100,100],[500,200]]){
     change('budget',String(amount));
-    // Kiro's Claude rows match the search too, on the Kiro tier at the same price.
-    assertRows(taskModels.filter(model => (model.provider === 'Claude' && (price !== 20 || !model.model.includes('Fable'))) || (model.provider === 'Kiro' && model.model.includes('Claude'))), 'Included Claude models on the priced tier: ' + price);
+    assertRows(taskModels.filter(model => model.provider === 'Claude' && (price !== 20 || !model.model.includes('Fable'))), 'Included Claude models on the priced tier: ' + price);
     for(const model of shown){
-      if(model.provider === 'Kiro'){assert(selectedTier(model)?.price === price && effectiveMultiplier(model) === model.multiplier, 'Kiro tiers share one multiplier: ' + model.id + ' at ' + price);continue;}
       assert(selectedTier(model)?.price === price && effectiveMultiplier(model) === claudeTiers[price][model.model], 'Claude tiers use the measured multiplier for each model and plan: ' + model.id + ' at ' + price);
     }
   }
@@ -439,8 +437,7 @@
   change('floor','0');
   for(const subscription of ['ChatGPT','X Subscription','Muse Standard','Muse Contributor','Antigravity','Claude','Kiro']){
     change('search',subscription,'input');
-    // Kiro's Claude rows also match "Claude" by model name.
-    const expected = models.filter(model => (model.provider === subscription || model.model.includes(subscription)) && metricValue(model,'tasks') !== null).map(model => model.id).sort().join(',');
+    const expected = models.filter(model => model.provider === subscription && metricValue(model,'tasks') !== null).map(model => model.id).sort().join(',');
     assert(shown.map(model => model.id).sort().join(',') === expected, 'Subscription names are searchable: ' + subscription);
   }
   change('search','chatgpt,muse standard','input');
