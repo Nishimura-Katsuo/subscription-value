@@ -44,10 +44,10 @@
   const knownRangeMatch = (model,amount) => {
     if(amount === 5) return model.provider.startsWith('Muse ') || model.model === 'Gemini 4 Hydrogen';
     if(amount === 15) return ['Muse Standard','Muse Contributor'].includes(model.provider);
-    if(amount === 30) return ['ChatGPT','X Subscription','Claude','Antigravity'].includes(model.provider) && model.model !== 'Claude Fable 5.2';
-    if(amount === 60) return ['Muse Standard','Muse Contributor'].includes(model.provider);
-    if(amount === 100) return ['ChatGPT','X Subscription','Antigravity','Claude'].includes(model.provider);
-    return ['ChatGPT','X Subscription','Muse Standard','Muse Contributor','Claude','Antigravity'].includes(model.provider);
+    if(amount === 30) return ['ChatGPT','X Subscription','Claude','Antigravity','Kiro'].includes(model.provider) && model.model !== 'Claude Fable 5.2';
+    if(amount === 60) return ['Muse Standard','Muse Contributor','Kiro'].includes(model.provider);
+    if(amount === 100) return ['ChatGPT','X Subscription','Antigravity','Claude','Kiro'].includes(model.provider);
+    return ['ChatGPT','X Subscription','Muse Standard','Muse Contributor','Claude','Antigravity','Kiro'].includes(model.provider);
   };
   for(const metric of ['tasks','bugs']){
     mode(metric);
@@ -72,8 +72,10 @@
   const claudeTiers = {20:{'Claude Opus 5.5':58.9,'Claude Sonnet 5.5':41.9,'Claude Haiku 5.5':46.7},100:{'Claude Opus 5.5':57.3,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.1,'Claude Haiku 5.5':38.4},200:{'Claude Opus 5.5':58.6,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.7,'Claude Haiku 5.5':38.4}};
   for(const [amount,price] of [[30,20],[100,100],[500,200]]){
     change('budget',String(amount));
-    assertRows(taskModels.filter(model => model.provider === 'Claude' && (price !== 20 || !model.model.includes('Fable'))), 'Included Claude models on the priced tier: ' + price);
+    // Kiro's Claude rows match the search too, on the Kiro tier at the same price.
+    assertRows(taskModels.filter(model => (model.provider === 'Claude' && (price !== 20 || !model.model.includes('Fable'))) || (model.provider === 'Kiro' && model.model.includes('Claude'))), 'Included Claude models on the priced tier: ' + price);
     for(const model of shown){
+      if(model.provider === 'Kiro'){assert(selectedTier(model)?.price === price && effectiveMultiplier(model) === model.multiplier, 'Kiro tiers share one multiplier: ' + model.id + ' at ' + price);continue;}
       assert(selectedTier(model)?.price === price && effectiveMultiplier(model) === claudeTiers[price][model.model], 'Claude tiers use the measured multiplier for each model and plan: ' + model.id + ' at ' + price);
     }
   }
@@ -435,9 +437,10 @@
   assert(visibleEffortLines.every(line => line.dataset.model === multiEffort.model && line.dataset.provider === multiEffort.provider), 'Selected effort lines stay within the selected model and subscription');
   get('reset').click();
   change('floor','0');
-  for(const subscription of ['ChatGPT','X Subscription','Muse Standard','Muse Contributor','Antigravity','Claude']){
+  for(const subscription of ['ChatGPT','X Subscription','Muse Standard','Muse Contributor','Antigravity','Claude','Kiro']){
     change('search',subscription,'input');
-    const expected = models.filter(model => model.provider === subscription && metricValue(model,'tasks') !== null).map(model => model.id).sort().join(',');
+    // Kiro's Claude rows also match "Claude" by model name.
+    const expected = models.filter(model => (model.provider === subscription || model.model.includes(subscription)) && metricValue(model,'tasks') !== null).map(model => model.id).sort().join(',');
     assert(shown.map(model => model.id).sort().join(',') === expected, 'Subscription names are searchable: ' + subscription);
   }
   change('search','chatgpt,muse standard','input');
@@ -502,7 +505,7 @@
   assert(shown.filter(model => bugScore(model) < 0).length === bugModels.filter(model => bugScore(model) < 0).length, 'Engineering preserves all negative ratings');
   const engineeringScore = bugScore(probeBasis);
   change('search','haiku','input');
-  assert(bugScore(probeBasis) === engineeringScore && calibration().evidenceSets === 151, 'Calibration uses the full dataset despite search');
+  assert(bugScore(probeBasis) === engineeringScore && calibration().evidenceSets === 153, 'Calibration uses the full dataset despite search');
   change('search','','input');
   change('floor','10');
   mode('tasks');
@@ -541,7 +544,7 @@
       assert(Number(row[column('Bug-fix rating')]) === bugScore(model), 'CSV retains full signed rating precision');
       assert(Number(row[column('Difficulty credit')]) === bugCredit(model) && Number(row[column('Miss penalty')]) === bugPenalty(model), 'CSV rating components agree with calculations');
       assert(Number(row[column('General Intelligence')]) === model.intelligence && Number(row[column('Engineering Index')]) === model.engineering && row[column('Intelligence basis')] === 'Engineering Intelligence' && row[column('AA index version')] === '5.0.2', 'CSV records both scores and active basis');
-      assert(Number(row[column('Calibration evidence sets')]) === 151 && row[column('Extras counted in cost')] === 'No' && Number(row[column('Fixes counted in cost')]) === model.bugHunt.fixed, 'CSV records calibration and the planted-only cost basis');
+      assert(Number(row[column('Calibration evidence sets')]) === 153 && row[column('Extras counted in cost')] === 'No' && Number(row[column('Fixes counted in cost')]) === model.bugHunt.fixed, 'CSV records calibration and the planted-only cost basis');
       assert(Number(row[column('AA General Intelligence exact')]) === model.aaIntelligenceExact && Number(row[column('AA Engineering Intelligence exact')]) === model.aaEngineeringExact && Number(row[column('Task benchmark cost used (USD)')]) === model.benchmarkCost, 'CSV preserves raw AA provenance and converted task cost');
       assert(Number(row[column('Penalty strength')]) === 3, 'CSV records the selected nondefault penalty strength');
     }
