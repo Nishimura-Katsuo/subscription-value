@@ -22,8 +22,7 @@
   assert(!get('provider'), 'The separate subscription picker is removed');
   const bestCases = [
     ['antigravity-neon-high',199.99,52.2],['antigravity-carbon-high',199.99,17.4],
-    ['sol-medium',100,21.2],
-    [models.find(model => model.provider === 'ChatGPT' && model.model.includes('Astra')).id,100,25.7],
+    ['terra-max',100,13.7],['luna-low',100,16.7],
     [models.find(model => model.provider === 'X Subscription').id,200,41.4],
     [models.find(model => model.provider === 'Muse Standard').id,50,11.1],
     [models.find(model => model.provider === 'Muse Contributor').id,50,137],
@@ -40,7 +39,7 @@
     const model = models.find(model => model.id === id);
     assert(selectedTier(model)?.price === price && Math.abs(effectiveMultiplier(model) - multiplier) < 1e-10, 'Best chooses the model-specific multiplier and cheapest tie: ' + id);
   }
-  const rangeRating = bugScore(models.find(model => model.id === 'sol-medium'));
+  const rangeRating = bugScore(models.find(model => model.id === 'terra-max'));
   const knownRangeMatch = (model,amount) => {
     if(amount === 5) return model.provider.startsWith('Muse ') || model.model === 'Gemini 4 Hydrogen';
     if(amount === 15) return ['Muse Standard','Muse Contributor'].includes(model.provider);
@@ -59,7 +58,7 @@
       assertRows(expected, 'Strict known-price membership in ' + metric + ' range ' + amount);
       change('search','pareto,chatgpt,claude,antigravity,muse,cursor','input');
       assert(shown.every(model => expected.includes(model)), 'Pareto and OR search cannot escape ' + metric + ' range ' + amount);
-      assert(frontier.every(model => expected.includes(model)) && bugScore(models.find(model => model.id === 'sol-medium')) === rangeRating, 'Range restricts frontier without recalibrating bug ratings');
+      assert(frontier.every(model => expected.includes(model)) && bugScore(models.find(model => model.id === 'terra-max')) === rangeRating, 'Range restricts frontier without recalibrating bug ratings');
       get('frontier-only').click();
       assert(shown.every(model => expected.includes(model) && frontier.includes(model)), 'Frontier-only stays inside ' + metric + ' range ' + amount);
       get('frontier-only').click();
@@ -95,7 +94,7 @@
   subscriptionTiers.ChatGPT.push(extraTier,{price:18.99,name:'Below exact range',factor:4},{price:30.01,name:'Above exact range',factor:5});
   try {
     change('budget','30');
-    assert(selectedTier(models.find(model => model.id === 'sol-medium')) === extraTier, 'A range maximizes multiplier while excluding prices just outside its exact bounds');
+    assert(selectedTier(models.find(model => model.id === 'terra-max')) === extraTier, 'A range maximizes multiplier while excluding prices just outside its exact bounds');
   } finally {
     subscriptionTiers.ChatGPT.splice(-3);
     get('reset').click();
@@ -239,7 +238,7 @@
   assert(get('floor').value === '50', 'Clicking the active metric preserves filters');
   get('reset').click();
   assert([...get('floor').options].map(option => Number(option.value)).join(',') === taskFloors.join(','), 'Reset restores generated AA floors');
-  change('search', 'GPT-6.1 Sol', 'input');
+  change('search', 'GPT-6.1 Terra', 'input');
   const baseTasks = estimate(shown[0]), baseMultiplier = effectiveMultiplier(shown[0]);
   get('early-resets').click();
   assert(Math.abs(estimate(shown[0]) / baseTasks - 7 / 3) < 1e-12, 'Early resets increase ChatGPT throughput');
@@ -281,18 +280,18 @@
   assertRows([], 'A search cannot admit a subscription with no tier inside the range');
   assert(get('detail').textContent.includes('No matching models') && get('export').disabled, 'An empty cost range has guidance and disables export');
   get('reset').click();
-  change('search','GPT-6.1 Sol','input');
+  change('search','GPT-6.1 Terra','input');
   change('budget','30');
   const tierProbe = shown[0], lowTierTasks = estimate(tierProbe), lowTierBugs = costPerBug(tierProbe);
-  assert(effectiveMultiplier(tierProbe) === 10.6 && lowTierTasks > 0, 'The $19–$30 range uses ChatGPT Plus');
+  assert(effectiveMultiplier(tierProbe) === 6.85 && lowTierTasks > 0, 'The $19–$30 range uses ChatGPT Plus');
   change('budget','60');
   assertRows([], 'ChatGPT Plus is excluded from the $39–$60 range');
   change('budget','100');
-  assert(effectiveMultiplier(tierProbe) === 21.2 && costPerBug(tierProbe) === lowTierBugs / 2, 'Pro threshold doubles multiplier and halves bug cost');
+  assert(effectiveMultiplier(tierProbe) === 13.7 && costPerBug(tierProbe) === lowTierBugs / 2, 'Pro threshold doubles multiplier and halves bug cost');
   assert(get('detail').textContent.includes('ChatGPT Pro · $100/mo'), 'Details show selected tier');
   mode('bugs');
   change('budget','30');
-  assert(effectiveMultiplier(tierProbe) === 10.6 && !get('budget').closest('label').hidden, 'Budget affects bugs mode');
+  assert(effectiveMultiplier(tierProbe) === 6.85 && !get('budget').closest('label').hidden, 'Budget affects bugs mode');
   mode('tasks');
   change('search','','input');
   const validValue = document.querySelector('.detail-value').textContent;
@@ -312,7 +311,7 @@
   assert(get('detail').textContent.includes('Difficulty credit') && get('detail').textContent.includes('Miss penalty'), 'Details explain the rating deduction');
   assert(get('bug-weights').querySelector('tr').cells.length === 4, 'The method table includes field fix rates, weights, and miss penalties');
   assert(get('chart').textContent.includes('Difficulty-weighted bug-fix rating') && !get('chart').textContent.includes('exponential'), 'Bug rating axis is linear');
-  const probe = models.find(model => model.id === 'sol-medium'), plantedCost = costPerBug(probe), unchangedRating = bugScore(probe);
+  const probe = models.find(model => model.id === 'terra-max'), plantedCost = costPerBug(probe), unchangedRating = bugScore(probe);
   assert(!get('include-extras').closest('.option').hidden && !get('include-extras').checked, 'Extras toggle is visible in bugs mode and off by default');
   assert(Math.abs(plantedCost - probe.bugHunt.cost_usd / effectiveMultiplier(probe) / probe.bugHunt.fixed) < 1e-15 && get('chart').textContent.includes('planted bug fixed'), 'Default cost counts planted fixes only');
   get('include-extras').click();
@@ -471,7 +470,7 @@
   assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '47', 'Reset uses Engineering Intelligence and its configured default floor');
   change('intelligence-basis','intelligence');
   assert(get('floor').value === '43', 'General retains its independent default floor');
-  const probeBasis = models.find(model => model.id === 'sol-medium');
+  const probeBasis = models.find(model => model.id === 'terra-max');
   const generalTasks = metricValue(probeBasis,'tasks'), generalCost = metricValue(probeBasis,'bugs'), generalRating = bugScore(probeBasis);
   change('floor','50');
   change('intelligence-basis','engineering');
@@ -677,7 +676,7 @@
   assert(![...get('picks').querySelectorAll('[data-plan-provider]')].some(button => button.dataset.planTier === 'Plus'), 'No pin button when the results already show only that plan');
   // GPT-6.2 is measured per Pro tier, so a ChatGPT Pro search rates each model on its best Pro tier.
   change('search','chatgpt pro','input');
-  assert(cardPlans().join('|') === 'ChatGPT Pro $200/mo|ChatGPT Pro $100/mo' && [...get('picks').querySelectorAll('.pick')][0].textContent.includes('GPT-6.2'), 'A ChatGPT Pro search rates GPT-6.2 on Pro $200 and earlier models on Pro $100');
+  assert(cardPlans().join('|') === 'ChatGPT Pro $200/mo' && [...get('picks').querySelectorAll('.pick')][0].textContent.includes('GPT-6.2') && selectedTier(models.find(model => model.id === 'sol-6-2-medium'))?.price === 200 && selectedTier(models.find(model => model.id === 'terra-max'))?.price === 100, 'A ChatGPT Pro search rates GPT-6.2 on Pro $200 and earlier models on Pro $100');
   get('reset').click();
   const solCard = [...get('picks').querySelectorAll('.pick')].find(card => card.querySelector('.pick-name').textContent === 'ChatGPT Pro');
   assert(solCard && solCard.querySelector('.pick-price').textContent === '$200/mo' && solCard.textContent.includes('Same value on Pro $500'), 'Grouped equivalent tiers are named on the card');
