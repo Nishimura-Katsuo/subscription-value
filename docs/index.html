@@ -350,7 +350,7 @@ td.tasks-cell{white-space:nowrap}
     <noscript>The interactive explorer needs JavaScript. The <a href="../README.md">original comparison table</a> is also available.</noscript>
     <section id="explorer" aria-labelledby="explorer-title"><h2 id="explorer-title">Benchmark tasks per $1</h2>
       <div class="panel">
-        <div class="controls"><label class="field" hidden>Metric<select id="metric"><option value="tasks">Tasks / $</option><option value="bugs">Subscription $ / bug fixed</option></select></label><label class="field budget-field">Monthly plan price<select aria-describedby="budget-help" id="budget" required><option value="best" selected>Any price</option><option value="5">$5</option><option value="15">$8–$15</option><option value="30">$19–$30</option><option value="60">$39–$60</option><option value="100">$99–$100</option><option value="500">$199–$500</option></select></label><label class="field floor-field"><span id="floor-label">Minimum Engineering score</span><select id="floor"><option value="0">Any score</option><option value="47" selected>≥47 (default)</option></select></label><div class="search-row"><label class="field search-field"><span class="search-label">Search</span><input id="search" type="search" placeholder="Claude, ChatGPT, Gemini…" aria-describedby="search-help" autocomplete="off"></label><button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-panel">More options</button></div><div class="more-body" id="more-panel" role="group" aria-label="More options" hidden><div class="option"><div class="field effort-field" role="group" aria-labelledby="effort-label" aria-describedby="effort-help"><span id="effort-label">Effort</span><span class="effort-range"><select id="effort-min" aria-label="Lowest effort"><option selected>Low</option><option>Medium</option><option>High</option><option>XHigh</option><option>Max</option></select><span aria-hidden="true">to</span><select id="effort-max" aria-label="Highest effort"><option>Low</option><option>Medium</option><option>High</option><option>XHigh</option><option selected>Max</option></select></span></div><p id="effort-help" class="option-help">Keeps only the effort levels you would run, such as Medium to High. Cards and verdicts follow it.</p></div><div class="option"><label class="field basis-field">Score type<select id="intelligence-basis" aria-describedby="basis-help"><option value="intelligence">General</option><option value="engineering" selected>Engineering (coding)</option></select></label><p id="basis-help" class="option-help">Changes the capability score only. Task counts always use the same benchmark workload.</p></div><div class="option"><label class="frontier-toggle"><input id="frontier-only" type="checkbox" aria-describedby="frontier-help">Best tradeoffs only</label><p id="frontier-help" class="option-help">Hides configurations that another one beats on both score and value.</p><button id="reset" class="reset" type="button">Reset all</button></div><div class="option bug-option" hidden><label class="field penalty-field">Penalty for missed easy bugs (×)<input id="penalty" type="number" min="0" step="any" value="0" required aria-describedby="penalty-help penalty-error"></label><p id="penalty-help" class="option-help">0 rates bugs by difficulty only. Higher values reward fixing the bugs most configurations fix.</p></div><div class="option bug-option" hidden><label class="frontier-toggle extras-toggle"><input id="include-extras" type="checkbox" aria-describedby="extras-help">Count unplanned extra fixes in cost</label><p id="extras-help" class="option-help">Bug Hunt also records fixes to bugs it did not plant. They have no answer key, so they never change the rating.</p></div><div class="option"><p id="search-help" class="option-help"><strong>Search tips:</strong> match a model, effort or plan. Name a plan, such as <code>chatgpt pro $200</code>, to value models on it. Separate terms with commas to match any of them; when terms name several plans from one provider, each setting uses the better-value plan. Add <code>pareto</code> to include the best tradeoffs for the selected price.</p></div></div></div>
+        <div class="controls"><label class="field" hidden>Metric<select id="metric"><option value="tasks">Tasks / $</option><option value="bugs">Subscription $ / bug fixed</option></select></label><label class="field budget-field">Monthly plan price<select aria-describedby="budget-help" id="budget" required><option value="best" selected>Any price</option><option value="5">$5</option><option value="15">$8–$15</option><option value="30">$19–$30</option><option value="60">$39–$60</option><option value="100">$99–$100</option><option value="500">$199–$500</option></select></label><label class="field floor-field"><span id="floor-label">Minimum Engineering score</span><select id="floor"><option value="0">Any score</option><option value="45" selected>≥45 (default)</option></select></label><div class="search-row"><label class="field search-field"><span class="search-label">Search</span><input id="search" type="search" placeholder="Claude, ChatGPT, Gemini…" aria-describedby="search-help" autocomplete="off"></label><button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-panel">More options</button></div><div class="more-body" id="more-panel" role="group" aria-label="More options" hidden><div class="option"><div class="field effort-field" role="group" aria-labelledby="effort-label" aria-describedby="effort-help"><span id="effort-label">Effort</span><span class="effort-range"><select id="effort-min" aria-label="Lowest effort"><option selected>Low</option><option>Medium</option><option>High</option><option>XHigh</option><option>Max</option></select><span aria-hidden="true">to</span><select id="effort-max" aria-label="Highest effort"><option>Low</option><option>Medium</option><option>High</option><option>XHigh</option><option selected>Max</option></select></span></div><p id="effort-help" class="option-help">Keeps only the effort levels you would run, such as Medium to High. Cards and verdicts follow it.</p></div><div class="option"><label class="field basis-field">Score type<select id="intelligence-basis" aria-describedby="basis-help"><option value="intelligence">General</option><option value="engineering" selected>Engineering (coding)</option></select></label><p id="basis-help" class="option-help">Changes the capability score only. Task counts always use the same benchmark workload.</p></div><div class="option"><label class="frontier-toggle"><input id="frontier-only" type="checkbox" aria-describedby="frontier-help">Best tradeoffs only</label><p id="frontier-help" class="option-help">Hides configurations that another one beats on both score and value.</p><button id="reset" class="reset" type="button">Reset all</button></div><div class="option bug-option" hidden><label class="field penalty-field">Penalty for missed easy bugs (×)<input id="penalty" type="number" min="0" step="any" value="0" required aria-describedby="penalty-help penalty-error"></label><p id="penalty-help" class="option-help">0 rates bugs by difficulty only. Higher values reward fixing the bugs most configurations fix.</p></div><div class="option bug-option" hidden><label class="frontier-toggle extras-toggle"><input id="include-extras" type="checkbox" aria-describedby="extras-help">Count unplanned extra fixes in cost</label><p id="extras-help" class="option-help">Bug Hunt also records fixes to bugs it did not plant. They have no answer key, so they never change the rating.</p></div><div class="option"><p id="search-help" class="option-help"><strong>Search tips:</strong> match a model, effort or plan. Name a plan, such as <code>chatgpt pro $200</code>, to value models on it. Separate terms with commas to match any of them; when terms name several plans from one provider, each setting uses the better-value plan. Add <code>pareto</code> to include the best tradeoffs for the selected price.</p></div></div></div>
         <div class="filter-bar" id="filter-bar"><p id="filter-note" class="filter-note" tabindex="-1"></p></div>
         <p id="budget-help" class="sr-only">Any price compares each configuration on its best-value plan. A price range keeps only plans in that range.</p>
         <p id="penalty-error" class="budget-error" role="status" hidden>Enter a finite number of 0 or more that can be calculated. Ratings still use your last valid setting.</p>
@@ -366,7 +366,7 @@ td.tasks-cell{white-space:nowrap}
     <section class="table-section" aria-labelledby="table-title"><div class="section-title"><div><h2 id="table-title">All results</h2><p id="table-meta" class="table-meta">Sorted by tasks per $1 of subscription spend · descending</p></div><button class="export" id="export" type="button">Download CSV ↓</button></div><div class="panel table-scroll" role="region" aria-label="Configuration comparison" tabindex="0"><table><caption class="sr-only">Filtered model, subscription, and reasoning configurations. Column buttons change sort order. Model buttons select chart points.</caption><thead><tr><th scope="col">#</th><th scope="col" id="sort-model" aria-sort="none"><button data-sort="model" type="button">Model ↕</button></th><th scope="col" class="sub-col" id="sort-provider" aria-sort="none"><button data-sort="provider" type="button">Plan ↕</button></th><th scope="col" class="opt-col" id="sort-reasoning" aria-sort="none"><button data-sort="reasoning" type="button">Effort ↕</button></th><th scope="col" class="num opt-col" id="sort-intelligence" aria-sort="none"><button data-sort="intelligence" type="button">Intelligence ↕</button></th><th scope="col" class="num opt-col wide-col" id="sort-multiplier" aria-sort="none"><button data-sort="multiplier" type="button" title="API-priced usage each $1 of subscription fee buys">Usage multiplier ↕</button></th><th scope="col" class="num opt-col" id="sort-bugScore" aria-sort="none" hidden><button data-sort="bugScore" type="button">Bug-fix rating ↕</button></th><th scope="col" class="num opt-col wide-col" id="sort-fixed" aria-sort="none" hidden><button data-sort="fixed" type="button">Bugs fixed / run ↕</button></th><th scope="col" class="num" id="sort-tasks20" aria-sort="descending"><button data-sort="tasks20" type="button" id="task-sort-label">Tasks per $1 ↓</button></th></tr></thead><tbody id="rows"></tbody></table></div></section>
     <details class="method" id="method"><summary>Method, assumptions &amp; sources</summary><div class="method-grid"><div>
 <h3>Data snapshot</h3><p>63 configurations from OpenAI, Anthropic, Google, Meta, xAI and Amazon subscriptions, each with an Artificial Analysis v5.0.2 General Intelligence and Engineering Intelligence score and an AA task cost matched to its model, effort and route. 59 also have complete Bug Hunt results; the four Muse Wonder High and Ember rows are tasks-only. Every AA input was rechecked on 29 November 2026. Bug Hunt’s 4 December update was checked on 5 December: it replaces the four Neon runs with Antigravity CLI 1.5.20 reruns and adds Amazon Ergo and MiniMax M4 to the evidence. Kiro was added on 5 December with Ergo’s AA scores from that day. GPT-6.1 Sol and GPT-6 Astra, superseded by GPT-6.2, were removed from the charts on 5 December; their Bug Hunt runs still count toward calibration. Carbon moved to its standard API prices on 5 December after its launch discount ended. Claude, GPT-6.2 and Muse Wonder multipliers were updated on 2 December from SemiAnalysis’s limit tests. Scores are rounded to whole numbers; task costs to cents, or four decimals below a cent. Configuration details and CSV exports keep the exact AA inputs, source links and each row’s assumptions. <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">General Intelligence methodology</a> · <a href="https://artificialanalysis.ai/indexes/engineering">Engineering Index</a></p>
-<h3>Scores</h3><p><strong>Score type</strong> chooses the capability axis: Engineering (the default) combines seven evaluations across broad engineering work, so it is not solely a software engineering score; General is AA’s Intelligence Index. It changes scores, minimums, sorting and best tradeoffs only. Task counts always use AA’s General Intelligence workload, and bug ratings come from Bug Hunt in either case. The default minimums, Engineering 47 and General 43, match GPT-6.1 Terra High. Each tab and score type remembers its own minimum; bug ratings default to any rating.</p>
+<h3>Scores</h3><p><strong>Score type</strong> chooses the capability axis: Engineering (the default) combines Artificial Analysis’s five Engineering Index categories — Engineering Knowledge (30%), Science (20%), Reasoning (20%), Agentic Coding (15%), and Agentic Knowledge Work (15%) — as a weighted volume (weighted geometric mean, ∏ axis<sup>w</sup>, on a 0–100 scale, rounded to one decimal) so weak categories act as bottlenecks rather than being hidden by strong ones; General is AA’s Intelligence Index v5.0.2. It changes scores, minimums, sorting and best tradeoffs only. Task counts always use AA’s General Intelligence workload, and bug ratings come from Bug Hunt in either case. The default minimums, Engineering 45 (floored from GPT-6.1 Terra High’s 45.5) and General 43, anchor on GPT-6.1 Terra High. Each tab and score type remembers its own minimum; bug ratings default to any rating. AA’s published linear Engineering Index and exact category scores are retained in provenance notes and CSV exports.</p>
 <h3>Tasks per $1</h3><div class="formula">Tasks per $1 = round(plan multiplier ÷ AA cost per task, 1 decimal)</div><p>The multiplier is the API-priced usage a plan’s fee buys per $1. <strong>Any price</strong> uses each configuration’s highest-value plan, with ties going to the cheaper plan; a price range keeps only plans in that range and uses the best one within it. Values stay per $1 of subscription fee, excluding API credits and on-demand charges. Gemini task costs use AA’s standard API prices; Carbon’s launch discount ended on 30 November.</p>
 <h3>Bug-fix rating and cost</h3><div class="formula">Fix rate = share of a configuration’s runs that fixed the bug<br>Field fix rate = mean fix rate across Bug Hunt evidence sets<br>Bug weight = 1 − field fix rate<br>Difficulty credit = sum(fix rate × bug weight)<br>Miss penalty = strength × sum((1 − fix rate) × field fix rate)<br>Bug-fix rating = difficulty credit − miss penalty<br>Cost per fix = run cost × price factor ÷ multiplier ÷ planted fixes (+ extras if counted)</div><p>Each planted bug earns partial credit for the share of runs that fixed it, so single and repeated runs are scored alike. A bug few configurations fix is worth up to 1; one nearly all fix is worth close to 0. Field fix rates are calibrated once from every current Bug Hunt result with complete per-bug coverage, 153 evidence sets including the many models not compared here, so bug difficulty reflects the whole field. Superseded rows are skipped, shared evidence counts once, and filters never recalibrate it. 19 bugs no run has fixed earn nothing and cost nothing. Penalty strength defaults to 0. At 1× the rating equals mean planted fixes minus the field average; higher values favour fixing the bugs most configurations fix. Extras have no answer key, so they never affect the rating and count toward cost only when selected. Repeated runs use published means; partial and claimed-only fixes are excluded. Single runs are included and labelled. This empirical difficulty proxy is not an official benchmark score.</p>
 <details><summary>Difficulty weights for all 105 bugs</summary><p>Weights come from Bug Hunt fix rates and are the same for both score types. Penalties use the selected strength.</p><div class="table-scroll"><table><thead><tr><th>Bug</th><th id="bug-weight-basis">Field fix rate</th><th>Weight if fixed</th><th>Penalty if missed</th></tr></thead><tbody id="bug-weights"></tbody></table></div></details>
@@ -457,7 +457,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-high",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (High, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (High, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 57.08333333333334,
+      "science": 42.892857142857146,
+      "reasoning": 33.80000000000001,
+      "coding": 34.73348484848485,
+      "knowledgeWork": 56.6935
+    },
+    "engineeringVolume": 45
   },
   {
     "id": "opus-medium",
@@ -526,7 +534,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-medium",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Medium, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Medium, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 62.49999999999999,
+      "science": 48.66666666666665,
+      "reasoning": 51.4,
+      "coding": 43.0548106060606,
+      "knowledgeWork": 57.102500000000006
+    },
+    "engineeringVolume": 53.3
   },
   {
     "id": "opus-high",
@@ -596,7 +612,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-high",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (High, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (High, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 66.3333333333333,
+      "science": 54.273809523809504,
+      "reasoning": 55.599999999999994,
+      "coding": 45.99422979797979,
+      "knowledgeWork": 60.225
+    },
+    "engineeringVolume": 57.4
   },
   {
     "id": "sonnet-xhigh",
@@ -673,7 +697,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-xhigh",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Xhigh, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Xhigh, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 59.083333333333336,
+      "science": 54.94047619047618,
+      "reasoning": 44.10000000000001,
+      "coding": 46.10756313131314,
+      "knowledgeWork": 62.279500000000006
+    },
+    "engineeringVolume": 53.3
   },
   {
     "id": "opus-xhigh",
@@ -749,7 +781,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Xhigh, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Xhigh, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 66.08333333333333,
+      "science": 64.70238095238095,
+      "reasoning": 64,
+      "coding": 51.91103535353535,
+      "knowledgeWork": 64.03150000000001
+    },
+    "engineeringVolume": 62.8
   },
   {
     "id": "grok-high",
@@ -761,7 +801,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 35,
     "multiplier": 20.7,
     "benchmarkCost": 6.18,
-    "tasks20": 66.0,
+    "tasks20": 66,
     "bugHunt": {
       "id": "Grok 4.7 (high) - mean of 3",
       "fixed": 19.3,
@@ -809,7 +849,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/grok-4-7-high",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Grok 4.7 (High). X Subscription tiers are provisional estimates anchored to legacy Cursor Pro+ ($60) usage, whose 20.7× mixed Grok/Claude value is assumed fully transferable to the first-party pool. Super = 20.7 × 60 × 2 / 100 = 24.84×, using the minimum advertised allowance increase; Plus/Premium/Ultra follow quota ratios 1/4/15/50, giving 20.7×/22.08×/41.4×. This is not a measured new-plan allowance or a guaranteed lower bound: any third-party share of the legacy value reduces every estimate proportionally. Weekly caps, model/cache mix and product metering affect realized value. Official comparison: https://prod.cursor.com/docs/account/pricing/legacy-cursor-plans . Actual limits depend on plan and workload. Plus fixes Medium effort; these Low/High/XHigh configurations are excluded from its $8 tier."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Grok 4.7 (High). X Subscription tiers are provisional estimates anchored to legacy Cursor Pro+ ($60) usage, whose 20.7× mixed Grok/Claude value is assumed fully transferable to the first-party pool. Super = 20.7 × 60 × 2 / 100 = 24.84×, using the minimum advertised allowance increase; Plus/Premium/Ultra follow quota ratios 1/4/15/50, giving 20.7×/22.08×/41.4×. This is not a measured new-plan allowance or a guaranteed lower bound: any third-party share of the legacy value reduces every estimate proportionally. Weekly caps, model/cache mix and product metering affect realized value. Official comparison: https://prod.cursor.com/docs/account/pricing/legacy-cursor-plans . Actual limits depend on plan and workload. Plus fixes Medium effort; these Low/High/XHigh configurations are excluded from its $8 tier.",
+    "aaEngineeringSubScores": {
+      "knowledge": 65.91666666666666,
+      "science": 23.261904761904756,
+      "reasoning": 23.60000000000001,
+      "coding": 26.145126262626246,
+      "knowledgeWork": 57.19400000000001
+    },
+    "engineeringVolume": 37.1
   },
   {
     "id": "grok-xhigh",
@@ -821,7 +869,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 35,
     "multiplier": 20.7,
     "benchmarkCost": 7.77,
-    "tasks20": 54.0,
+    "tasks20": 54,
     "bugHunt": {
       "id": "Grok 4.7 (xhigh) - mean of 5",
       "fixed": 29,
@@ -887,7 +935,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/grok-4-7",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Grok 4.7 (Xhigh). X Subscription tiers are provisional estimates anchored to legacy Cursor Pro+ ($60) usage, whose 20.7× mixed Grok/Claude value is assumed fully transferable to the first-party pool. Super = 20.7 × 60 × 2 / 100 = 24.84×, using the minimum advertised allowance increase; Plus/Premium/Ultra follow quota ratios 1/4/15/50, giving 20.7×/22.08×/41.4×. This is not a measured new-plan allowance or a guaranteed lower bound: any third-party share of the legacy value reduces every estimate proportionally. Weekly caps, model/cache mix and product metering affect realized value. Official comparison: https://prod.cursor.com/docs/account/pricing/legacy-cursor-plans . Actual limits depend on plan and workload. Plus fixes Medium effort; these Low/High/XHigh configurations are excluded from its $8 tier."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Grok 4.7 (Xhigh). X Subscription tiers are provisional estimates anchored to legacy Cursor Pro+ ($60) usage, whose 20.7× mixed Grok/Claude value is assumed fully transferable to the first-party pool. Super = 20.7 × 60 × 2 / 100 = 24.84×, using the minimum advertised allowance increase; Plus/Premium/Ultra follow quota ratios 1/4/15/50, giving 20.7×/22.08×/41.4×. This is not a measured new-plan allowance or a guaranteed lower bound: any third-party share of the legacy value reduces every estimate proportionally. Weekly caps, model/cache mix and product metering affect realized value. Official comparison: https://prod.cursor.com/docs/account/pricing/legacy-cursor-plans . Actual limits depend on plan and workload. Plus fixes Medium effort; these Low/High/XHigh configurations are excluded from its $8 tier.",
+    "aaEngineeringSubScores": {
+      "knowledge": 66.25,
+      "science": 22.464285714285708,
+      "reasoning": 23.19999999999999,
+      "coding": 26.559419191919144,
+      "knowledgeWork": 57.86000000000001
+    },
+    "engineeringVolume": 37
   },
   {
     "id": "sonnet-low",
@@ -943,7 +999,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-low",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Low, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Low, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 59.083333333333336,
+      "science": 18.238095238095234,
+      "reasoning": 20.6,
+      "coding": 13.663888888888886,
+      "knowledgeWork": 38.60249999999999
+    },
+    "engineeringVolume": 28.5
   },
   {
     "id": "sonnet-medium",
@@ -1011,7 +1075,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-medium",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Medium, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Medium, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 57.666666666666664,
+      "science": 24.84523809523811,
+      "reasoning": 23.799999999999997,
+      "coding": 20.6369191919192,
+      "knowledgeWork": 48.033
+    },
+    "engineeringVolume": 34
   },
   {
     "id": "sonnet-max",
@@ -1108,7 +1180,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Max, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Sonnet 5.5 (Max, Default Fallback). Sonnet 5.5 uses SemiAnalysis's measured multipliers: 41.9× on Pro $20, 42.1× on Max $100 and 42.7× on Ultra $200. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 62.91666666666664,
+      "science": 56.16666666666665,
+      "reasoning": 53.300000000000004,
+      "coding": 53.543270202020196,
+      "knowledgeWork": 65.54100000000001
+    },
+    "engineeringVolume": 58.4
   },
   {
     "id": "opus-low",
@@ -1173,7 +1253,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-low",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Low, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Low, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 64.74999999999999,
+      "science": 30.142857142857146,
+      "reasoning": 41.699999999999996,
+      "coding": 23.575479797979792,
+      "knowledgeWork": 39.2465
+    },
+    "engineeringVolume": 40.6
   },
   {
     "id": "opus-max",
@@ -1254,7 +1342,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Max, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Opus 5.5 (Max, Default Fallback). Opus 5.5 uses SemiAnalysis's measured multipliers: 58.9× on Pro $20, 57.3× on Max $100 and 58.6× on Ultra $200 ($11,726 a month). Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 70.41666666666664,
+      "science": 63.523809523809504,
+      "reasoning": 67.9,
+      "coding": 52.994911616161595,
+      "knowledgeWork": 66.0925
+    },
+    "engineeringVolume": 65
   },
   {
     "id": "luna-low",
@@ -1291,7 +1387,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-luna-low",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6 Luna (Low). Community Plus estimate 8.35×, checked 10 November 2026: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . One account using Pi upstream-token API pricing, fresh five-hour windows and context below 272k. The source extrapolates six windows per week and a 30-day month; its rounded monthly API value / $20 gives the Plus multiplier. These are provisional workload estimates, not independently verified full-week allowances. This model’s earlier measurement was carried forward without a fresh recheck. All models share one plan allowance, so Pro applies the per-dollar Plus-to-Pro ratios SemiAnalysis measured for GPT-6.2 Sol after OpenAI's 26 November billing fix (21.8/9.3 on Pro $100, 22.4/9.3 on Pro $200 and Pro $500; https://x.com/SemiAnalysis_/status/2128294227326926985 ): 19.57× on Pro $100 and 20.11× on Pro $200 and Pro $500; Plus stays 8.35×. This estimate replaces the earlier assumption that Pro doubles Plus per dollar. Applied across efforts as an assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6 Luna (Low). Community Plus estimate 8.35×, checked 10 November 2026: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . One account using Pi upstream-token API pricing, fresh five-hour windows and context below 272k. The source extrapolates six windows per week and a 30-day month; its rounded monthly API value / $20 gives the Plus multiplier. These are provisional workload estimates, not independently verified full-week allowances. This model’s earlier measurement was carried forward without a fresh recheck. All models share one plan allowance, so Pro applies the per-dollar Plus-to-Pro ratios SemiAnalysis measured for GPT-6.2 Sol after OpenAI's 26 November billing fix (21.8/9.3 on Pro $100, 22.4/9.3 on Pro $200 and Pro $500; https://x.com/SemiAnalysis_/status/2128294227326926985 ): 19.57× on Pro $100 and 20.11× on Pro $200 and Pro $500; Plus stays 8.35×. This estimate replaces the earlier assumption that Pro doubles Plus per dollar. Applied across efforts as an assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 45.58333333333334,
+      "science": 5.226190476190482,
+      "reasoning": 10.2,
+      "coding": 1.0977272727272742,
+      "knowledgeWork": 12.0165
+    },
+    "engineeringVolume": 10.3
   },
   {
     "id": "luna-medium",
@@ -1328,7 +1432,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-luna-medium",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6 Luna (Medium). Community Plus estimate 8.35×, checked 10 November 2026: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . One account using Pi upstream-token API pricing, fresh five-hour windows and context below 272k. The source extrapolates six windows per week and a 30-day month; its rounded monthly API value / $20 gives the Plus multiplier. These are provisional workload estimates, not independently verified full-week allowances. This model’s earlier measurement was carried forward without a fresh recheck. All models share one plan allowance, so Pro applies the per-dollar Plus-to-Pro ratios SemiAnalysis measured for GPT-6.2 Sol after OpenAI's 26 November billing fix (21.8/9.3 on Pro $100, 22.4/9.3 on Pro $200 and Pro $500; https://x.com/SemiAnalysis_/status/2128294227326926985 ): 19.57× on Pro $100 and 20.11× on Pro $200 and Pro $500; Plus stays 8.35×. This estimate replaces the earlier assumption that Pro doubles Plus per dollar. Applied across efforts as an assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6 Luna (Medium). Community Plus estimate 8.35×, checked 10 November 2026: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . One account using Pi upstream-token API pricing, fresh five-hour windows and context below 272k. The source extrapolates six windows per week and a 30-day month; its rounded monthly API value / $20 gives the Plus multiplier. These are provisional workload estimates, not independently verified full-week allowances. This model’s earlier measurement was carried forward without a fresh recheck. All models share one plan allowance, so Pro applies the per-dollar Plus-to-Pro ratios SemiAnalysis measured for GPT-6.2 Sol after OpenAI's 26 November billing fix (21.8/9.3 on Pro $100, 22.4/9.3 on Pro $200 and Pro $500; https://x.com/SemiAnalysis_/status/2128294227326926985 ): 19.57× on Pro $100 and 20.11× on Pro $200 and Pro $500; Plus stays 8.35×. This estimate replaces the earlier assumption that Pro doubles Plus per dollar. Applied across efforts as an assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 44.58333333333334,
+      "science": 14.464285714285712,
+      "reasoning": 15.100000000000003,
+      "coding": 7.647285353535367,
+      "knowledgeWork": 29.947500000000005
+    },
+    "engineeringVolume": 20.7
   },
   {
     "id": "luna-high",
@@ -1370,7 +1482,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-luna-high",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6 Luna (High). Community Plus estimate 8.35×, checked 10 November 2026: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . One account using Pi upstream-token API pricing, fresh five-hour windows and context below 272k. The source extrapolates six windows per week and a 30-day month; its rounded monthly API value / $20 gives the Plus multiplier. These are provisional workload estimates, not independently verified full-week allowances. This model’s earlier measurement was carried forward without a fresh recheck. All models share one plan allowance, so Pro applies the per-dollar Plus-to-Pro ratios SemiAnalysis measured for GPT-6.2 Sol after OpenAI's 26 November billing fix (21.8/9.3 on Pro $100, 22.4/9.3 on Pro $200 and Pro $500; https://x.com/SemiAnalysis_/status/2128294227326926985 ): 19.57× on Pro $100 and 20.11× on Pro $200 and Pro $500; Plus stays 8.35×. This estimate replaces the earlier assumption that Pro doubles Plus per dollar. Applied across efforts as an assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6 Luna (High). Community Plus estimate 8.35×, checked 10 November 2026: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . One account using Pi upstream-token API pricing, fresh five-hour windows and context below 272k. The source extrapolates six windows per week and a 30-day month; its rounded monthly API value / $20 gives the Plus multiplier. These are provisional workload estimates, not independently verified full-week allowances. This model’s earlier measurement was carried forward without a fresh recheck. All models share one plan allowance, so Pro applies the per-dollar Plus-to-Pro ratios SemiAnalysis measured for GPT-6.2 Sol after OpenAI's 26 November billing fix (21.8/9.3 on Pro $100, 22.4/9.3 on Pro $200 and Pro $500; https://x.com/SemiAnalysis_/status/2128294227326926985 ): 19.57× on Pro $100 and 20.11× on Pro $200 and Pro $500; Plus stays 8.35×. This estimate replaces the earlier assumption that Pro doubles Plus per dollar. Applied across efforts as an assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 46.25,
+      "science": 16.928571428571434,
+      "reasoning": 15.599999999999994,
+      "coding": 11.82601010101013,
+      "knowledgeWork": 34.269
+    },
+    "engineeringVolume": 23.7
   },
   {
     "id": "luna-xhigh",
@@ -1417,7 +1537,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-luna-xhigh",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6 Luna (Xhigh). Community Plus estimate 8.35×, checked 10 November 2026: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . One account using Pi upstream-token API pricing, fresh five-hour windows and context below 272k. The source extrapolates six windows per week and a 30-day month; its rounded monthly API value / $20 gives the Plus multiplier. These are provisional workload estimates, not independently verified full-week allowances. This model’s earlier measurement was carried forward without a fresh recheck. All models share one plan allowance, so Pro applies the per-dollar Plus-to-Pro ratios SemiAnalysis measured for GPT-6.2 Sol after OpenAI's 26 November billing fix (21.8/9.3 on Pro $100, 22.4/9.3 on Pro $200 and Pro $500; https://x.com/SemiAnalysis_/status/2128294227326926985 ): 19.57× on Pro $100 and 20.11× on Pro $200 and Pro $500; Plus stays 8.35×. This estimate replaces the earlier assumption that Pro doubles Plus per dollar. Applied across efforts as an assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6 Luna (Xhigh). Community Plus estimate 8.35×, checked 10 November 2026: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . One account using Pi upstream-token API pricing, fresh five-hour windows and context below 272k. The source extrapolates six windows per week and a 30-day month; its rounded monthly API value / $20 gives the Plus multiplier. These are provisional workload estimates, not independently verified full-week allowances. This model’s earlier measurement was carried forward without a fresh recheck. All models share one plan allowance, so Pro applies the per-dollar Plus-to-Pro ratios SemiAnalysis measured for GPT-6.2 Sol after OpenAI's 26 November billing fix (21.8/9.3 on Pro $100, 22.4/9.3 on Pro $200 and Pro $500; https://x.com/SemiAnalysis_/status/2128294227326926985 ): 19.57× on Pro $100 and 20.11× on Pro $200 and Pro $500; Plus stays 8.35×. This estimate replaces the earlier assumption that Pro doubles Plus per dollar. Applied across efforts as an assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 44.916666666666664,
+      "science": 21.119047619047617,
+      "reasoning": 18.89999999999999,
+      "coding": 13.252348484848497,
+      "knowledgeWork": 36.818
+    },
+    "engineeringVolume": 26.3
   },
   {
     "id": "luna-max",
@@ -1479,7 +1607,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-luna",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6 Luna (Max). Community Plus estimate 8.35×, checked 10 November 2026: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . One account using Pi upstream-token API pricing, fresh five-hour windows and context below 272k. The source extrapolates six windows per week and a 30-day month; its rounded monthly API value / $20 gives the Plus multiplier. These are provisional workload estimates, not independently verified full-week allowances. This model’s earlier measurement was carried forward without a fresh recheck. All models share one plan allowance, so Pro applies the per-dollar Plus-to-Pro ratios SemiAnalysis measured for GPT-6.2 Sol after OpenAI's 26 November billing fix (21.8/9.3 on Pro $100, 22.4/9.3 on Pro $200 and Pro $500; https://x.com/SemiAnalysis_/status/2128294227326926985 ): 19.57× on Pro $100 and 20.11× on Pro $200 and Pro $500; Plus stays 8.35×. This estimate replaces the earlier assumption that Pro doubles Plus per dollar. Applied across efforts as an assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for GPT-6 Luna (Max). Community Plus estimate 8.35×, checked 10 November 2026: https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/ . One account using Pi upstream-token API pricing, fresh five-hour windows and context below 272k. The source extrapolates six windows per week and a 30-day month; its rounded monthly API value / $20 gives the Plus multiplier. These are provisional workload estimates, not independently verified full-week allowances. This model’s earlier measurement was carried forward without a fresh recheck. All models share one plan allowance, so Pro applies the per-dollar Plus-to-Pro ratios SemiAnalysis measured for GPT-6.2 Sol after OpenAI's 26 November billing fix (21.8/9.3 on Pro $100, 22.4/9.3 on Pro $200 and Pro $500; https://x.com/SemiAnalysis_/status/2128294227326926985 ): 19.57× on Pro $100 and 20.11× on Pro $200 and Pro $500; Plus stays 8.35×. This estimate replaces the earlier assumption that Pro doubles Plus per dollar. Applied across efforts as an assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 48.83333333333333,
+      "science": 25.535714285714285,
+      "reasoning": 22.199999999999992,
+      "coding": 18.900517676767645,
+      "knowledgeWork": 41.7755
+    },
+    "engineeringVolume": 31
   },
   {
     "id": "haiku-low",
@@ -1523,7 +1659,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-low",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Low). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Low). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 51.83333333333334,
+      "science": 11.70238095238095,
+      "reasoning": 14.100000000000005,
+      "coding": 10.331464646464635,
+      "knowledgeWork": 30.578999999999986
+    },
+    "engineeringVolume": 21.5
   },
   {
     "id": "haiku-medium",
@@ -1568,7 +1712,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Medium). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Medium). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 52.833333333333336,
+      "science": 18.821428571428566,
+      "reasoning": 16.799999999999997,
+      "coding": 15.621755050505097,
+      "knowledgeWork": 43.5145
+    },
+    "engineeringVolume": 27.7
   },
   {
     "id": "haiku-high",
@@ -1621,7 +1773,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-high",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (High). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (High). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 52.75,
+      "science": 27.499999999999996,
+      "reasoning": 23.699999999999996,
+      "coding": 22.96366161616159,
+      "knowledgeWork": 47.1275
+    },
+    "engineeringVolume": 34.2
   },
   {
     "id": "haiku-xhigh",
@@ -1684,7 +1844,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Xhigh). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Xhigh). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 53.49999999999999,
+      "science": 32.797619047619044,
+      "reasoning": 28.800000000000004,
+      "coding": 29.360643939393952,
+      "knowledgeWork": 51.65700000000001
+    },
+    "engineeringVolume": 39
   },
   {
     "id": "haiku-max",
@@ -1742,7 +1910,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Max). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Claude Haiku 5.5 (Max). Haiku 5.5 uses SemiAnalysis's measured multipliers: 46.7× on Pro $20 and 38.4× on Max $100. SemiAnalysis reported no Ultra value, so Ultra $200 carries Max's 38.4× as an unmeasured assumption. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Transferred across efforts as a comparison assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 56.999999999999986,
+      "science": 31.749999999999996,
+      "reasoning": 29.599999999999998,
+      "coding": 34.1329419191919,
+      "knowledgeWork": 53.909000000000006
+    },
+    "engineeringVolume": 40.8
   },
   {
     "id": "grok-low",
@@ -1754,7 +1930,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 31,
     "multiplier": 20.7,
     "benchmarkCost": 2.92,
-    "tasks20": 142.0,
+    "tasks20": 142,
     "bugHunt": {
       "id": "Grok 4.7 (low) - mean of 3",
       "fixed": 15.7,
@@ -1798,7 +1974,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/grok-4-7-low",
     "sourceDate": "2026-11-29",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Grok 4.7 (Low). X Subscription tiers are provisional estimates anchored to legacy Cursor Pro+ ($60) usage, whose 20.7× mixed Grok/Claude value is assumed fully transferable to the first-party pool. Super = 20.7 × 60 × 2 / 100 = 24.84×, using the minimum advertised allowance increase; Plus/Premium/Ultra follow quota ratios 1/4/15/50, giving 20.7×/22.08×/41.4×. This is not a measured new-plan allowance or a guaranteed lower bound: any third-party share of the legacy value reduces every estimate proportionally. Weekly caps, model/cache mix and product metering affect realized value. Official comparison: https://prod.cursor.com/docs/account/pricing/legacy-cursor-plans . Actual limits depend on plan and workload. Plus fixes Medium effort; these Low/High/XHigh configurations are excluded from its $8 tier."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Grok 4.7 (Low). X Subscription tiers are provisional estimates anchored to legacy Cursor Pro+ ($60) usage, whose 20.7× mixed Grok/Claude value is assumed fully transferable to the first-party pool. Super = 20.7 × 60 × 2 / 100 = 24.84×, using the minimum advertised allowance increase; Plus/Premium/Ultra follow quota ratios 1/4/15/50, giving 20.7×/22.08×/41.4×. This is not a measured new-plan allowance or a guaranteed lower bound: any third-party share of the legacy value reduces every estimate proportionally. Weekly caps, model/cache mix and product metering affect realized value. Official comparison: https://prod.cursor.com/docs/account/pricing/legacy-cursor-plans . Actual limits depend on plan and workload. Plus fixes Medium effort; these Low/High/XHigh configurations are excluded from its $8 tier.",
+    "aaEngineeringSubScores": {
+      "knowledge": 62.58333333333333,
+      "science": 24.130952380952383,
+      "reasoning": 18.500000000000004,
+      "coding": 18.99203282828286,
+      "knowledgeWork": 50.24800000000002
+    },
+    "engineeringVolume": 32.8
   },
   {
     "id": "fable-low",
@@ -1877,7 +2061,15 @@ td.tasks-cell{white-space:nowrap}
     "aaTaskCostExact": 3.097241904274546,
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2-low",
-    "sourceDate": "2026-11-29"
+    "sourceDate": "2026-11-29",
+    "aaEngineeringSubScores": {
+      "knowledge": 76.83333333333333,
+      "science": 56.9047619047619,
+      "reasoning": 60.8,
+      "coding": 46.49260101010099,
+      "knowledgeWork": 53.136500000000005
+    },
+    "engineeringVolume": 60.6
   },
   {
     "id": "fable-medium",
@@ -1957,7 +2149,15 @@ td.tasks-cell{white-space:nowrap}
     "aaTaskCostExact": 3.8026050641787634,
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2-medium",
-    "sourceDate": "2026-11-29"
+    "sourceDate": "2026-11-29",
+    "aaEngineeringSubScores": {
+      "knowledge": 78.75,
+      "science": 60.988095238095234,
+      "reasoning": 66.29999999999998,
+      "coding": 47.9219318181818,
+      "knowledgeWork": 56.112
+    },
+    "engineeringVolume": 63.8
   },
   {
     "id": "fable-high",
@@ -2038,7 +2238,15 @@ td.tasks-cell{white-space:nowrap}
     "aaTaskCostExact": 9.078414777860381,
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2-high",
-    "sourceDate": "2026-11-29"
+    "sourceDate": "2026-11-29",
+    "aaEngineeringSubScores": {
+      "knowledge": 78.66666666666667,
+      "science": 71.5,
+      "reasoning": 73.8,
+      "coding": 54.61429292929294,
+      "knowledgeWork": 58.872000000000014
+    },
+    "engineeringVolume": 69.1
   },
   {
     "id": "fable-xhigh",
@@ -2131,7 +2339,15 @@ td.tasks-cell{white-space:nowrap}
     "aaTaskCostExact": 14.828587632511116,
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
-    "sourceDate": "2026-11-29"
+    "sourceDate": "2026-11-29",
+    "aaEngineeringSubScores": {
+      "knowledge": 78.25,
+      "science": 70.5595238095238,
+      "reasoning": 75.79999999999998,
+      "coding": 54.59862373737375,
+      "knowledgeWork": 61.889
+    },
+    "engineeringVolume": 69.7
   },
   {
     "id": "fable-max",
@@ -2231,7 +2447,15 @@ td.tasks-cell{white-space:nowrap}
     "aaTaskCostExact": 26.53855780398091,
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2",
-    "sourceDate": "2026-11-29"
+    "sourceDate": "2026-11-29",
+    "aaEngineeringSubScores": {
+      "knowledge": 79.5,
+      "science": 74.91666666666664,
+      "reasoning": 80.2,
+      "coding": 55.1879419191919,
+      "knowledgeWork": 64.25900000000001
+    },
+    "engineeringVolume": 72.2
   },
   {
     "id": "muse-standard-max",
@@ -2243,7 +2467,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 37,
     "multiplier": 11.1,
     "benchmarkCost": 2.39,
-    "tasks20": 92.0,
+    "tasks20": 92,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-spark-1-3",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Spark 1.3 (Max). Muse Code Power Usage ($50/month), derived from the October 1 High Usage measurement ×1.2. Standard multiplier 11.1× ±0.5 is a supplied allowance assumption, not a current metered quota. Bug Hunt Max spans harness builds, including two split-version runs; replication configuration is unverified. Both subscriptions duplicate the same evidence.",
@@ -2313,7 +2537,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 36.6172039139368,
     "aaEngineeringExact": 44.0583411255411,
     "aaTaskCostExact": 2.3857813858107244,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 63.16666666666667,
+      "science": 29.47619047619049,
+      "reasoning": 33.699999999999996,
+      "coding": 28.222020202020197,
+      "knowledgeWork": 54.932
+    },
+    "engineeringVolume": 41.5
   },
   {
     "id": "muse-contributor-max",
@@ -2325,7 +2557,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 37,
     "multiplier": 137,
     "benchmarkCost": 2.39,
-    "tasks20": 1146.0,
+    "tasks20": 1146,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-spark-1-3",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Spark 1.3 (Max). Muse Code Power Usage ($50/month), derived from the October 1 High Usage measurement ×1.2. Contributor multiplier 137× ±39 at Standard API prices. Contributor shares Standard benchmark results by assumption and allows Meta to train on submitted content. No extra Contributor API discount is applied. Bug Hunt Max spans harness builds, including two split-version runs; replication configuration is unverified. Both subscriptions duplicate the same evidence.",
@@ -2395,7 +2627,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 36.6172039139368,
     "aaEngineeringExact": 44.0583411255411,
     "aaTaskCostExact": 2.3857813858107244,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 63.16666666666667,
+      "science": 29.47619047619049,
+      "reasoning": 33.699999999999996,
+      "coding": 28.222020202020197,
+      "knowledgeWork": 54.932
+    },
+    "engineeringVolume": 41.5
   },
   {
     "id": "muse-wonder-standard-max",
@@ -2407,7 +2647,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 44,
     "multiplier": 10.1,
     "benchmarkCost": 6.95,
-    "tasks20": 30.0,
+    "tasks20": 30,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-wonder",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (Max). Muse Code Power Usage ($50/month). Standard multiplier 10.1× is SemiAnalysis's measurement of Wonder on Power; it measured 5.1× on Everyday $5 and 8.1× on High $15. Maximum $200 carries Power's per-dollar value under Meta's 1/5/20/80 quota ratios. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Meta lists Muse Wonder on every Muse Code plan in both Standard and Contributor mode. Bug Hunt Max is a three-run Muse Code mean at Wonder's published list rates; its runs used a subscription whose recorded model IDs span Standard and Contributor mode, and its effort is first-party, not magnitude-probed. Both subscriptions duplicate the same evidence.",
@@ -2469,7 +2709,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 43.7263377513583,
     "aaEngineeringExact": 49.6671028138528,
     "aaTaskCostExact": 6.9520364786062245,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 64.83333333333333,
+      "science": 38.107142857142854,
+      "reasoning": 39,
+      "coding": 40.70532828282825,
+      "knowledgeWork": 57.93250000000001
+    },
+    "engineeringVolume": 48.3
   },
   {
     "id": "muse-wonder-standard-high",
@@ -2481,7 +2729,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 41,
     "multiplier": 10.1,
     "benchmarkCost": 4.56,
-    "tasks20": 44.0,
+    "tasks20": 44,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-wonder-high",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (High). Muse Code Power Usage ($50/month). Standard multiplier 10.1× is SemiAnalysis's measurement of Wonder on Power; it measured 5.1× on Everyday $5 and 8.1× on High $15. Maximum $200 carries Power's per-dollar value under Meta's 1/5/20/80 quota ratios. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Meta lists Muse Wonder on every Muse Code plan in both Standard and Contributor mode. No matching Bug Hunt High run; tasks only.",
@@ -2490,7 +2738,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 40.5266079185604,
     "aaEngineeringExact": 46.5172061147186,
     "aaTaskCostExact": 4.560546278670271,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 63.74999999999999,
+      "science": 36.45238095238094,
+      "reasoning": 34.499999999999986,
+      "coding": 32.50453282828284,
+      "knowledgeWork": 55.50700000000002
+    },
+    "engineeringVolume": 44.6
   },
   {
     "id": "muse-wonder-contributor-max",
@@ -2502,7 +2758,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 44,
     "multiplier": 125,
     "benchmarkCost": 6.95,
-    "tasks20": 360.0,
+    "tasks20": 360,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-wonder",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (Max). Muse Code Power Usage ($50/month). Contributor multiplier 125× at Standard API prices applies Spark 1.3's measured Contributor-to-Standard usage ratio at each tier (137 / 11.1 ≈ 12.3× on Power) to SemiAnalysis's measured Wonder Standard values (5.1× / 8.1× / 10.1× / 10.1×), giving 62.3× / 99.3× / 125× / 125×. This is an assumption: Meta confirms Wonder's Contributor mode in Muse Code but does not state its usage uplift, and Wonder has no Contributor API price. Contributor allows Meta to train on submitted content. No extra Contributor API discount is applied. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Contributor shares Standard benchmark results by assumption. Bug Hunt Max is a three-run Muse Code mean at Wonder's published list rates; its runs used a subscription whose recorded model IDs span Standard and Contributor mode, and its effort is first-party, not magnitude-probed. Both subscriptions duplicate the same evidence.",
@@ -2564,7 +2820,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 43.7263377513583,
     "aaEngineeringExact": 49.6671028138528,
     "aaTaskCostExact": 6.9520364786062245,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 64.83333333333333,
+      "science": 38.107142857142854,
+      "reasoning": 39,
+      "coding": 40.70532828282825,
+      "knowledgeWork": 57.93250000000001
+    },
+    "engineeringVolume": 48.3
   },
   {
     "id": "muse-wonder-contributor-high",
@@ -2576,7 +2840,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 41,
     "multiplier": 125,
     "benchmarkCost": 4.56,
-    "tasks20": 548.0,
+    "tasks20": 548,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-wonder-high",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Wonder (High). Muse Code Power Usage ($50/month). Contributor multiplier 125× at Standard API prices applies Spark 1.3's measured Contributor-to-Standard usage ratio at each tier (137 / 11.1 ≈ 12.3× on Power) to SemiAnalysis's measured Wonder Standard values (5.1× / 8.1× / 10.1× / 10.1×), giving 62.3× / 99.3× / 125× / 125×. This is an assumption: Meta confirms Wonder's Contributor mode in Muse Code but does not state its usage uplift, and Wonder has no Contributor API price. Contributor allows Meta to train on submitted content. No extra Contributor API discount is applied. Source: SemiAnalysis's 2 December 2026 limit-test thread, https://x.com/SemiAnalysis_/status/2128294227326926985 ; methodology: https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x . SemiAnalysis measures each plan, model and token type against the provider's usage meter, then prices a typical agentic coding token mix at API list prices, assuming the full weekly limit is used every week. Contributor shares Standard benchmark results by assumption. No matching Bug Hunt High run; tasks only.",
@@ -2585,7 +2849,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 40.5266079185604,
     "aaEngineeringExact": 46.5172061147186,
     "aaTaskCostExact": 4.560546278670271,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 63.74999999999999,
+      "science": 36.45238095238094,
+      "reasoning": 34.499999999999986,
+      "coding": 32.50453282828284,
+      "knowledgeWork": 55.50700000000002
+    },
+    "engineeringVolume": 44.6
   },
   {
     "id": "muse-ember-standard-max",
@@ -2597,7 +2869,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 36,
     "multiplier": 11.1,
     "benchmarkCost": 0.14,
-    "tasks20": 1586.0,
+    "tasks20": 1586,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-ember",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Ember (Max). Muse Code Power Usage ($50/month). Standard multiplier 11.1× uses Spark 1.3's derived Power value. Meta's Muse Ember documentation says requests over 200K input tokens use a Muse Code plan's usage faster, matching Ember's long-context API price tier, so Standard-mode plan usage is inferred to be metered at API-price weight; Spark 1.3's measured Standard multiplier therefore transfers by inference. No direct measurement exists for this model. AA's task cost uses Ember's published rates; requests over 200K input tokens bill at 3× and draw plan usage faster. Ember runs only in Standard mode, including in Muse Code, so it has no Contributor row. No Bug Hunt runs; tasks only.",
@@ -2606,7 +2878,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 36.0920058571983,
     "aaEngineeringExact": 41.823659469697,
     "aaTaskCostExact": 0.1359356168986363,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 60.25,
+      "science": 29.5,
+      "reasoning": 25.099999999999998,
+      "coding": 34.443396464646455,
+      "knowledgeWork": 51.080999999999996
+    },
+    "engineeringVolume": 39.3
   },
   {
     "id": "muse-ember-standard-xhigh",
@@ -2618,7 +2898,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 34,
     "multiplier": 11.1,
     "benchmarkCost": 0.12,
-    "tasks20": 1850.0,
+    "tasks20": 1850,
     "sourceDate": "2026-11-29",
     "aaSource": "https://artificialanalysis.ai/models/muse-ember-xhigh",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Muse Ember (Xhigh). Muse Code Power Usage ($50/month). Standard multiplier 11.1× uses Spark 1.3's derived Power value. Meta's Muse Ember documentation says requests over 200K input tokens use a Muse Code plan's usage faster, matching Ember's long-context API price tier, so Standard-mode plan usage is inferred to be metered at API-price weight; Spark 1.3's measured Standard multiplier therefore transfers by inference. No direct measurement exists for this model. AA's task cost uses Ember's published rates; requests over 200K input tokens bill at 3× and draw plan usage faster. Ember runs only in Standard mode, including in Muse Code, so it has no Contributor row. No Bug Hunt runs; tasks only.",
@@ -2627,7 +2907,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 34.1654659114838,
     "aaEngineeringExact": 40.9748411255411,
     "aaTaskCostExact": 0.1162277983030469,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 61.999999999999986,
+      "science": 28.059523809523796,
+      "reasoning": 23.60000000000001,
+      "coding": 28.91674242424245,
+      "knowledgeWork": 51.36950000000001
+    },
+    "engineeringVolume": 37.8
   },
   {
     "id": "terra-low",
@@ -2668,7 +2956,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 29.4169280792131,
     "aaEngineeringExact": 35.2157104437229,
     "aaTaskCostExact": 0.07133756205169729,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 58.249999999999986,
+      "science": 29.059523809523803,
+      "reasoning": 24.9,
+      "coding": 19.818371212121253,
+      "knowledgeWork": 26.507000000000005
+    },
+    "engineeringVolume": 32.3
   },
   {
     "id": "terra-medium",
@@ -2709,7 +3005,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 38.1147026172924,
     "aaEngineeringExact": 42.5741491883117,
     "aaTaskCostExact": 0.16880458238389412,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 60.08333333333333,
+      "science": 40.63095238095239,
+      "reasoning": 31.29999999999999,
+      "coding": 33.17705808080805,
+      "knowledgeWork": 34.57599999999999
+    },
+    "engineeringVolume": 41.1
   },
   {
     "id": "terra-high",
@@ -2755,7 +3059,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 42.5354609722664,
     "aaEngineeringExact": 46.5004481060606,
     "aaTaskCostExact": 0.2592796466169722,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 60.583333333333314,
+      "science": 47.41666666666665,
+      "reasoning": 35.399999999999984,
+      "coding": 40.19359848484845,
+      "knowledgeWork": 38.220499999999994
+    },
+    "engineeringVolume": 45.5
   },
   {
     "id": "terra-xhigh",
@@ -2805,7 +3117,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 45.250051789066,
     "aaEngineeringExact": 49.4166886904762,
     "aaTaskCostExact": 0.40068900166662513,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 60.83333333333334,
+      "science": 51.20238095238095,
+      "reasoning": 42.3,
+      "coding": 41.66208333333334,
+      "knowledgeWork": 41.446
+    },
+    "engineeringVolume": 48.7
   },
   {
     "id": "terra-max",
@@ -2894,7 +3214,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 51.3907865344692,
     "aaEngineeringExact": 54.7933615800866,
     "aaTaskCostExact": 0.961108031081634,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 61.999999999999986,
+      "science": 62.8095238095238,
+      "reasoning": 47.29999999999999,
+      "coding": 49.32037878787879,
+      "knowledgeWork": 45.156
+    },
+    "engineeringVolume": 54.3
   },
   {
     "id": "antigravity-carbon-high",
@@ -2995,7 +3323,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 60.1267489305361,
     "aaEngineeringExact": 65.3861571428572,
     "aaTaskCostExact": 7.755545745286556,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 72.83333333333333,
+      "science": 66.88095238095241,
+      "reasoning": 69.1,
+      "coding": 53.36111111111115,
+      "knowledgeWork": 55.572
+    },
+    "engineeringVolume": 64.9
   },
   {
     "id": "antigravity-carbon-low",
@@ -3086,7 +3422,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 54.1701063997873,
     "aaEngineeringExact": 60.1772913419913,
     "aaTaskCostExact": 7.186577262951972,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 67.41666666666669,
+      "science": 63.45238095238094,
+      "reasoning": 61.89999999999999,
+      "coding": 45.87010101010099,
+      "knowledgeWork": 53.342000000000006
+    },
+    "engineeringVolume": 59.7
   },
   {
     "id": "antigravity-carbon-medium",
@@ -3184,7 +3528,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 58.3597925032889,
     "aaEngineeringExact": 63.9654316017316,
     "aaTaskCostExact": 6.585776867225546,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 71.75,
+      "science": 65.6904761904762,
+      "reasoning": 67.4,
+      "coding": 50.5342424242424,
+      "knowledgeWork": 54.948
+    },
+    "engineeringVolume": 63.5
   },
   {
     "id": "antigravity-neon-low",
@@ -3196,7 +3548,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 44,
     "multiplier": 26.1,
     "benchmarkCost": 0.88,
-    "tasks20": 594.0,
+    "tasks20": 594,
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-neon-low",
     "sourceDate": "2026-11-29",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Gemini 4 Neon (Low), released 18 November 2026. Measured quota rate: a 19 November Google AI Ultra 5x per-call measurement by subvalue.app (Antigravity CLI 1.5.12, 109 calls, /quota read before and after each) found Neon, Gemini 4 Hydrogen and Gemini 3.8 Flash drawing one shared Gemini pool at exactly their API price, $600/week and $150 per five-hour window; Argon and Carbon draw the same pool at 3×. Its 21 Neon calls, including nine solved High coding tasks and cached-read probes, each price the pool at $599–$601/week at $3 / $15 / $0.15; cached reads bill at the cached rate. $600 × (30.4375 / 7) / $99.99 = 26.09×, rounded to 26.1×, replacing the earlier transfer of Argon's 8.7×. This is one account on one day, measured hours after an upgrade from Pro reset its limits; XHigh was not run, and Medium and XHigh are assumed to share the rate measured at Low and High. A 19 November Ultra 5x report of about 15% of weekly quota for a 150-call Neon Extra session with about 17.5M uncached input tokens is roughly consistent with it. Five-hour windows are excluded. No verified fractional cap supports a Fable-style allocation uplift. Neon's $3 / $15 / $0.15 API price is its standard rate, with no launch discount, so taskPriceFactor is 1. Bug Hunt uses the 1 December Antigravity CLI 1.5.20 low rerun, a mean of three on a Google AI Ultra subscription sign-in and Linux cloud machines, with 28, 31 and 30 planted fixes; it supersedes the 25 November 1.5.16 and 19 November 1.5.11 rows. Its list estimate prices the CLI's own per-step token counts, sub-agents included, at $3 / $15 / $0.15; those counts read 10–38% below Google's per-call usage on Argon, so it may read low. Judged by Grok 4.7. Tiers: Ultra 5x ($99.99) is the measured anchor. Paid Pro ($19.99) folded its separate Argon bucket into the shared Gemini pool on 23 November, giving about $120/week; a 27 November Neon High A/B agrees, so Pro is about 26.1× as well. Ultra 20x ($199.99) is unmeasured and interpolated at 4× Ultra 5x from Google's 5×/20× labels, the same 1:5:20 ratio Pro and Ultra 5x already follow: $2,400/week, or 52.2× at 1× rates and 17.4× at 3×. Free and Plus get Hydrogen only. Custom and plugin agents draw quota at 4× by design; these estimates assume the default agent.",
@@ -3252,7 +3604,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 44.0831506204565,
     "aaEngineeringExact": 51.9587830627706,
     "aaTaskCostExact": 0.8818959310856311,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 72.5,
+      "science": 44.571428571428555,
+      "reasoning": 54.199999999999996,
+      "coding": 29.888648989898954,
+      "knowledgeWork": 39.808
+    },
+    "engineeringVolume": 49.7
   },
   {
     "id": "antigravity-neon-medium",
@@ -3264,7 +3624,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 55,
     "multiplier": 26.1,
     "benchmarkCost": 1.9,
-    "tasks20": 274.0,
+    "tasks20": 274,
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
     "sourceDate": "2026-11-29",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Gemini 4 Neon (Medium), released 18 November 2026. Measured quota rate: a 19 November Google AI Ultra 5x per-call measurement by subvalue.app (Antigravity CLI 1.5.12, 109 calls, /quota read before and after each) found Neon, Gemini 4 Hydrogen and Gemini 3.8 Flash drawing one shared Gemini pool at exactly their API price, $600/week and $150 per five-hour window; Argon and Carbon draw the same pool at 3×. Its 21 Neon calls, including nine solved High coding tasks and cached-read probes, each price the pool at $599–$601/week at $3 / $15 / $0.15; cached reads bill at the cached rate. $600 × (30.4375 / 7) / $99.99 = 26.09×, rounded to 26.1×, replacing the earlier transfer of Argon's 8.7×. This is one account on one day, measured hours after an upgrade from Pro reset its limits; XHigh was not run, and Medium and XHigh are assumed to share the rate measured at Low and High. A 19 November Ultra 5x report of about 15% of weekly quota for a 150-call Neon Extra session with about 17.5M uncached input tokens is roughly consistent with it. Five-hour windows are excluded. No verified fractional cap supports a Fable-style allocation uplift. Neon's $3 / $15 / $0.15 API price is its standard rate, with no launch discount, so taskPriceFactor is 1. Bug Hunt uses the 1 December Antigravity CLI 1.5.20 medium rerun, a mean of three on a Google AI Ultra subscription sign-in and Linux cloud machines, with 43, 48 and 41 planted fixes; it supersedes the 25 November 1.5.16 and 19 November 1.5.11 rows. Its list estimate prices the CLI's own per-step token counts, sub-agents included, at $3 / $15 / $0.15; those counts read 10–38% below Google's per-call usage on Argon, so it may read low. Judged by Grok 4.7. Tiers: Ultra 5x ($99.99) is the measured anchor. Paid Pro ($19.99) folded its separate Argon bucket into the shared Gemini pool on 23 November, giving about $120/week; a 27 November Neon High A/B agrees, so Pro is about 26.1× as well. Ultra 20x ($199.99) is unmeasured and interpolated at 4× Ultra 5x from Google's 5×/20× labels, the same 1:5:20 ratio Pro and Ultra 5x already follow: $2,400/week, or 52.2× at 1× rates and 17.4× at 3×. Free and Plus get Hydrogen only. Custom and plugin agents draw quota at 4× by design; these estimates assume the default agent.",
@@ -3336,7 +3696,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 54.91279955124,
     "aaEngineeringExact": 60.9525416125541,
     "aaTaskCostExact": 1.9045555241044152,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 73.58333333333331,
+      "science": 58.130952380952394,
+      "reasoning": 63.6,
+      "coding": 45.988674242424196,
+      "knowledgeWork": 50.887000000000015
+    },
+    "engineeringVolume": 60.1
   },
   {
     "id": "antigravity-neon-high",
@@ -3348,7 +3716,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 60,
     "multiplier": 26.1,
     "benchmarkCost": 3.74,
-    "tasks20": 140.0,
+    "tasks20": 140,
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-neon-high",
     "sourceDate": "2026-11-29",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Gemini 4 Neon (High, its API default), released 18 November 2026. Measured quota rate: a 19 November Google AI Ultra 5x per-call measurement by subvalue.app (Antigravity CLI 1.5.12, 109 calls, /quota read before and after each) found Neon, Gemini 4 Hydrogen and Gemini 3.8 Flash drawing one shared Gemini pool at exactly their API price, $600/week and $150 per five-hour window; Argon and Carbon draw the same pool at 3×. Its 21 Neon calls, including nine solved High coding tasks and cached-read probes, each price the pool at $599–$601/week at $3 / $15 / $0.15; cached reads bill at the cached rate. $600 × (30.4375 / 7) / $99.99 = 26.09×, rounded to 26.1×, replacing the earlier transfer of Argon's 8.7×. This is one account on one day, measured hours after an upgrade from Pro reset its limits; XHigh was not run, and Medium and XHigh are assumed to share the rate measured at Low and High. A 19 November Ultra 5x report of about 15% of weekly quota for a 150-call Neon Extra session with about 17.5M uncached input tokens is roughly consistent with it. Five-hour windows are excluded. No verified fractional cap supports a Fable-style allocation uplift. Neon's $3 / $15 / $0.15 API price is its standard rate, with no launch discount, so taskPriceFactor is 1. Bug Hunt uses the 2 December Antigravity CLI 1.5.20 high rerun, a mean of five on a Google AI Ultra subscription sign-in and Linux cloud machines, with 57, 62, 59, 53 and 57 planted fixes; it supersedes the 25 November 1.5.16 and 19 November 1.5.11 rows. Its list estimate prices the CLI's own per-step token counts, sub-agents included, at $3 / $15 / $0.15; those counts read 10–38% below Google's per-call usage on Argon, so it may read low. Judged by Grok 4.7. Tiers: Ultra 5x ($99.99) is the measured anchor. Paid Pro ($19.99) folded its separate Argon bucket into the shared Gemini pool on 23 November, giving about $120/week; a 27 November Neon High A/B agrees, so Pro is about 26.1× as well. Ultra 20x ($199.99) is unmeasured and interpolated at 4× Ultra 5x from Google's 5×/20× labels, the same 1:5:20 ratio Pro and Ultra 5x already follow: $2,400/week, or 52.2× at 1× rates and 17.4× at 3×. Free and Plus get Hydrogen only. Custom and plugin agents draw quota at 4× by design; these estimates assume the default agent.",
@@ -3436,7 +3804,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 59.8209643895434,
     "aaEngineeringExact": 65.0601012987013,
     "aaTaskCostExact": 3.7427499092845027,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 74.66666666666666,
+      "science": 62.35714285714286,
+      "reasoning": 68.39999999999999,
+      "coding": 53.45681818181815,
+      "knowledgeWork": 56.601
+    },
+    "engineeringVolume": 64.6
   },
   {
     "id": "antigravity-neon-xhigh",
@@ -3448,7 +3824,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 62,
     "multiplier": 26.1,
     "benchmarkCost": 6.44,
-    "tasks20": 82.0,
+    "tasks20": 82,
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-neon",
     "sourceDate": "2026-11-29",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Gemini 4 Neon (XHigh, shown as Extra in Antigravity), released 18 November 2026. Measured quota rate: a 19 November Google AI Ultra 5x per-call measurement by subvalue.app (Antigravity CLI 1.5.12, 109 calls, /quota read before and after each) found Neon, Gemini 4 Hydrogen and Gemini 3.8 Flash drawing one shared Gemini pool at exactly their API price, $600/week and $150 per five-hour window; Argon and Carbon draw the same pool at 3×. Its 21 Neon calls, including nine solved High coding tasks and cached-read probes, each price the pool at $599–$601/week at $3 / $15 / $0.15; cached reads bill at the cached rate. $600 × (30.4375 / 7) / $99.99 = 26.09×, rounded to 26.1×, replacing the earlier transfer of Argon's 8.7×. This is one account on one day, measured hours after an upgrade from Pro reset its limits; XHigh was not run, and Medium and XHigh are assumed to share the rate measured at Low and High. A 19 November Ultra 5x report of about 15% of weekly quota for a 150-call Neon Extra session with about 17.5M uncached input tokens is roughly consistent with it. Five-hour windows are excluded. No verified fractional cap supports a Fable-style allocation uplift. Neon's $3 / $15 / $0.15 API price is its standard rate, with no launch discount, so taskPriceFactor is 1. Bug Hunt uses the 2 December Antigravity CLI 1.5.20 xhigh rerun, a mean of five on a Google AI Ultra subscription sign-in and Linux cloud machines, with 61, 63, 60, 59 and 59 planted fixes; it supersedes the 25 November 1.5.16 and 19 November 1.5.11 rows. Three of its six legs were paused and continued to stay inside the five-hour window. Its list estimate prices the CLI's own per-step token counts, sub-agents included, at $3 / $15 / $0.15; those counts read 10–38% below Google's per-call usage on Argon, so it may read low. Judged by Grok 4.7. Tiers: Ultra 5x ($99.99) is the measured anchor. Paid Pro ($19.99) folded its separate Argon bucket into the shared Gemini pool on 23 November, giving about $120/week; a 27 November Neon High A/B agrees, so Pro is about 26.1× as well. Ultra 20x ($199.99) is unmeasured and interpolated at 4× Ultra 5x from Google's 5×/20× labels, the same 1:5:20 ratio Pro and Ultra 5x already follow: $2,400/week, or 52.2× at 1× rates and 17.4× at 3×. Free and Plus get Hydrogen only. Custom and plugin agents draw quota at 4× by design; these estimates assume the default agent.",
@@ -3539,7 +3915,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 61.5497642907825,
     "aaEngineeringExact": 66.9525284090909,
     "aaTaskCostExact": 6.444838101104699,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 74.74999999999999,
+      "science": 65.25,
+      "reasoning": 71.3,
+      "coding": 54.78102272727269,
+      "knowledgeWork": 60.002500000000005
+    },
+    "engineeringVolume": 66.5
   },
   {
     "id": "antigravity-hydrogen-low",
@@ -3551,7 +3935,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 27,
     "multiplier": 26.1,
     "benchmarkCost": 0.37,
-    "tasks20": 1410.0,
+    "tasks20": 1410,
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-hydrogen-low",
     "sourceDate": "2026-11-29",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Gemini 4 Hydrogen (Low), released 12 November 2026. Measured quota rate: the 19 November subvalue.app Ultra 5x per-call measurement found Hydrogen drawing the shared Gemini pool at exactly its API price, like Neon, and a 13 November single-turn measurement found Hydrogen at 1.00×. $600 × (30.4375 / 7) / $99.99 = 26.09×, rounded to 26.1×; Hydrogen's own calls in that measurement are fewer than Neon's, and its rate is assumed equal across efforts. Hydrogen's $1.50 / $7.50 / $0.075 API price is its standard rate, with no launch discount, so taskPriceFactor is 1. Hydrogen is the only Gemini 4 model on Free and Google AI Plus, and the default there. Plus ($4.99) shares Free's unpublished \"meaningful quota\"; no measurement exists, so Plus is interpolated linearly by price from Pro's $120/week, about $30/week or 26.1×. Tiers: Ultra 5x ($99.99) is the measured anchor. Paid Pro ($19.99) folded its separate Argon bucket into the shared Gemini pool on 23 November, giving about $120/week; a 27 November Neon High A/B agrees, so Pro is about 26.1× as well. Ultra 20x ($199.99) is unmeasured and interpolated at 4× Ultra 5x from Google's 5×/20× labels, the same 1:5:20 ratio Pro and Ultra 5x already follow: $2,400/week, or 52.2× at 1× rates and 17.4× at 3×. Free and Plus get Hydrogen only. Custom and plugin agents draw quota at 4× by design; these estimates assume the default agent. Bug Hunt uses the Antigravity CLI 1.5.8 low mean of three on a Google subscription sign-in, with 14, 8 and 9 planted fixes. Its list estimate prices the CLI's own token counts at $1.50 / $7.50 / $0.075; those counts read 10–38% below Google's per-call usage on Argon, so it likely reads low. Judged by Codex gpt-6.1-sol, not Grok 4.7 like Neon and Carbon Medium/High.",
@@ -3588,7 +3972,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 26.8936694361562,
     "aaEngineeringExact": 36.2923103896104,
     "aaTaskCostExact": 0.36737118527242985,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 67.5833333333333,
+      "science": 25.19047619047619,
+      "reasoning": 32.2,
+      "coding": 7.925934343434337,
+      "knowledgeWork": 22.335499999999996
+    },
+    "engineeringVolume": 29.4
   },
   {
     "id": "antigravity-hydrogen-medium",
@@ -3600,7 +3992,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 41,
     "multiplier": 26.1,
     "benchmarkCost": 0.8,
-    "tasks20": 652.0,
+    "tasks20": 652,
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-hydrogen-medium",
     "sourceDate": "2026-11-29",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Gemini 4 Hydrogen (Medium), released 12 November 2026. Measured quota rate: the 19 November subvalue.app Ultra 5x per-call measurement found Hydrogen drawing the shared Gemini pool at exactly its API price, like Neon, and a 13 November single-turn measurement found Hydrogen at 1.00×. $600 × (30.4375 / 7) / $99.99 = 26.09×, rounded to 26.1×; Hydrogen's own calls in that measurement are fewer than Neon's, and its rate is assumed equal across efforts. Hydrogen's $1.50 / $7.50 / $0.075 API price is its standard rate, with no launch discount, so taskPriceFactor is 1. Hydrogen is the only Gemini 4 model on Free and Google AI Plus, and the default there. Plus ($4.99) shares Free's unpublished \"meaningful quota\"; no measurement exists, so Plus is interpolated linearly by price from Pro's $120/week, about $30/week or 26.1×. Tiers: Ultra 5x ($99.99) is the measured anchor. Paid Pro ($19.99) folded its separate Argon bucket into the shared Gemini pool on 23 November, giving about $120/week; a 27 November Neon High A/B agrees, so Pro is about 26.1× as well. Ultra 20x ($199.99) is unmeasured and interpolated at 4× Ultra 5x from Google's 5×/20× labels, the same 1:5:20 ratio Pro and Ultra 5x already follow: $2,400/week, or 52.2× at 1× rates and 17.4× at 3×. Free and Plus get Hydrogen only. Custom and plugin agents draw quota at 4× by design; these estimates assume the default agent. Bug Hunt uses the Antigravity CLI 1.5.8 medium mean of three on a Google subscription sign-in, with 28, 26 and 20 planted fixes. Its list estimate prices the CLI's own token counts at $1.50 / $7.50 / $0.075; those counts read 10–38% below Google's per-call usage on Argon, so it likely reads low. Judged by Codex gpt-6.1-sol, not Grok 4.7 like Neon and Carbon Medium/High.",
@@ -3655,7 +4047,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 41.1319465982478,
     "aaEngineeringExact": 48.9925170995671,
     "aaTaskCostExact": 0.7979866055252406,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 71.25,
+      "science": 38.1190476190476,
+      "reasoning": 47.699999999999996,
+      "coding": 29.90338383838384,
+      "knowledgeWork": 39.788000000000004
+    },
+    "engineeringVolume": 46.7
   },
   {
     "id": "antigravity-hydrogen-high",
@@ -3667,7 +4067,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 51,
     "multiplier": 26.1,
     "benchmarkCost": 1.87,
-    "tasks20": 280.0,
+    "tasks20": 280,
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-hydrogen-high",
     "sourceDate": "2026-11-29",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Gemini 4 Hydrogen (High), released 12 November 2026. Measured quota rate: the 19 November subvalue.app Ultra 5x per-call measurement found Hydrogen drawing the shared Gemini pool at exactly its API price, like Neon, and a 13 November single-turn measurement found Hydrogen at 1.00×. $600 × (30.4375 / 7) / $99.99 = 26.09×, rounded to 26.1×; Hydrogen's own calls in that measurement are fewer than Neon's, and its rate is assumed equal across efforts. Hydrogen's $1.50 / $7.50 / $0.075 API price is its standard rate, with no launch discount, so taskPriceFactor is 1. Hydrogen is the only Gemini 4 model on Free and Google AI Plus, and the default there. Plus ($4.99) shares Free's unpublished \"meaningful quota\"; no measurement exists, so Plus is interpolated linearly by price from Pro's $120/week, about $30/week or 26.1×. Tiers: Ultra 5x ($99.99) is the measured anchor. Paid Pro ($19.99) folded its separate Argon bucket into the shared Gemini pool on 23 November, giving about $120/week; a 27 November Neon High A/B agrees, so Pro is about 26.1× as well. Ultra 20x ($199.99) is unmeasured and interpolated at 4× Ultra 5x from Google's 5×/20× labels, the same 1:5:20 ratio Pro and Ultra 5x already follow: $2,400/week, or 52.2× at 1× rates and 17.4× at 3×. Free and Plus get Hydrogen only. Custom and plugin agents draw quota at 4× by design; these estimates assume the default agent. Bug Hunt uses the Antigravity CLI 1.5.8 high mean of three on a Google subscription sign-in, with 27, 30 and 28 planted fixes. Its list estimate prices the CLI's own token counts at $1.50 / $7.50 / $0.075; those counts read 10–38% below Google's per-call usage on Argon, so it likely reads low. Judged by Codex gpt-6.1-sol, not Grok 4.7 like Neon and Carbon Medium/High.",
@@ -3723,7 +4123,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 50.9891028971506,
     "aaEngineeringExact": 57.102216991342,
     "aaTaskCostExact": 1.8733140062520008,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 71.41666666666667,
+      "science": 51.46428571428569,
+      "reasoning": 54.9,
+      "coding": 46.1940656565657,
+      "knowledgeWork": 49.83500000000001
+    },
+    "engineeringVolume": 56.3
   },
   {
     "id": "antigravity-hydrogen-xhigh",
@@ -3735,7 +4143,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 54,
     "multiplier": 26.1,
     "benchmarkCost": 3.16,
-    "tasks20": 166.0,
+    "tasks20": 166,
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
     "sourceDate": "2026-11-29",
     "sourceNote": "AA v5.0.2 and Engineering Index checked 29 November 2026 for Gemini 4 Hydrogen (XHigh), released 12 November 2026. Measured quota rate: the 19 November subvalue.app Ultra 5x per-call measurement found Hydrogen drawing the shared Gemini pool at exactly its API price, like Neon, and a 13 November single-turn measurement found Hydrogen at 1.00×. $600 × (30.4375 / 7) / $99.99 = 26.09×, rounded to 26.1×; Hydrogen's own calls in that measurement are fewer than Neon's, and its rate is assumed equal across efforts. Hydrogen's $1.50 / $7.50 / $0.075 API price is its standard rate, with no launch discount, so taskPriceFactor is 1. Hydrogen is the only Gemini 4 model on Free and Google AI Plus, and the default there. Plus ($4.99) shares Free's unpublished \"meaningful quota\"; no measurement exists, so Plus is interpolated linearly by price from Pro's $120/week, about $30/week or 26.1×. Tiers: Ultra 5x ($99.99) is the measured anchor. Paid Pro ($19.99) folded its separate Argon bucket into the shared Gemini pool on 23 November, giving about $120/week; a 27 November Neon High A/B agrees, so Pro is about 26.1× as well. Ultra 20x ($199.99) is unmeasured and interpolated at 4× Ultra 5x from Google's 5×/20× labels, the same 1:5:20 ratio Pro and Ultra 5x already follow: $2,400/week, or 52.2× at 1× rates and 17.4× at 3×. Free and Plus get Hydrogen only. Custom and plugin agents draw quota at 4× by design; these estimates assume the default agent. Bug Hunt uses the Antigravity CLI 1.5.8 xhigh mean of three on a Google subscription sign-in, with 43, 27 and 28 planted fixes. Run 1 ran on Google AI Pro and runs 2 and 3 on Ultra; the board cannot separate plan from run-to-run variance. Its list estimate prices the CLI's own token counts at $1.50 / $7.50 / $0.075; those counts read 10–38% below Google's per-call usage on Argon, so it likely reads low. Judged by Codex gpt-6.1-sol, not Grok 4.7 like Neon and Carbon Medium/High.",
@@ -3803,7 +4211,15 @@ td.tasks-cell{white-space:nowrap}
     "aaIntelligenceExact": 54.0707438832693,
     "aaEngineeringExact": 60.2164332251082,
     "aaTaskCostExact": 3.1601590757006157,
-    "taskPriceFactor": 1
+    "taskPriceFactor": 1,
+    "aaEngineeringSubScores": {
+      "knowledge": 72.83333333333333,
+      "science": 57.76190476190473,
+      "reasoning": 58.79999999999999,
+      "coding": 47.00484848484845,
+      "knowledgeWork": 53.35549999999999
+    },
+    "engineeringVolume": 59.5
   },
   {
     "id": "sol-6-2-low",
@@ -3815,7 +4231,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 41,
     "multiplier": 22.4,
     "benchmarkCost": 0.18,
-    "tasks20": 2488.0,
+    "tasks20": 2488,
     "engineering": 44,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 40.552508943285,
@@ -3886,7 +4302,15 @@ td.tasks-cell{white-space:nowrap}
         "102": 3,
         "105": 1
       }
-    }
+    },
+    "aaEngineeringSubScores": {
+      "knowledge": 57.75,
+      "science": 47.57142857142854,
+      "reasoning": 34.499999999999986,
+      "coding": 34.62351010101009,
+      "knowledgeWork": 36.497499999999995
+    },
+    "engineeringVolume": 43.3
   },
   {
     "id": "sol-6-2-medium",
@@ -3898,7 +4322,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 52,
     "multiplier": 22.4,
     "benchmarkCost": 0.41,
-    "tasks20": 1092.0,
+    "tasks20": 1092,
     "engineering": 56,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 52.4252053351351,
@@ -3973,7 +4397,15 @@ td.tasks-cell{white-space:nowrap}
         "102": 3,
         "105": 3
       }
-    }
+    },
+    "aaEngineeringSubScores": {
+      "knowledge": 62.75,
+      "science": 62.238095238095234,
+      "reasoning": 50.69999999999999,
+      "coding": 47.46691919191914,
+      "knowledgeWork": 49.9125
+    },
+    "engineeringVolume": 55.6
   },
   {
     "id": "sol-6-2-high",
@@ -3985,7 +4417,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 55,
     "multiplier": 22.4,
     "benchmarkCost": 0.56,
-    "tasks20": 800.0,
+    "tasks20": 800,
     "engineering": 59,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 54.8393607736891,
@@ -4068,7 +4500,15 @@ td.tasks-cell{white-space:nowrap}
         "102": 3,
         "105": 3
       }
-    }
+    },
+    "aaEngineeringSubScores": {
+      "knowledge": 63.083333333333314,
+      "science": 64.55952380952378,
+      "reasoning": 58.29999999999999,
+      "coding": 49.15285353535354,
+      "knowledgeWork": 51.98550000000001
+    },
+    "engineeringVolume": 58.4
   },
   {
     "id": "sol-6-2-xhigh",
@@ -4080,7 +4520,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 56,
     "multiplier": 22.4,
     "benchmarkCost": 0.65,
-    "tasks20": 690.0,
+    "tasks20": 690,
     "engineering": 60,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 55.6340966236337,
@@ -4159,7 +4599,15 @@ td.tasks-cell{white-space:nowrap}
         "102": 3,
         "105": 3
       }
-    }
+    },
+    "aaEngineeringSubScores": {
+      "knowledge": 63.83333333333333,
+      "science": 64.58333333333333,
+      "reasoning": 61.800000000000004,
+      "coding": 48.90142676767675,
+      "knowledgeWork": 53.868500000000004
+    },
+    "engineeringVolume": 59.5
   },
   {
     "id": "sol-6-2-max",
@@ -4171,7 +4619,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 57,
     "multiplier": 22.4,
     "benchmarkCost": 1.01,
-    "tasks20": 444.0,
+    "tasks20": 444,
     "engineering": 61,
     "aaIndexVersion": "5.0.2",
     "aaIntelligenceExact": 57.2576209885477,
@@ -4185,7 +4633,7 @@ td.tasks-cell{white-space:nowrap}
       "id": "GPT-6.2 Sol (max effort) - mean of 3",
       "fixed": 54.7,
       "extras": 56,
-      "cost_usd": 7.0,
+      "cost_usd": 7,
       "cost_kind": "list",
       "n_runs": 3,
       "date": "2026-11-18",
@@ -4253,7 +4701,15 @@ td.tasks-cell{white-space:nowrap}
         "102": 3,
         "105": 3
       }
-    }
+    },
+    "aaEngineeringSubScores": {
+      "knowledge": 63.916666666666664,
+      "science": 65.0595238095238,
+      "reasoning": 64,
+      "coding": 52.2403914141414,
+      "knowledgeWork": 55.61300000000001
+    },
+    "engineeringVolume": 61
   },
   {
     "id": "astra-6-2-low",
@@ -4340,7 +4796,15 @@ td.tasks-cell{white-space:nowrap}
         "102": 3,
         "105": 3
       }
-    }
+    },
+    "aaEngineeringSubScores": {
+      "knowledge": 65,
+      "science": 55.976190476190446,
+      "reasoning": 47.699999999999996,
+      "coding": 41.836515151515144,
+      "knowledgeWork": 26.900999999999982
+    },
+    "engineeringVolume": 48.6
   },
   {
     "id": "astra-6-2-medium",
@@ -4431,7 +4895,15 @@ td.tasks-cell{white-space:nowrap}
         "102": 3,
         "105": 3
       }
-    }
+    },
+    "aaEngineeringSubScores": {
+      "knowledge": 65.91666666666666,
+      "science": 71.13095238095241,
+      "reasoning": 56,
+      "coding": 52.82535353535356,
+      "knowledgeWork": 45.469
+    },
+    "engineeringVolume": 59.3
   },
   {
     "id": "astra-6-2-high",
@@ -4536,7 +5008,15 @@ td.tasks-cell{white-space:nowrap}
         "102": 5,
         "105": 3
       }
-    }
+    },
+    "aaEngineeringSubScores": {
+      "knowledge": 65.5,
+      "science": 73.36904761904759,
+      "reasoning": 65.89999999999999,
+      "coding": 54.62657828282825,
+      "knowledgeWork": 53.495500000000014
+    },
+    "engineeringVolume": 63.3
   },
   {
     "id": "astra-6-2-xhigh",
@@ -4638,7 +5118,15 @@ td.tasks-cell{white-space:nowrap}
         "102": 5,
         "105": 4
       }
-    }
+    },
+    "aaEngineeringSubScores": {
+      "knowledge": 66.83333333333331,
+      "science": 74.53571428571429,
+      "reasoning": 67.30000000000001,
+      "coding": 57.55647727272729,
+      "knowledgeWork": 54.673500000000004
+    },
+    "engineeringVolume": 64.9
   },
   {
     "id": "astra-6-2-max",
@@ -4743,7 +5231,15 @@ td.tasks-cell{white-space:nowrap}
         "102": 3,
         "105": 3
       }
-    }
+    },
+    "aaEngineeringSubScores": {
+      "knowledge": 68.08333333333331,
+      "science": 74.79761904761905,
+      "reasoning": 72.19999999999999,
+      "coding": 55.01332070707075,
+      "knowledgeWork": 57.18400000000001
+    },
+    "engineeringVolume": 66.2
   },
   {
     "id": "kiro-ergo",
@@ -4755,7 +5251,7 @@ td.tasks-cell{white-space:nowrap}
     "intelligence": 38,
     "multiplier": 0.63,
     "benchmarkCost": 1.67,
-    "tasks20": 8.0,
+    "tasks20": 8,
     "bugHunt": {
       "id": "Ergo 1.0 - mean of 3",
       "fixed": 41,
@@ -4830,7 +5326,15 @@ td.tasks-cell{white-space:nowrap}
     "taskPriceFactor": 1,
     "aaSource": "https://artificialanalysis.ai/models/amazon-ergo",
     "sourceDate": "2026-12-05",
-    "sourceNote": "AA v5.0.2 and Engineering Index checked 5 December 2026 for Amazon Ergo, released 1 December with no effort setting. Ergo is a preview model on Kiro's paid plans at a posted 1.2× credit multiplier (https://kiro.dev/blog/ergo/ ). Kiro plans (Pro $20 / 1,000 credits, Pro+ $40 / 2,000, Pro Max $100 / 5,000, Power $200 / 10,000) all buy credits at $0.02, so every tier carries the same multiplier; add-on credits at $0.04 are excluded. Kiro bills per request with no published token conversion. Per-token credit rates come from one Pro+ user's balance-diff measurements on 20 October 2026 (kirodotdev/Kiro issue 12082, https://github.com/kirodotdev/Kiro/issues/12082 ), unconfirmed by Kiro; any flat per-request charge cancels out of that method and is not counted. Ergo itself is unmeasured. In those measurements cache reads cost 2.655 credits per million per 1× of posted multiplier on all five models measured after Opus 4.6, and fresh input 9.82 on both 5.5-generation models; output is 297 per 1× on four of those five (Sonnet 5.5 measured 358). Ergo is therefore estimated at 1.2× those rates: 11.784 credits per million input, 3.186 per million cache reads and 356.4 per million output. Applied to AA's Ergo token mix at Bedrock list prices ($1 / $3, cache reads $0.03, cache writes $1.25), $1,417 of API-priced work costs 112,813 credits, or $2,256: 0.63× per subscription dollar, so Bedrock is cheaper than Kiro for Ergo. Sonnet 5.5's output rate would give 0.57×. Bug Hunt ran Ergo through OpenCode 2.4.4 on OpenRouter pinned to Bedrock, the best of four harnesses tested; Kiro was not tested, so its evidence transfers by assumption."
+    "sourceNote": "AA v5.0.2 and Engineering Index checked 5 December 2026 for Amazon Ergo, released 1 December with no effort setting. Ergo is a preview model on Kiro's paid plans at a posted 1.2× credit multiplier (https://kiro.dev/blog/ergo/ ). Kiro plans (Pro $20 / 1,000 credits, Pro+ $40 / 2,000, Pro Max $100 / 5,000, Power $200 / 10,000) all buy credits at $0.02, so every tier carries the same multiplier; add-on credits at $0.04 are excluded. Kiro bills per request with no published token conversion. Per-token credit rates come from one Pro+ user's balance-diff measurements on 20 October 2026 (kirodotdev/Kiro issue 12082, https://github.com/kirodotdev/Kiro/issues/12082 ), unconfirmed by Kiro; any flat per-request charge cancels out of that method and is not counted. Ergo itself is unmeasured. In those measurements cache reads cost 2.655 credits per million per 1× of posted multiplier on all five models measured after Opus 4.6, and fresh input 9.82 on both 5.5-generation models; output is 297 per 1× on four of those five (Sonnet 5.5 measured 358). Ergo is therefore estimated at 1.2× those rates: 11.784 credits per million input, 3.186 per million cache reads and 356.4 per million output. Applied to AA's Ergo token mix at Bedrock list prices ($1 / $3, cache reads $0.03, cache writes $1.25), $1,417 of API-priced work costs 112,813 credits, or $2,256: 0.63× per subscription dollar, so Bedrock is cheaper than Kiro for Ergo. Sonnet 5.5's output rate would give 0.57×. Bug Hunt ran Ergo through OpenCode 2.4.4 on OpenRouter pinned to Bedrock, the best of four harnesses tested; Kiro was not tested, so its evidence transfers by assumption.",
+    "aaEngineeringSubScores": {
+      "knowledge": 61.999999999999986,
+      "science": 28.76190476190474,
+      "reasoning": 20.5,
+      "coding": 38.87118686868684,
+      "knowledgeWork": 56.66050000000001
+    },
+    "engineeringVolume": 39.2
   }
 ]
   </script>
@@ -4949,9 +5453,10 @@ td.tasks-cell{white-space:nowrap}
     const sharedShorts = new Set(models.filter(model => models.some(other => other.short === model.short && other.provider !== model.provider)).map(model => model.short));
     const pointLabel = model => model.short + ' · ' + model.reasoning + (sharedShorts.has(model.short) ? ' · ' + model.provider : '');
     const controls = Object.fromEntries(['search','floor','effort-min','effort-max','budget','penalty','include-extras','frontier-only','early-resets','metric','intelligence-basis'].map(id => [id,document.getElementById(id)]));
-    const intelligenceScore = (model,basis = controls['intelligence-basis'].value) => model[basis];
+    const intelligenceScore = (model,basis = controls['intelligence-basis'].value) => basis === 'engineering' ? (model.engineeringVolume ?? model.engineering) : model[basis];
     const basisLabel = () => controls['intelligence-basis'].value === 'engineering' ? 'Engineering Intelligence' : 'General Intelligence';
     const scoreName = () => controls['intelligence-basis'].value === 'engineering' ? 'Engineering' : 'General';
+    const formatScore = (value,basis = controls['intelligence-basis'].value) => value === null || value === undefined ? '—' : basis === 'engineering' ? new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(value) : String(value);
     const chart = document.getElementById('chart');
     const rows = document.getElementById('rows');
     let selected = null, pinned = false, expanded = null, tierQueries = [], planFilter = null, restoredByUnpin = 0, sortKey = 'tasks20', sortDirection = -1, budget = 'best', penaltyStrength = 0, eligible = [], frontier = [], shown = [], labelObstacles = [];
@@ -5000,8 +5505,8 @@ td.tasks-cell{white-space:nowrap}
     const bugFloors = () => [...new Set(models.map(bugScore).filter(score => score !== null))].sort((a,b) => a - b);
     const defaultBugFloor = -Infinity;
     const bugFloorSteps = () => {const floors = bugFloors(), low = Math.min(...floors), high = Math.max(...floors), step = 5 * Math.max(1,Math.ceil((high - low) / 100));return Array.from({length:Math.max(0,Math.floor(high / step) - Math.ceil(low / step) + 1)},(_,i) => (Math.ceil(low / step) + i) * step);};
-    const defaultIntelligenceFloor = () => controls['intelligence-basis'].value === 'engineering' ? 47 : 43;
-    const intelligenceFloors = () => [...new Set([defaultIntelligenceFloor(),...models.filter(model => model.tasks20 !== null && intelligenceScore(model) !== null).map(model => intelligenceScore(model))])].sort((a,b) => a - b);
+    const defaultIntelligenceFloor = () => controls['intelligence-basis'].value === 'engineering' ? 45 : 43;
+    const intelligenceFloors = () => {const basis = controls['intelligence-basis'].value;if(basis === 'intelligence') return [...new Set([defaultIntelligenceFloor(),...models.filter(model => model.tasks20 !== null && intelligenceScore(model) !== null).map(model => intelligenceScore(model))])].sort((a,b) => a - b);const values = models.filter(model => model.tasks20 !== null && intelligenceScore(model) !== null).map(model => intelligenceScore(model)), hi = Math.max(...values), steps = Array.from({length:Math.floor(hi / 5)},(_,i) => (i + 1) * 5);return [...new Set([defaultIntelligenceFloor(),...steps])].filter(value => value <= hi).sort((a,b) => a - b);};
     const bugAxis = () => controls.metric.value === 'bugs';
     const floorKey = () => controls.metric.value + ':' + controls['intelligence-basis'].value;
     // Each metric and basis remembers its floor, including thresholds between regenerated options.
@@ -5011,7 +5516,7 @@ td.tasks-cell{white-space:nowrap}
       const currentFloor = savedFloors[floorKey()] ?? String(bugMode ? defaultBugFloor : defaultIntelligenceFloor());
       const steps = [...new Set([...(bugMode ? bugFloorSteps() : intelligenceFloors()),...(Number.isFinite(Number(currentFloor)) && (bugMode || Number(currentFloor) !== 0) ? [Number(currentFloor)] : [])])].sort((a,b) => a - b);
       document.getElementById('floor-label').textContent = bugMode ? 'Minimum bug-fix rating' : 'Minimum ' + scoreName() + ' score';
-      controls.floor.innerHTML = (bugMode ? '<option value="-Infinity">Any rating</option>' : '<option value="0">Any score</option>') + steps.map(score => '<option value="' + score + '">≥' + number(score) + (!bugMode && score === defaultIntelligenceFloor() ? ' (default)' : '') + '</option>').join('');
+      controls.floor.innerHTML = (bugMode ? '<option value="-Infinity">Any rating</option>' : '<option value="0">Any score</option>') + steps.map(score => '<option value="' + score + '">≥' + (bugMode ? number(score) : formatScore(score)) + (!bugMode && score === defaultIntelligenceFloor() ? ' (default)' : '') + '</option>').join('');
       controls.floor.value = currentFloor;
     }
     const money = (value,minimumSignificantDigits = 2) => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumSignificantDigits,maximumSignificantDigits:2}).format(value);
@@ -5064,7 +5569,7 @@ td.tasks-cell{white-space:nowrap}
       const xTicks = bugMode ? Array.from({length:Math.floor(xMax / tickStep) - Math.ceil(xMin / tickStep) + 1},(_,i) => (Math.ceil(xMin / tickStep) + i) * tickStep).reverse().reduce((kept,tick) => !kept.length || x(kept.at(-1)) - x(tick) >= 64 * s ? [...kept,tick] : kept,[]).reverse() : Array.from({length:Math.floor(xMax / xStep) - Math.ceil(xMin / xStep) + 1},(_,i) => (Math.ceil(xMin / xStep) + i) * xStep);
       for(const tick of xTicks){const px = x(tick);svg += '<line class="chart-grid" y1="' + g.top + '" y2="' + g.bottom + '" x1="' + px + '" x2="' + px + '"/><text class="chart-axis" x="' + px + '" y="' + (g.bottom + 28 * s) + '" text-anchor="middle">' + number(tick) + '</text>';}
       const yTitle = bugMode ? 'Cost per ' + fixLabel() + ' · log scale, cheaper ↑' : 'Tasks per $1 of subscription' + (g.compact ? ' ↑' : '');
-      svg += '<text class="chart-axis" x="' + (g.left + g.right) / 2 + '" y="' + (g.bottom + 62 * s) + '" text-anchor="middle">' + (bugMode ? 'Difficulty-weighted bug-fix rating →' : scoreName() + ' score (Artificial Analysis) →') + '</text>';
+      svg += '<text class="chart-axis" x="' + (g.left + g.right) / 2 + '" y="' + (g.bottom + 62 * s) + '" text-anchor="middle">' + (bugMode ? 'Difficulty-weighted bug-fix rating →' : controls['intelligence-basis'].value === 'engineering' ? 'Engineering score (weighted volume, Artificial Analysis) →' : 'General score (Artificial Analysis) →') + '</text>';
       svg += g.compact ? '<text class="chart-axis" x="10" y="' + (g.top - (bugMode ? 110 : 64)) + '">' + (bugMode ? 'Cost per ' + fixLabel() + ' · cheaper ↑<tspan x="10" dy="1.2em">Log scale</tspan>' : yTitle) + '</text>' : '<text class="chart-axis" transform="translate(20 ' + (g.top + g.bottom) / 2 + ') rotate(-90)" text-anchor="middle">' + yTitle + '</text>';
       // The direction hint sits in the top margin, outside the plot, so it never covers points.
       if(!g.compact) svg += '<text class="chart-axis better-hint" x="' + g.right + '" y="' + (g.top + (g.compact ? -64 : -16)) + '" text-anchor="end">↗ Better' + (g.compact ? '' : ': ' + (bugMode ? 'higher rating · lower cost per fix' : 'higher score · more tasks per $1')) + '</text>';
@@ -5117,13 +5622,15 @@ td.tasks-cell{white-space:nowrap}
       const model = shown.find(item => item.id === selected), detail = document.getElementById('detail');
       if(!model){detail.innerHTML = '<div><div class="detail-kicker">Selected configuration</div><h3>No matching models</h3><p class="detail-explainer">Try a broader search or reset the filters.</p></div>';return;}
       const bug = bugAxis() ? model.bugHunt : null, optimal = frontier.includes(model);
+      const sub = model.aaEngineeringSubScores;
+      const engNote = sub ? ' Engineering weighted volume ' + formatScore(intelligenceScore(model,'engineering'),'engineering') + ' (AA linear ' + model.engineering + ': Knowledge ' + sub.knowledge.toFixed(1) + ', Science ' + sub.science.toFixed(1) + ', Reasoning ' + sub.reasoning.toFixed(1) + ', Agentic coding ' + sub.coding.toFixed(1) + ', Knowledge work ' + sub.knowledgeWork.toFixed(1) + ').' : '';
       const runNote = bug ? '<p class="detail-explainer run-note">Bug Hunt: ' + (hasBugCoverage(model) ? number(bug.fixed) + ' / 105 planted bugs fixed per run (' + reliableBugs(model).length + ' in every run)' : 'per-bug coverage unavailable, so no bug-fix rating') + ' · ' + number(bug.extras) + ' extra fixes per run' + (countExtras() ? ', counted in cost' : ', not counted') + ' · ' + (bug.n_runs === 1 ? '1 run — repeatability unverified' : bug.n_runs + ' runs') + ' · ' + bug.date + '. ' + (bug.cost_kind === 'floor' ? 'Lower-bound subscription cost estimate.' : bug.cost_kind === 'bill' ? 'Estimate derived from a verified source API bill.' : 'Estimate derived from source list-rate costs.') + '</p>' : '';
-      detail.innerHTML = '<div class="detail-head"><div class="detail-kicker">Selected configuration</div><h3>' + model.model + '</h3><p class="reason">' + model.reasoning + ' reasoning · ' + planText(model) + '</p><span class="status ' + (optimal ? '' : 'dominated') + '">' + (optimal ? '↗ Best tradeoff' : 'Better options shown') + '</span></div><div><div class="detail-value" style="color:' + colors[model.provider] + '">' + formatted(model) + '</div><p class="detail-unit">estimated ' + unit() + (bugAxis() ? '' : ' per $1 of subscription fee') + '</p></div><dl>' + (bug ? '<div><dt>Bug-fix rating</dt><dd>' + (bugScore(model) === null ? 'Unrated' : number(bugScore(model))) + '</dd></div><div><dt>Difficulty credit</dt><dd>' + number(bugCredit(model)) + '</dd></div><div><dt>Miss penalty</dt><dd>−' + number(bugPenalty(model)) + '</dd></div>' : '') + '<div><dt>AA General Intelligence</dt><dd>' + (model.intelligence ?? 'Not published') + '</dd></div><div><dt>AA Engineering Intelligence</dt><dd>' + (model.engineering ?? 'Not published') + '</dd></div><div><dt>Plan</dt><dd>' + planText(model) + '</dd></div><div><dt>Usage multiplier</dt><dd>' + number(effectiveMultiplier(model)) + '×</dd></div>' + (bugAxis() ? '' : '<div><dt>Subscription cost per task</dt><dd>' + (20 / metricValue(model,'tasks') * 100).toFixed(2) + '¢</dd></div>') + '</dl><p class="detail-explainer">' + (bug ? (optimal ? 'Nothing shown has both a higher rating and a lower cost per fix.' : 'Another configuration shown matches or beats it on both rating and cost per fix.') : (optimal ? 'Nothing shown beats it on both ' + scoreName() + ' score and tasks per $1.' : 'Another configuration shown matches or beats it on both ' + scoreName() + ' score and tasks per $1.')) + ' The usage multiplier is how many dollars of API-priced usage each $1 of subscription fee buys.'  + '</p>' + runNote + (model.sourceNote ? '<details class="source-notes"><summary>Recorded baseline assumptions</summary><p class="detail-explainer">' + model.sourceNote + (model.aaSource ? ' <a href="' + model.aaSource + '">AA configuration ↗</a>' : '') + (model.sourceDate ? ' · snapshot ' + model.sourceDate + '.' : '') + '</p></details>' : '') + (model.provider === 'Muse Contributor' ? '<p class="data-note">Contributor allows Meta to train on submitted content. Performance is assumed from Standard.</p>' : '') + (model.provider === 'Kiro' ? '<p class="data-note">Kiro credits are converted to tokens from one user’s unconfirmed measurements of other models, scaled to Ergo’s posted 1.2× rate. Bug Hunt evidence comes from another harness.</p>' : '');
+      detail.innerHTML = '<div class="detail-head"><div class="detail-kicker">Selected configuration</div><h3>' + model.model + '</h3><p class="reason">' + model.reasoning + ' reasoning · ' + planText(model) + '</p><span class="status ' + (optimal ? '' : 'dominated') + '">' + (optimal ? '↗ Best tradeoff' : 'Better options shown') + '</span></div><div><div class="detail-value" style="color:' + colors[model.provider] + '">' + formatted(model) + '</div><p class="detail-unit">estimated ' + unit() + (bugAxis() ? '' : ' per $1 of subscription fee') + '</p></div><dl>' + (bug ? '<div><dt>Bug-fix rating</dt><dd>' + (bugScore(model) === null ? 'Unrated' : number(bugScore(model))) + '</dd></div><div><dt>Difficulty credit</dt><dd>' + number(bugCredit(model)) + '</dd></div><div><dt>Miss penalty</dt><dd>−' + number(bugPenalty(model)) + '</dd></div>' : '') + '<div><dt>AA General Intelligence</dt><dd>' + (model.intelligence ?? 'Not published') + '</dd></div><div><dt>AA Engineering Intelligence</dt><dd>' + (intelligenceScore(model,'engineering') === null ? 'Not published' : formatScore(intelligenceScore(model,'engineering'),'engineering')) + '</dd></div><div><dt>Plan</dt><dd>' + planText(model) + '</dd></div><div><dt>Usage multiplier</dt><dd>' + number(effectiveMultiplier(model)) + '×</dd></div>' + (bugAxis() ? '' : '<div><dt>Subscription cost per task</dt><dd>' + (20 / metricValue(model,'tasks') * 100).toFixed(2) + '¢</dd></div>') + '</dl><p class="detail-explainer">' + (bug ? (optimal ? 'Nothing shown has both a higher rating and a lower cost per fix.' : 'Another configuration shown matches or beats it on both rating and cost per fix.') : (optimal ? 'Nothing shown beats it on both ' + scoreName() + ' score and tasks per $1.' : 'Another configuration shown matches or beats it on both ' + scoreName() + ' score and tasks per $1.')) + ' The usage multiplier is how many dollars of API-priced usage each $1 of subscription fee buys.'  + '</p>' + runNote + (model.sourceNote ? '<details class="source-notes"><summary>Recorded baseline assumptions</summary><p class="detail-explainer">' + model.sourceNote + engNote + (model.aaSource ? ' <a href="' + model.aaSource + '">AA configuration ↗</a>' : '') + (model.sourceDate ? ' · snapshot ' + model.sourceDate + '.' : '') + '</p></details>' : '') + (model.provider === 'Muse Contributor' ? '<p class="data-note">Contributor allows Meta to train on submitted content. Performance is assumed from Standard.</p>' : '') + (model.provider === 'Kiro' ? '<p class="data-note">Kiro credits are converted to tokens from one user’s unconfirmed measurements of other models, scaled to Ergo’s posted 1.2× rate. Bug Hunt evidence comes from another harness.</p>' : '');
     }
 
     function renderTable(){
       const bugMode = bugAxis(), best = bugMode ? Math.min(...shown.map(item => costPerBug(item))) : Math.max(...shown.map(item => metricValue(item,'tasks')));
-      rows.innerHTML = shown.length ? shown.map((model,index) => '<tr class="' + (model.id === selected ? 'selected' : '') + '"><td class="rank">' + String(index + 1).padStart(2,'0') + '</td><td><button class="model-button" type="button" data-id="' + model.id + '" aria-pressed="' + (model.id === selected) + '" aria-expanded="false" aria-label="' + model.model + ', ' + model.reasoning + ' reasoning, ' + planText(model) + (frontier.includes(model) ? ', best tradeoff' : '') + '"><span class="model-name">' + model.model + '<span class="row-chev" aria-hidden="true"></span></span><span class="badges">' + (bugMode && model.bugHunt.n_runs === 1 ? '<span class="frontier-badge caveat">single run</span>' : '') + (frontier.includes(model) ? '<span class="frontier-badge">Best tradeoff</span>' : '') + '</span></button><span class="model-sub">' + markIcon(model.provider) + [planText(model),model.reasoning,bugMode ? 'rating ' + number(bugScore(model)) : intelligenceScore(model) === null ? null : scoreName() + ' ' + intelligenceScore(model),bugMode ? number(model.bugHunt.fixed) + ' fixed / run' : null].filter(Boolean).map((part,index) => '<span class="' + (index ? 'nowrap' : 'plan-part') + '">' + part + '</span>').join(' · ') + '</span></td><td class="sub-col"><span class="subscription-cell">' + markIcon(model.provider) + planCell(model) + '</span></td><td class="opt-col">' + model.reasoning + '</td><td class="num opt-col">' + (intelligenceScore(model) ?? '—') + '</td><td class="num opt-col wide-col">' + number(effectiveMultiplier(model)) + '×</td>' + (bugMode ? '<td class="num opt-col">' + number(bugScore(model)) + '</td><td class="num opt-col wide-col">' + number(model.bugHunt.fixed) + '</td>' : '') + '<td class="num tasks-cell"><div class="value-cell"><div class="mini-bar"><div style="width:' + (bugMode ? best / costPerBug(model) : metricValue(model,'tasks') / best) * 100 + '%;background:' + colors[model.provider] + '"></div></div><span>' + formatted(model) + '</span></div></td></tr>').join('') : '<tr><td class="empty" colspan="' + (bugMode ? 9 : 7) + '">No matching configurations. Use the buttons above the chart to widen the filters, or reset.</td></tr>';
+      rows.innerHTML = shown.length ? shown.map((model,index) => '<tr class="' + (model.id === selected ? 'selected' : '') + '"><td class="rank">' + String(index + 1).padStart(2,'0') + '</td><td><button class="model-button" type="button" data-id="' + model.id + '" aria-pressed="' + (model.id === selected) + '" aria-expanded="false" aria-label="' + model.model + ', ' + model.reasoning + ' reasoning, ' + planText(model) + (frontier.includes(model) ? ', best tradeoff' : '') + '"><span class="model-name">' + model.model + '<span class="row-chev" aria-hidden="true"></span></span><span class="badges">' + (bugMode && model.bugHunt.n_runs === 1 ? '<span class="frontier-badge caveat">single run</span>' : '') + (frontier.includes(model) ? '<span class="frontier-badge">Best tradeoff</span>' : '') + '</span></button><span class="model-sub">' + markIcon(model.provider) + [planText(model),model.reasoning,bugMode ? 'rating ' + number(bugScore(model)) : intelligenceScore(model) === null ? null : scoreName() + ' ' + formatScore(intelligenceScore(model)),bugMode ? number(model.bugHunt.fixed) + ' fixed / run' : null].filter(Boolean).map((part,index) => '<span class="' + (index ? 'nowrap' : 'plan-part') + '">' + part + '</span>').join(' · ') + '</span></td><td class="sub-col"><span class="subscription-cell">' + markIcon(model.provider) + planCell(model) + '</span></td><td class="opt-col">' + model.reasoning + '</td><td class="num opt-col">' + formatScore(intelligenceScore(model)) + '</td><td class="num opt-col wide-col">' + number(effectiveMultiplier(model)) + '×</td>' + (bugMode ? '<td class="num opt-col">' + number(bugScore(model)) + '</td><td class="num opt-col wide-col">' + number(model.bugHunt.fixed) + '</td>' : '') + '<td class="num tasks-cell"><div class="value-cell"><div class="mini-bar"><div style="width:' + (bugMode ? best / costPerBug(model) : metricValue(model,'tasks') / best) * 100 + '%;background:' + colors[model.provider] + '"></div></div><span>' + formatted(model) + '</span></div></td></tr>').join('') : '<tr><td class="empty" colspan="' + (bugMode ? 9 : 7) + '">No matching configurations. Use the buttons above the chart to widen the filters, or reset.</td></tr>';
       document.getElementById('sort-bugScore').hidden = !bugMode;
       document.getElementById('sort-fixed').hidden = !bugMode;
       const titles = {bugScore:'Bug-fix rating',fixed:'Bugs fixed / run',model:'Model',provider:'Plan',reasoning:'Effort',intelligence:scoreName() + ' score',multiplier:'Usage multiplier',tasks20:bugMode ? (countExtras() ? 'Cost per fix (incl. extras)' : 'Cost per planted fix') : 'Tasks per $1'};
@@ -5192,10 +5699,10 @@ td.tasks-cell{white-space:nowrap}
     }
     function renderPicks(){
       const bugMode = bugAxis(), price = controls.budget.selectedOptions[0]?.textContent ?? '', metric = controls.metric.value;
-      const floor = Number(controls.floor.value), need = Number.isFinite(floor) && (bugMode || floor > 0) ? (bugMode ? 'bug-fix rating ≥' + number(floor) : scoreName() + ' score ≥' + number(floor)) : (bugMode ? 'any bug-fix rating' : 'any ' + scoreName() + ' score');
+      const floor = Number(controls.floor.value), need = Number.isFinite(floor) && (bugMode || floor > 0) ? (bugMode ? 'bug-fix rating ≥' + number(floor) : scoreName() + ' score ≥' + formatScore(floor)) : (bugMode ? 'any bug-fix rating' : 'any ' + scoreName() + ' score');
       document.getElementById('picks-title').textContent = 'Best plans for ' + need + (budget === 'best' ? '' : ', priced ' + price);
       const plans = planRatings(), lenses = ['throughput','intelligence','overall'];
-      document.getElementById('picks-hint').innerHTML = 'Compared across ' + plans.length + (plans.length === 1 ? ' eligible plan' : ' eligible plans') + ' and rated out of 100 using ' + (effortFiltered() ? (controls['effort-min'].value === controls['effort-max'].value ? controls['effort-min'].value + ' effort' : 'efforts ' + controls['effort-min'].value + ' to ' + controls['effort-max'].value) : 'every effort level') + ' of each plan’s models on the best-tradeoff line.<span class="hint-extra"> ' + (bugMode ? 'Cost efficiency favours cheap fixes, bug-fixing favours a high bug-fix rating' : 'Throughput favours tasks per $1, intelligence favours score') + ', overall weighs both. Each rating is the share of the score–value range, across the plans compared, that a plan’s options cover.' + (!bugMode && floor === defaultIntelligenceFloor() ? ' The default minimum, ' + scoreName() + ' ' + floor + ', matches GPT-6.1 Terra High.' : '') + '</span> <a href="#balance-method" data-open-method>How plans are rated</a>';
+      document.getElementById('picks-hint').innerHTML = 'Compared across ' + plans.length + (plans.length === 1 ? ' eligible plan' : ' eligible plans') + ' and rated out of 100 using ' + (effortFiltered() ? (controls['effort-min'].value === controls['effort-max'].value ? controls['effort-min'].value + ' effort' : 'efforts ' + controls['effort-min'].value + ' to ' + controls['effort-max'].value) : 'every effort level') + ' of each plan’s models on the best-tradeoff line.<span class="hint-extra"> ' + (bugMode ? 'Cost efficiency favours cheap fixes, bug-fixing favours a high bug-fix rating' : 'Throughput favours tasks per $1, intelligence favours score') + ', overall weighs both. Each rating is the share of the score–value range, across the plans compared, that a plan’s options cover.' + (!bugMode && floor === defaultIntelligenceFloor() ? ' The default minimum, ' + scoreName() + ' ' + formatScore(floor) + ', ' + (controls['intelligence-basis'].value === 'engineering' ? 'is floored from GPT-6.1 Terra High’s 45.5.' : 'matches GPT-6.1 Terra High.') : '') + '</span> <a href="#balance-method" data-open-method>How plans are rated</a>';
       // Three distinct plans: each lens takes its top plan; a lens whose top plan already has a card takes the next best.
       const top = (lens,pool) => pool.reduce((a,b) => b[lens] > a[lens] + 1e-12 || (Math.abs(b[lens] - a[lens]) <= 1e-12 && b.tier.price < a.tier.price) ? b : a,pool[0]);
       const groups = [];
@@ -5209,7 +5716,7 @@ td.tasks-cell{white-space:nowrap}
       groups.sort((a,b) => a.labels[0].startsWith('next-') - b.labels[0].startsWith('next-') || lenses.indexOf(a.labels[0].replace('next-','')) - lenses.indexOf(b.labels[0].replace('next-','')));
       const rank = (lens,plan) => 1 + plans.filter(other => other[lens] > plan[lens] + 1e-12).length, lensNames = bugMode ? {throughput:'cost efficiency',intelligence:'bug-fixing',overall:'overall'} : {throughput:'throughput',intelligence:'intelligence',overall:'overall'}, lensWords = {overall:'overall',throughput:'for ' + lensNames.throughput,intelligence:'for ' + lensNames.intelligence};
       const valueText = (plan,model) => bugMode ? (model.bugHunt.cost_kind === 'floor' ? '≥ ' : '') + money(tierValue(model,plan.tier)) + ' per fix' : tenths.format(tierValue(model,plan.tier)) + ' tasks / $1';
-      const scoreText = model => bugMode ? 'rating ' + number(bugScore(model)) + ' · ' + number(model.bugHunt.fixed) + ' of 105 fixed per run' + (model.bugHunt.n_runs === 1 ? ' (1 run)' : '') : scoreName() + ' ' + intelligenceScore(model);
+      const scoreText = model => bugMode ? 'rating ' + number(bugScore(model)) + ' · ' + number(model.bugHunt.fixed) + ' of 105 fixed per run' + (model.bugHunt.n_runs === 1 ? ' (1 run)' : '') : scoreName() + ' ' + formatScore(intelligenceScore(model));
       const line = (label,plan,model) => '<button type="button" class="pick-line" data-pick="' + model.id + '" data-provider="' + plan.provider + '" data-tier="' + plan.tier.name + '" aria-pressed="' + (model.id === selected && selectedTier(model)?.name === plan.tier.name) + '"><span class="pick-label">' + label + '</span><span class="pick-model">' + model.model + ' · ' + model.reasoning + '<span class="pick-score">' + scoreText(model) + '</span></span><span class="pick-value" style="color:' + colors[plan.provider] + '">' + valueText(plan,model) + '</span>' + (steps => steps.length ? '<span class="pick-scope">' + steps.map(step => step.text).join('; ').replace(/^./,letter => letter.toUpperCase()) + '</span>' : '')(lineSteps(model,plan.tier)) + '</button>';
       // Mini chart: every rated plan's settings in grey, this plan's tradeoff curve and the area it covers in colour.
       const cloud = plans.flatMap(plan => plan.points).map(({s,v}) => [6 + s * 88,54 - v * 48]);
@@ -5453,8 +5960,8 @@ td.tasks-cell{white-space:nowrap}
       if(bugAxis()){header.push('Reliable planted fixes (out of 105)','Mean planted fixes','Mean extra fixes','Fixes counted in cost','Bug-fix rating','Reliable bug IDs','Runs','Run date','Source cost (USD)','Token-price conversion factor','Source cost kind','Subscription estimate bound','Evidence','Difficulty credit','Miss penalty','Calibration evidence sets','Extras counted in cost','Bug rating method','Penalty strength');shown.forEach((model,index) => {const bug = model.bugHunt;csvRows[index].push(reliableBugs(model)?.length ?? '',bug.fixed,bug.extras,totalFixes(model),bugScore(model) ?? '',reliableBugs(model)?.join(' ') ?? '',bug.n_runs,bug.date,bug.cost_usd,bug.price_factor ?? 1,bug.cost_kind,bug.cost_kind === 'floor' ? 'Lower bound' : 'Estimate',reliableBugs(model) === null ? 'No per-bug coverage; unrated' : bug.n_runs === 1 ? 'Single run; repeatability unverified' : 'Per-bug fix rates over ' + bug.n_runs + ' runs',bugCredit(model) ?? '',bugPenalty(model) ?? '',bugCalibration.evidenceSets,countExtras() ? 'Yes' : 'No','sum(fix rate * (1 - field fix rate)) - penalty strength * sum((1 - fix rate) * field fix rate)',penaltyStrength);});}
       header.push('Early reset cost factor','Monthly cost range','Cost range ceiling (USD)','Selected multiplier tier','Tier monthly price (USD)');shown.forEach((model,index) => csvRows[index].push(resetCostFactor(model),controls.budget.selectedOptions[0].textContent,budget === 'best' ? '' : budget,tierLabel(model),selectedTier(model)?.price ?? ''));
       header.push('AA configuration source','Input snapshot date','Subscription and evidence notes');shown.forEach((model,index) => csvRows[index].push(model.aaSource || '',model.sourceDate || '',model.sourceNote || ''));
-      header.push('Engineering Index','Intelligence basis','AA index version','AA General Intelligence exact','AA Engineering Intelligence exact','AA task cost exact (USD)','Task price factor','Task benchmark cost used (USD)');
-      shown.forEach((model,index) => csvRows[index].push(model.engineering ?? '',basisLabel(),model.aaIndexVersion,model.aaIntelligenceExact,model.aaEngineeringExact,model.aaTaskCostExact,model.taskPriceFactor,model.benchmarkCost));
+      header.push('Engineering Index','Intelligence basis','AA index version','AA General Intelligence exact','AA Engineering Intelligence exact','AA task cost exact (USD)','Task price factor','Task benchmark cost used (USD)','Engineering Volume','AA Engineering Knowledge','AA Engineering Science','AA Engineering Reasoning','AA Engineering Agentic Coding','AA Engineering Agentic Knowledge Work');
+      shown.forEach((model,index) => {const sub = model.aaEngineeringSubScores ?? {};csvRows[index].push(model.engineering ?? '',basisLabel(),model.aaIndexVersion,model.aaIntelligenceExact,model.aaEngineeringExact,model.aaTaskCostExact,model.taskPriceFactor,model.benchmarkCost,model.engineeringVolume ?? '',sub.knowledge ?? '',sub.science ?? '',sub.reasoning ?? '',sub.coding ?? '',sub.knowledgeWork ?? '');});
       const csv = [header,...csvRows].map(row => row.map(value => '"' + String(value).replaceAll('"','""') + '"').join(',')).join('\r\n');
       const url = URL.createObjectURL(new Blob(['\ufeff' + csv],{type:'text/csv;charset=utf-8'})), link = document.createElement('a');
       link.href = url;link.download = controls.metric.value === 'bugs' ? 'subscription-value-reliable-bug-cost.csv' : 'subscription-value-tasks-per-dollar-budget-' + budget + '.csv';document.body.append(link);link.click();link.remove();setTimeout(() => URL.revokeObjectURL(url),1000);

@@ -21,10 +21,10 @@ const expected = {
       "defaultTaskFrontier": ["terra-high", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-max"]
     },
     "engineering": {
-      "defaultFloor": 47,
-      "defaultTaskCount": 37,
-      "allTaskFrontier": ["luna-low", "haiku-low", "haiku-medium", "haiku-high", "haiku-xhigh", "sol-6-2-low", "antigravity-hydrogen-medium", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-high", "fable-max"],
-      "defaultTaskFrontier": ["antigravity-hydrogen-medium", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-high", "fable-max"]
+      "defaultFloor": 45,
+      "defaultTaskCount": 36,
+      "allTaskFrontier": ["luna-low", "haiku-low", "haiku-medium", "haiku-high", "haiku-xhigh", "sol-6-2-low", "antigravity-hydrogen-medium", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-high", "fable-xhigh", "fable-max"],
+      "defaultTaskFrontier": ["antigravity-hydrogen-medium", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "fable-high", "fable-xhigh", "fable-max"]
     }
   },
   "bugs": {
@@ -126,6 +126,7 @@ for(const model of data){
   assert.equal(model.aaIndexVersion,'5.0.2');
   assert.equal(model.intelligence,Math.round(model.aaIntelligenceExact));
   assert.equal(model.engineering,Math.round(model.aaEngineeringExact));
+  {const s = model.aaEngineeringSubScores, vals = [s.knowledge,s.science,s.reasoning,s.coding,s.knowledgeWork], w = [.3,.2,.2,.15,.15];assert.ok(vals.every(v => v > 0 && v <= 100));near(vals.reduce((sum,v,i) => sum + v * w[i],0),model.aaEngineeringExact);assert.equal(model.engineeringVolume,Math.round(Math.exp(vals.reduce((sum,v,i) => sum + w[i] * Math.log(v),0)) * 10) / 10);}
   // Every AA input was rechecked against v5.0.2 on 29 November; Amazon Ergo was first checked on 5 December.
   const ergo = model.model === 'Amazon Ergo';
   assert.ok(model.benchmarkCost > 0 && model.multiplier > 0 && model.aaSource && model.sourceDate === (ergo ? '2026-12-05' : '2026-11-29'));
@@ -269,7 +270,7 @@ assert.deepEqual([ergoRow.reasoning,ergoRow.multiplier,ergoRow.bugHunt.id,ergoRo
 for(const [basis,facts] of Object.entries(expected.bases)){
   const api = create(data,basis), {context,calibration,bugIds,fixRate,bugCredit,bugPenalty,bugScore,metricValue,rating,pareto} = api;
   assert.equal(api.defaultIntelligenceFloor(),facts.defaultFloor);
-  assert.equal(api.defaultIntelligenceFloor(),byId('terra-high')[basis]);
+  assert.equal(api.defaultIntelligenceFloor(),basis === 'engineering' ? Math.floor(api.intelligenceScore(byId('terra-high'),basis)) : api.intelligenceScore(byId('terra-high'),basis));
   assert.equal(data.filter(m => rating(m) >= facts.defaultFloor).length,facts.defaultTaskCount);
   assert.deepEqual(plain(pareto(data).map(m => m.id)),facts.allTaskFrontier);
   assert.deepEqual(plain(pareto(data.filter(m => rating(m) >= facts.defaultFloor)).map(m => m.id)),facts.defaultTaskFrontier);
@@ -279,9 +280,9 @@ for(const [basis,facts] of Object.entries(expected.bases)){
   assert.equal(calibration().evidenceSets,expected.bugs.evidenceSets);
   for(const id of bugIds) near(calibration().fieldRates[id],expected.bugs.fieldRates[id]);
   assert.equal(bugIds.filter(id => calibration().fieldRates[id] === 0).length,expected.bugs.neverFixed);
-  assert.deepEqual(plain(api.intelligenceFloors()),[...new Set(data.map(m => m[basis]))].sort((a,b) => a-b));
+  assert.deepEqual(plain(api.intelligenceFloors()),basis === 'intelligence' ? [...new Set(data.map(m => m[basis]))].sort((a,b) => a-b) : [5,10,15,20,25,30,35,40,45,50,55,60,65,70]);
   for(const model of data){
-    assert.equal(rating(model),model[basis]);
+    assert.equal(rating(model),api.intelligenceScore(model,basis));
     assert.equal(metricValue(model),expectedTasks(model));
     if(!model.bugHunt){assert.equal(bugScore(model),null);assert.equal(metricValue(model,'bugs'),null);continue;}
     near(bugScore(model),expected.bugs.scores[model.id]);
