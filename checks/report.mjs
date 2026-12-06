@@ -81,9 +81,9 @@ const inputs = [
   ["terra-high",43,47,0.26,1270,42.5354609722664,46.5004481060606,0.2592796466169722,1],
   ["terra-xhigh",45,49,0.4,826,45.250051789066,49.4166886904762,0.40068900166662513,1],
   ["terra-max",51,55,0.96,344,51.3907865344692,54.7933615800866,0.961108031081634,1],
-  ["antigravity-carbon-high",60,65,3.88,44.0,60.1267489305361,65.3861571428572,7.755545745286556,0.5],
-  ["antigravity-carbon-low",54,60,3.59,48.0,54.1701063997873,60.1772913419913,7.186577262951972,0.5],
-  ["antigravity-carbon-medium",58,64,3.29,52.0,58.3597925032889,63.9654316017316,6.585776867225546,0.5],
+  ["antigravity-carbon-high",60,65,7.76,22,60.1267489305361,65.3861571428572,7.755545745286556,1],
+  ["antigravity-carbon-low",54,60,7.19,24,54.1701063997873,60.1772913419913,7.186577262951972,1],
+  ["antigravity-carbon-medium",58,64,6.59,26,58.3597925032889,63.9654316017316,6.585776867225546,1],
   ["antigravity-neon-low",44,52,0.88,594.0,44.0831506204565,51.9587830627706,0.8818959310856311,1],
   ["antigravity-neon-medium",55,61,1.9,274.0,54.91279955124,60.9525416125541,1.9045555241044152,1],
   ["antigravity-neon-high",60,65,3.74,140.0,59.8209643895434,65.0601012987013,3.7427499092845027,1],
@@ -146,14 +146,14 @@ const byId = id => data.find(m => m.id === id);
 const expectedMultiplier = model => model.provider === 'X Subscription' ? 41.4 : model.provider === 'Antigravity' ? 2 * model.multiplier : model.multiplier;
 const expectedTasks = model => 20 * Math.round(expectedMultiplier(model) / model.benchmarkCost * 10) / 10;
 const carbon = byId('antigravity-carbon-high');
-assert.deepEqual([carbon.provider,carbon.reasoning,carbon.multiplier,carbon.taskPriceFactor],['Antigravity','High',8.7,.5]);
+assert.deepEqual([carbon.provider,carbon.reasoning,carbon.multiplier,carbon.taskPriceFactor],['Antigravity','High',8.7,1]);
 assert.equal(carbon.multiplier,Math.round(200 * (30.4375 / 7) / 99.99 * 10) / 10);
 assert.ok(!data.some(model => model.model === 'Gemini 4 Argon' || (model.model.startsWith('Gemini') && model.provider !== 'Antigravity')));
-// Gemini rows: AA v5.0.2 values checked 29 November; Bug Hunt means of three (five for Neon High and XHigh), each already at the multiplier's price basis.
+// Gemini rows: AA v5.0.2 values checked 29 November; Bug Hunt means of three (five for Neon High and XHigh). Carbon's runs were priced at launch rates, so price_factor 2 restates them at standard prices.
 for(const [id,effort,general,engineering,cost,tasks,runId,fixed,extras,runCost,date,reliable,runs = 3] of [
-  ['carbon-low','Low',54,60,3.59,48,'Gemini 4 Carbon (low effort, Antigravity CLI) - mean of 3',46,18,7.67,'2026-11-13',35],
-  ['carbon-medium','Medium',58,64,3.29,52,'Gemini 4 Carbon (medium effort, Antigravity CLI) - mean of 3',56,46.7,24.95,'2026-11-10',48],
-  ['carbon-high','High',60,65,3.88,44,'Gemini 4 Carbon (high effort, Antigravity CLI) - mean of 3',57.3,25,31.32,'2026-11-10',47],
+  ['carbon-low','Low',54,60,7.19,24,'Gemini 4 Carbon (low effort, Antigravity CLI) - mean of 3',46,18,7.67,'2026-11-13',35],
+  ['carbon-medium','Medium',58,64,6.59,26,'Gemini 4 Carbon (medium effort, Antigravity CLI) - mean of 3',56,46.7,24.95,'2026-11-10',48],
+  ['carbon-high','High',60,65,7.76,22,'Gemini 4 Carbon (high effort, Antigravity CLI) - mean of 3',57.3,25,31.32,'2026-11-10',47],
   ['neon-low','Low',44,52,.88,594,'Gemini 4 Neon (low effort, Antigravity CLI 1.5.20) - mean of 3',29.7,4.7,5.03,'2026-12-01',24],
   ['neon-medium','Medium',55,61,1.9,274,'Gemini 4 Neon (medium effort, Antigravity CLI 1.5.20) - mean of 3',44,24.3,11.26,'2026-12-01',36],
   ['neon-high','High',60,65,3.74,140,'Gemini 4 Neon (high effort, Antigravity CLI 1.5.20) - mean of 5',57.6,43.2,31.71,'2026-12-02',48,5],
@@ -163,22 +163,22 @@ for(const [id,effort,general,engineering,cost,tasks,runId,fixed,extras,runCost,d
   ['hydrogen-high','High',51,57,1.87,280,'Gemini 4 Hydrogen (high effort, Antigravity CLI) - mean of 3',28.3,12.7,4.42,'2026-11-13',19],
   ['hydrogen-xhigh','XHigh',54,60,3.16,166,'Gemini 4 Hydrogen (xhigh effort, Antigravity CLI) - mean of 3',32.7,34.3,7.07,'2026-11-13',24]
 ]){
-  const model = byId('antigravity-' + id), bug = model.bugHunt;
+  const model = byId('antigravity-' + id), bug = model.bugHunt, priceFactor = model.model === 'Gemini 4 Carbon' ? 2 : undefined;
   assert.deepEqual([model.reasoning,model.intelligence,model.engineering,model.benchmarkCost,model.tasks20],[effort,general,engineering,cost,tasks]);
   near(model.benchmarkCost,Math.round(model.aaTaskCostExact * model.taskPriceFactor * 100) / 100);
-  assert.deepEqual([bug.id,bug.fixed,bug.extras,bug.cost_usd,bug.cost_kind,bug.n_runs,bug.coverage_runs,bug.date,bug.price_factor],[runId,fixed,extras,runCost,'list',runs,runs,date,undefined]);
+  assert.deepEqual([bug.id,bug.fixed,bug.extras,bug.cost_usd,bug.cost_kind,bug.n_runs,bug.coverage_runs,bug.date,bug.price_factor],[runId,fixed,extras,runCost,'list',runs,runs,date,priceFactor]);
   assert.equal(create().reliableBugs(model).length,reliable);
-  near(create().metricValue(model,'bugs'),runCost / (2 * model.multiplier) / fixed);
-  near(create(data,'intelligence',0,true).metricValue(model,'bugs'),runCost / (2 * model.multiplier) / (fixed + extras));
+  near(create().metricValue(model,'bugs'),runCost * (priceFactor ?? 1) / (2 * model.multiplier) / fixed);
+  near(create(data,'intelligence',0,true).metricValue(model,'bugs'),runCost * (priceFactor ?? 1) / (2 * model.multiplier) / (fixed + extras));
 }
 assert.deepEqual(data.filter(model => model.model.startsWith('Gemini')).map(model => model.id.replace('antigravity-','')),['carbon-high','carbon-low','carbon-medium','neon-low','neon-medium','neon-high','neon-xhigh','hydrogen-low','hydrogen-medium','hydrogen-high','hydrogen-xhigh']);
 // Neon draws the measured $600/week Ultra 5x Gemini pool at 1× its API price; Carbon draws it at 3×, or $200/week.
 const neonMultiplier = Math.round(600 * (30.4375 / 7) / 99.99 * 10) / 10;
 assert.equal(neonMultiplier,26.1);
-// Carbon reprices AA's standard rates to launch prices; Neon's and Hydrogen's API prices have no launch discount.
+// Carbon's launch discount ended 30 November, so every Gemini task cost uses AA's standard prices.
 const atApiPrice = model => ['Gemini 4 Neon','Gemini 4 Hydrogen'].includes(model.model);
 for(const model of data.filter(model => model.model.startsWith('Gemini'))){
-  assert.deepEqual([model.provider,model.multiplier,model.taskPriceFactor],['Antigravity',atApiPrice(model) ? neonMultiplier : carbon.multiplier,atApiPrice(model) ? 1 : .5]);
+  assert.deepEqual([model.provider,model.multiplier,model.taskPriceFactor],['Antigravity',atApiPrice(model) ? neonMultiplier : carbon.multiplier,1]);
   assert.ok(model.sourceNote.includes('$120/week') && model.sourceNote.includes('52.2×') && model.sourceNote.includes('default agent'));
 }
 // Tiers: Pro's merged pool is about $120/week, Ultra 20x is interpolated at 4× Ultra 5x, and Plus is interpolated by price for Hydrogen only.
@@ -186,7 +186,7 @@ assert.equal(Math.round(120 * (30.4375 / 7) / 19.99 * 10) / 10,neonMultiplier);
 assert.equal(Math.round(2400 * (30.4375 / 7) / 199.99 * 10) / 10,2 * neonMultiplier);
 assert.equal(Math.round(800 * (30.4375 / 7) / 199.99 * 10) / 10,2 * carbon.multiplier);
 assert.equal(Math.round(120 * 4.99 / 19.99 * (30.4375 / 7) / 4.99 * 10) / 10,neonMultiplier);
-assert.ok(carbon.sourceNote.includes('Measured quota rate') && carbon.sourceNote.includes('3.00×') && carbon.sourceNote.includes('1 December'));
+assert.ok(carbon.sourceNote.includes('Measured quota rate') && carbon.sourceNote.includes('3.00×') && carbon.sourceNote.includes('1 December') && carbon.sourceNote.includes('issues/2199') && carbon.sourceNote.includes('price_factor 2') && !carbon.sourceNote.includes('taskPriceFactor 0.5'));
 for(const model of data.filter(model => model.model === 'Gemini 4 Neon')) assert.ok(model.sourceNote.includes('Measured quota rate') && model.sourceNote.includes('$600/week') && model.sourceNote.includes('26.1×') && model.sourceNote.includes('one account on one day'));
 assert.equal(create().selectedTier(byId('fable-max')).name,'Max $100');
 assert.equal(byId('luna-low').benchmarkCost,.0051);

@@ -153,7 +153,7 @@
   change('search','carbon','input');
   assertRows(carbonModels, 'Carbon Low, Medium and High have bug results');
   get('rows').querySelector('[data-id="antigravity-carbon-low"]').click();
-  assert(get('detail').textContent.includes('not halved again'), 'Carbon details explain the separate task and bug price bases');
+  assert(get('detail').textContent.includes('doubled (price_factor 2) to standard prices') && get('detail').textContent.includes('taskPriceFactor 1'), 'Carbon details explain the standard-price task and bug bases');
   mode('tasks');
   change('search','haiku,luna,hydrogen','input');
   assertRows(taskModels.filter(familyMatch), 'Comma-separated search matches any requested model family');
