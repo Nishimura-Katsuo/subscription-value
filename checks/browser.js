@@ -115,16 +115,14 @@
   assert(!models.some(model => model.model === 'GPT-6.2 Astra'), 'Superseded GPT-6.2 Astra is off the charts');
   change('search','GPT-6.3 Astra','input');
   const astra63 = taskModels.filter(model => model.model === 'GPT-6.3 Astra');
-  assert(astra63.length === 6 && astra63.every(model => tierMultiplier(model) === 11.26), 'Astra 6.3 uses the ratio-derived Plus estimate at all six efforts');
-  assertRows(astra63, 'Astra 6.3 search shows all six task configurations, Persistent included, on Plus');
+  assert(astra63.length === 5 && astra63.every(model => tierMultiplier(model) === 11.26), 'Astra 6.3 uses the ratio-derived Plus estimate at all five efforts');
+  assert(!astra63.some(model => model.reasoning === 'Persistent') && ![...get('effort-max').options].some(option => option.value === 'Persistent'), 'Persistent mode is excluded until it can be measured');
+  assertRows(astra63, 'Astra 6.3 search shows all five task configurations on Plus');
   change('budget','best');
   assert(astra63.every(model => tierMultiplier(model) === 26.55 && selectedTier(model).name === 'Pro $200'), 'Astra 6.3 uses the conservative Pro $200 estimate in Best');
-  assertRows(astra63, 'Astra 6.3 search shows all six task configurations in Best');
-  change('effort-max','Max');
-  assertRows(astra63.filter(model => model.reasoning !== 'Persistent'), 'Capping effort at Max hides Persistent');
-  change('effort-max','Persistent');
+  assertRows(astra63, 'Astra 6.3 search shows all five task configurations in Best');
   mode('bugs');
-  assertRows(astra63.filter(model => model.reasoning !== 'Persistent'), 'Astra 6.3 has Bug Hunt results at five efforts; Persistent is tasks-only');
+  assertRows(astra63, 'Astra 6.3 has Bug Hunt results at all five efforts');
   mode('tasks');
   get('reset').click();
   change('floor','0');
@@ -902,9 +900,9 @@
   change('effort-max','Low');
   assert(get('effort-min').value === 'Low' && shown.every(model => model.reasoning === 'Low'), 'Lowering the upper end past the lower one moves both');
   widen('effort').click();
-  assert(get('effort-min').value === 'Low' && get('effort-max').value === 'Persistent', 'Show all efforts restores the full range');
+  assert(get('effort-min').value === 'Low' && get('effort-max').value === 'Max', 'Show all efforts restores the full range');
   change('effort-min','High');get('reset').click();
-  assert(get('effort-min').value === 'Low' && get('effort-max').value === 'Persistent', 'Reset restores the full effort range');
+  assert(get('effort-min').value === 'Low' && get('effort-max').value === 'Max', 'Reset restores the full effort range');
   // Verdicts: each price band names the plan the Overall card names at that price, and selects that price.
   for(const metric of ['tasks','bugs']){
     mode(metric);
@@ -928,7 +926,7 @@
   get('method').open = false;
   document.querySelector('a[href="#gpt-6-3-launch"]').click();
   const astraTable = get('gpt-6-3-launch').parentElement.querySelector('table');
-  assert(get('method').open && astraTable.tBodies[0].rows.length === 6, 'Launch shortcut shows all six Astra 6.3 benchmark efforts');
+  assert(get('method').open && astraTable.tBodies[0].rows.length === 5, 'Launch shortcut shows all five Astra 6.3 benchmark efforts');
   get('method').open = false;
   get('reset').click();
   document.activeElement.blur();

@@ -10,19 +10,19 @@ const code = html.match(/<script id="report-code">([\s\S]*?)<\/script>/)[1];
 new Script(code);
 // Independent Python refresh calculations, kept here so checks do not require source receipts or network access.
 const expected = {
-  "count": 64,
-  "noBugIds": ["muse-wonder-standard-high", "muse-wonder-contributor-high", "muse-ember-standard-max", "muse-ember-standard-xhigh", "astra-6-3-persistent"],
+  "count": 63,
+  "noBugIds": ["muse-wonder-standard-high", "muse-wonder-contributor-high", "muse-ember-standard-max", "muse-ember-standard-xhigh"],
   "firstTenTasks": [520, 480, 340, 208, 194, 66, 54, 1674, 1094, 86],
   "bases": {
     "intelligence": {
       "defaultFloor": 48,
-      "defaultTaskCount": 29,
+      "defaultTaskCount": 28,
       "allTaskFrontier": ["luna-low", "haiku-low", "haiku-medium", "haiku-high", "haiku-xhigh", "sol-6-2-low", "astra-6-3-low", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "astra-6-3-medium", "antigravity-neon-high", "astra-6-3-high", "astra-6-3-xhigh", "astra-6-3-max", "fable-max"],
       "defaultTaskFrontier": ["sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "astra-6-3-medium", "antigravity-neon-high", "astra-6-3-high", "astra-6-3-xhigh", "astra-6-3-max", "fable-max"]
     },
     "engineering": {
       "defaultFloor": 53,
-      "defaultTaskCount": 29,
+      "defaultTaskCount": 28,
       "allTaskFrontier": ["luna-low", "haiku-low", "haiku-medium", "haiku-high", "haiku-xhigh", "sol-6-2-low", "astra-6-3-low", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "sol-6-2-max", "antigravity-neon-high", "astra-6-3-xhigh", "antigravity-neon-xhigh", "astra-6-3-max", "fable-high", "fable-xhigh", "fable-max"],
       "defaultTaskFrontier": ["sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "sol-6-2-max", "antigravity-neon-high", "astra-6-3-xhigh", "antigravity-neon-xhigh", "astra-6-3-max", "fable-high", "fable-xhigh", "fable-max"]
     }
@@ -102,7 +102,6 @@ const inputs = [
   ["astra-6-3-high",61,65,1.95,272,61.0519718589323,64.8616052489178,1.9509681150025477,1],
   ["astra-6-3-xhigh",62,66,2.74,194,62.1655488842943,65.8301183441558,2.737131988448035,1],
   ["astra-6-3-max",64,68,6.13,86,64.0301395661311,68.2962351190476,6.130935592778814,1],
-  ["astra-6-3-persistent",63,67,18.53,28,62.9643205480681,66.8036331168831,18.533979625345363,1],
   ["kiro-ergo",38,43,1.67,8.0,38.0205690673569,42.782133982684,1.674554817086041,1]
 ];
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -229,8 +228,8 @@ for(const model of data){
 assert.ok(byId('haiku-low').sourceNote.includes('unmeasured assumption'));
 // GPT-6.3 Astra is unmeasured: OpenAI claims 3x GPT-6.2 Astra's usage; by user direction the conservative estimate takes half that, 1.5x each measured GPT-6.2 Astra tier.
 const astra63 = data.filter(m => m.model === 'GPT-6.3 Astra');
-assert.deepEqual(astra63.map(m => m.reasoning),['Low','Medium','High','XHigh','Max','Persistent']);
-assert.deepEqual(astra63.map(m => !!m.bugHunt),[true,true,true,true,true,false]);
+assert.deepEqual(astra63.map(m => m.reasoning),['Low','Medium','High','XHigh','Max']);
+assert.deepEqual(astra63.map(m => !!m.bugHunt),[true,true,true,true,true]);
 for(const [fee,value] of [[100,26.4],[200,26.55],[500,25.05]]) assert.equal(Math.round(1.5 * semiAnalysis.ChatGPT[fee]['GPT-6.2 Astra'] * 100) / 100,value);
 for(const model of astra63) assert.ok(model.sourceNote.includes('introducing-gpt-6-3-astra') && model.sourceNote.includes('1.5×') && model.sourceNote.includes('(9.3/21.8)') && model.sourceNote.includes('2128294227326926985'));
 assert.deepEqual(byId('muse-standard-max').bugHunt,byId('muse-contributor-max').bugHunt);
@@ -382,13 +381,13 @@ assert.ok(labelPosition(200,200,150,14,true)[1]-14 > 200);
 assert.deepEqual(plain(Object.keys(shapes).sort()),[...new Set(data.map(m => m.provider))].sort());
 assert.equal(new Set(Object.values(shapes)).size,Object.keys(shapes).length);
 assert.equal(new Set(Object.values(shapes).map(shape => markerPath(shape,0,0,5))).size,Object.keys(shapes).length);
-assert.deepEqual(plain(effortOrder),['Default','Low','Medium','High','XHigh','Max','Persistent']);
+assert.deepEqual(plain(effortOrder),['Default','Low','Medium','High','XHigh','Max']);
 assert.ok(code.includes('label.getBBox()') && html.includes('.chart-point[aria-pressed="true"] .chart-label'));
 assert.ok(!html.includes('id="provider"') && !html.includes('id="scale"'));
 assert.ok(readme.includes('https://nishimura-katsuo.github.io/subscription-value/'));
 assert.ok(readme.includes('https://artificialanalysis.ai/indexes/engineering'));
-assert.ok(readme.includes('v5') && readme.includes('**64 configurations**') && readme.includes('**59 configurations have complete Bug Hunt evidence in this snapshot and 5 are tasks-only'));
-console.log('Report checks passed: 64 exact v5.0.2 inputs, Kiro credit conversions, both bases and full frontiers, 59 evidence records, 164 calibration evidence sets, hit-rate bug weights, penalty identities, planted and extras costs, task conversion, resets, search, and chart geometry.');
+assert.ok(readme.includes('v5') && readme.includes('**63 configurations**') && readme.includes('**59 configurations have complete Bug Hunt evidence in this snapshot and 4 are tasks-only'));
+console.log('Report checks passed: 63 exact v5.0.2 inputs, Kiro credit conversions, both bases and full frontiers, 59 evidence records, 164 calibration evidence sets, hit-rate bug weights, penalty identities, planted and extras costs, task conversion, resets, search, and chart geometry.');
 
 // Cost ranges filter known plan prices and choose the best multiplier per configuration.
 const tierAPI = create(), sol = byId('sol-6-2-medium');
@@ -415,7 +414,7 @@ const chatTier = fee => tierAPI.subscriptionTiers.ChatGPT.find(tier => tier.pric
 const solRatio = fee => chatTier(fee).multipliers['GPT-6.2 Sol'] / chatTier(20).multipliers['GPT-6.2 Sol'];
 near(solRatio(100),21.8 / 9.3);
 near(solRatio(200),22.4 / 9.3);
-for(const id of ['astra-6-3-low','astra-6-3-persistent']) assert.equal(tierAPI.multiplierForTier(byId(id),chatTier(20)),Math.round(26.4 / solRatio(100) * 100) / 100);
+for(const id of ['astra-6-3-low','astra-6-3-max']) assert.equal(tierAPI.multiplierForTier(byId(id),chatTier(20)),Math.round(26.4 / solRatio(100) * 100) / 100);
 for(const [id,plus,pro100,pro200] of [['terra-low',6.85,16.06,16.5],['luna-low',8.35,19.57,20.11]]){
   const model = byId(id);
   for(const fee of [20,100,200,500]){
