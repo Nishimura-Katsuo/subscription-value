@@ -11,11 +11,11 @@
   const assertRows = (expected,message) => assert([...get('rows').querySelectorAll('.model-button')].map(button => button.dataset.id).sort().join(',') === expected.map(model => model.id).sort().join(','),message);
   const taskModels = models.filter(model => metricValue(model,'tasks') !== null);
   const bugModels = models.filter(model => metricValue(model,'bugs') !== null);
-  const defaultTasks = taskModels.filter(model => model.engineeringVolume >= 45);
+  const defaultTasks = taskModels.filter(model => model.engineeringVolume >= 53);
   const familyMatch = model => /Haiku|Luna|Hydrogen/.test(model.model);
   const museTasks = taskModels.filter(model => model.provider === 'Muse Standard');
   const museBugs = bugModels.filter(model => model.provider === 'Muse Standard');
-  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '45', 'Engineering and its default floor are selected on load');
+  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '53', 'Engineering and its default floor are selected on load');
   assertRows(defaultTasks, 'Default Engineering task configurations');
   assert(get('budget').options[0].value === 'best' && get('budget').value === 'best' && budget === 'best' && estimate(shown[0]) === metricValue(shown[0],'tasks') / 20, 'Best is the first and default cost option, with values per subscription dollar');
   assert(get('task-sort-label').textContent.includes('Tasks per $1'), 'Default throughput labels use one dollar');
@@ -31,7 +31,7 @@
     [models.find(model => model.provider === 'Claude' && model.model.includes('Fable')).id,100,24.6],
     [models.find(model => model.model === 'Claude Opus 5.5').id,20,58.9],
     [models.find(model => model.model === 'GPT-6.2 Sol').id,200,22.4],
-    [models.find(model => model.model === 'GPT-6.2 Astra').id,200,17.7],
+    [models.find(model => model.model === 'GPT-6.3 Astra').id,200,26.55],
     [models.find(model => model.model === 'Muse Wonder Standard').id,50,10.1],
     [models.find(model => model.model === 'Muse Wonder Contributor').id,50,125]
   ];
@@ -112,13 +112,20 @@
   assertRows(sol62, 'Sol 6.2 has Bug Hunt results at all five efforts');
   mode('tasks');
   change('floor','0');
-  change('search','GPT-6.2 Astra','input');
-  const astra62 = taskModels.filter(model => model.model === 'GPT-6.2 Astra');
-  assert(astra62.length === 5 && astra62.every(model => tierMultiplier(model) === 7.51), 'Astra 6.2 uses the ratio-derived Plus estimate at all five efforts');
-  assertRows(astra62, 'Astra 6.2 search shows all five task configurations on Plus');
+  assert(!models.some(model => model.model === 'GPT-6.2 Astra'), 'Superseded GPT-6.2 Astra is off the charts');
+  change('search','GPT-6.3 Astra','input');
+  const astra63 = taskModels.filter(model => model.model === 'GPT-6.3 Astra');
+  assert(astra63.length === 6 && astra63.every(model => tierMultiplier(model) === 11.26), 'Astra 6.3 uses the ratio-derived Plus estimate at all six efforts');
+  assertRows(astra63, 'Astra 6.3 search shows all six task configurations, Persistent included, on Plus');
   change('budget','best');
-  assert(astra62.every(model => tierMultiplier(model) === 17.7 && selectedTier(model).name === 'Pro $200'), 'Astra 6.2 uses the measured Pro $200 value in Best');
-  assertRows(astra62, 'Astra 6.2 search shows all five task configurations in Best');
+  assert(astra63.every(model => tierMultiplier(model) === 26.55 && selectedTier(model).name === 'Pro $200'), 'Astra 6.3 uses the conservative Pro $200 estimate in Best');
+  assertRows(astra63, 'Astra 6.3 search shows all six task configurations in Best');
+  change('effort-max','Max');
+  assertRows(astra63.filter(model => model.reasoning !== 'Persistent'), 'Capping effort at Max hides Persistent');
+  change('effort-max','Persistent');
+  mode('bugs');
+  assertRows(astra63.filter(model => model.reasoning !== 'Persistent'), 'Astra 6.3 has Bug Hunt results at five efforts; Persistent is tasks-only');
+  mode('tasks');
   get('reset').click();
   change('floor','0');
   const carbonModels = taskModels.filter(model => model.model === 'Gemini 4 Carbon');
@@ -185,13 +192,13 @@
   assertRows(museBugs, 'Subscription search includes all matching bug configurations');
   get('reset').click();
   change('search','sol','input');
-  assert(shown.length > 0 && shown.every(model => model.model.includes('Sol') && model.engineeringVolume >= 45), 'Model search respects the intelligence floor');
+  assert(shown.length > 0 && shown.every(model => model.model.includes('Sol') && model.engineeringVolume >= 53), 'Model search respects the intelligence floor');
   get('reset').click();
   const unfilteredTaskFrontier = pareto(models.filter(model => metricValue(model,'tasks') !== null));
   const unfilteredTaskIds = unfilteredTaskFrontier.map(model => model.id).sort().join(',');
-  const aboveDefaultFloor = unfilteredTaskFrontier.filter(model => model.engineeringVolume >= 45);
+  const aboveDefaultFloor = unfilteredTaskFrontier.filter(model => model.engineeringVolume >= 53);
   const aboveDefaultIds = aboveDefaultFloor.map(model => model.id).sort().join(',');
-  assert(unfilteredTaskFrontier.some(model => model.engineeringVolume < 45), 'Fixture distinguishes unfiltered frontier from the default floor');
+  assert(unfilteredTaskFrontier.some(model => model.engineeringVolume < 53), 'Fixture distinguishes unfiltered frontier from the default floor');
   for(const term of ['pareto',' PaReTo ']){
     change('search',term,'input');
     assert(shown.map(model => model.id).sort().join(',') === aboveDefaultIds, 'Pareto search uses global membership and respects the default intelligence floor: ' + term);
@@ -229,7 +236,7 @@
   assert(get('frontier-only').checked && shown.every(model => frontier.includes(model)), 'Keyword changes preserve a manually selected frontier-only checkbox');
   get('reset').click();
   const taskFloors = [...get('floor').options].map(option => Number(option.value));
-  assert(taskFloors.join(',') === '0,5,10,15,20,25,30,35,40,45,50,55,60,65,70', 'Engineering floor covers 5-point steps including the floored Terra High default');
+  assert(taskFloors.join(',') === '0,5,10,15,20,25,30,35,40,45,50,53,55,60,65,70', 'Engineering floor covers 5-point steps plus the floored Opus Medium default');
   change('floor', '40');
   assert([...get('rows').querySelectorAll('tr')].every(row => Number(row.cells[4].textContent) >= 40), 'New AA floor cutoff filters configurations');
   change('floor', '50');
@@ -383,7 +390,7 @@
   change('search','GPT-6.1 Terra','input');
   const terraTasks = taskModels.filter(model => model.model === 'GPT-6.1 Terra');
   const terraBugs = bugModels.filter(model => model.model === 'GPT-6.1 Terra');
-  assertRows(terraTasks.filter(model => model.engineeringVolume >= 45), 'Terra default view follows the configured floor');
+  assertRows(terraTasks.filter(model => model.engineeringVolume >= 53), 'Terra default view follows the configured floor');
   change('floor','0');
   assertRows(terraTasks, 'All Terra reasoning configurations appear with no floor');
   assert(document.querySelectorAll('.chart-point').length === terraTasks.length, 'Each matching Terra configuration has a chart point');
@@ -407,7 +414,7 @@
   get('reset').click();
   get('reset').click();
   change('search','muse standard','input');
-  assertRows(museTasks.filter(model => model.engineeringVolume >= 45), 'Muse task rows respect the default floor');
+  assertRows(museTasks.filter(model => model.engineeringVolume >= 53), 'Muse task rows respect the default floor');
   change('floor','0');
   assertRows(museTasks, 'Subscription search includes all matching task configurations');
   get('rows').querySelector('[data-id="muse-standard-max"]').click();
@@ -419,8 +426,11 @@
   mode('bugs');
   change('search','luna','input');
   get('rows').querySelector('[data-id="luna-low"]').click();
-  assert(get('detail').textContent.includes('4 / 105 planted bugs fixed per run (4 in every run)') && get('detail').textContent.includes('1 run') && get('detail').textContent.includes('repeatability unverified'), 'Any complete single run is included with a repeatability warning');
-  assert(get('rows').querySelector('[data-id="luna-low"] .caveat').textContent === 'single run', 'Single-run table label is visible');
+  assert(get('detail').textContent.includes('3 runs') && !get('rows').querySelector('[data-id="luna-low"] .caveat'), 'Luna uses its 8 December repeated-run mean');
+  change('search','haiku','input');
+  get('rows').querySelector('[data-id="haiku-low"]').click();
+  assert(get('detail').textContent.includes('11 / 105 planted bugs fixed per run (11 in every run)') && get('detail').textContent.includes('1 run') && get('detail').textContent.includes('repeatability unverified'), 'Any complete single run is included with a repeatability warning');
+  assert(get('rows').querySelector('[data-id="haiku-low"] .caveat').textContent === 'single run', 'Single-run table label is visible');
   assert(get('metric-context').textContent.includes('Single-run results are included'), 'Single-run policy is visible above the plot');
   get('reset').click();
   mode('bugs');
@@ -445,9 +455,10 @@
   get('reset').click();
   change('search','chatgpt','input');
   const subscriptionMatches = shown.map(model => model.id);
-  const globalMatches = pareto(models.filter(model => metricValue(model,'tasks') !== null)).filter(model => model.engineeringVolume >= 45).map(model => model.id);
+  const globalMatches = pareto(models.filter(model => metricValue(model,'tasks') !== null)).filter(model => model.engineeringVolume >= 53).map(model => model.id);
   change('search','chatgpt,pareto','input');
   assert(shown.map(model => model.id).sort().join(',') === [...new Set([...subscriptionMatches,...globalMatches])].sort().join(','), 'Subscription terms combine with the global Pareto frontier using OR');
+  change('floor','0');
   change('search','muse standard','input');
   assert(shown.length > 0 && shown.every(model => model.provider === 'Muse Standard'), 'Removing pareto leaves only the subscription text matches');
   change('search','muse standard,haiku','input');
@@ -466,15 +477,15 @@
   const axis = document.querySelector('.chart-axis');
   assert(parseFloat(getComputedStyle(axis).fontSize) * get('chart').getBoundingClientRect().width / 1000 >= 11.9, 'Chart type remains at least 12 CSS pixels');
   get('reset').click();
-  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '45', 'Reset uses Engineering Intelligence and its configured default floor');
+  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '53', 'Reset uses Engineering Intelligence and its configured default floor');
   change('intelligence-basis','intelligence');
-  assert(get('floor').value === '43', 'General retains its independent default floor');
+  assert(get('floor').value === '48', 'General retains its independent default floor');
   const probeBasis = models.find(model => model.id === 'sol-6-2-medium');
   const generalTasks = metricValue(probeBasis,'tasks'), generalCost = metricValue(probeBasis,'bugs'), generalRating = bugScore(probeBasis);
   change('floor','50');
   change('intelligence-basis','engineering');
-  assert(get('floor').value === '45', 'Engineering starts at its independent default floor');
-  assertRows(taskModels.filter(model => model.engineeringVolume >= 45), 'Engineering filters use the active score');
+  assert(get('floor').value === '53', 'Engineering starts at its independent default floor');
+  assertRows(taskModels.filter(model => model.engineeringVolume >= 53), 'Engineering filters use the active score');
   assert(get('chart').textContent.includes('Engineering'), 'Chart identifies Engineering Intelligence');
   assert([...get('rows').querySelectorAll('tr')].every(row => Number(row.cells[4].textContent) === models.find(model => model.id === row.querySelector('.model-button').dataset.id).engineeringVolume), 'Table score column uses Engineering Intelligence');
   assert([...document.querySelectorAll('.chart-point')].every(point => point.getAttribute('aria-label').includes('engineering intelligence')), 'Chart accessible names identify the active task basis');
@@ -500,7 +511,7 @@
   assert(shown.filter(model => bugScore(model) < 0).length === bugModels.filter(model => bugScore(model) < 0).length, 'Engineering preserves all negative ratings');
   const engineeringScore = bugScore(probeBasis);
   change('search','haiku','input');
-  assert(bugScore(probeBasis) === engineeringScore && calibration().evidenceSets === 153, 'Calibration uses the full dataset despite search');
+  assert(bugScore(probeBasis) === engineeringScore && calibration().evidenceSets === 164, 'Calibration uses the full dataset despite search');
   change('search','','input');
   change('floor','10');
   mode('tasks');
@@ -515,7 +526,7 @@
   assert(Math.abs(metricValue(probeBasis,'tasks') / generalTasks - 7/3) < 1e-12 && bugScore(probeBasis) === engineeringScore, 'Engineering early resets alter cost and throughput, preserving ratings');
   get('reset').click();
   assertRows(defaultTasks, 'Reset restores default Engineering task configurations');
-  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '45' && !get('early-resets').checked && get('penalty').value === '0', 'Reset clears basis, all floor memories, reset scenario, and penalty');
+  assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '53' && !get('early-resets').checked && get('penalty').value === '0', 'Reset clears basis, all floor memories, reset scenario, and penalty');
   const urls = [], downloads = [];
   const createURL = URL.createObjectURL, revokeURL = URL.revokeObjectURL, click = HTMLAnchorElement.prototype.click;
   try {
@@ -539,7 +550,7 @@
       assert(Number(row[column('Bug-fix rating')]) === bugScore(model), 'CSV retains full signed rating precision');
       assert(Number(row[column('Difficulty credit')]) === bugCredit(model) && Number(row[column('Miss penalty')]) === bugPenalty(model), 'CSV rating components agree with calculations');
       assert(Number(row[column('General Intelligence')]) === model.intelligence && Number(row[column('Engineering Index')]) === model.engineering && row[column('Intelligence basis')] === 'Engineering Intelligence' && row[column('AA index version')] === '5.0.2', 'CSV records both scores and active basis');
-      assert(Number(row[column('Calibration evidence sets')]) === 153 && row[column('Extras counted in cost')] === 'No' && Number(row[column('Fixes counted in cost')]) === model.bugHunt.fixed, 'CSV records calibration and the planted-only cost basis');
+      assert(Number(row[column('Calibration evidence sets')]) === 164 && row[column('Extras counted in cost')] === 'No' && Number(row[column('Fixes counted in cost')]) === model.bugHunt.fixed, 'CSV records calibration and the planted-only cost basis');
       assert(Number(row[column('AA General Intelligence exact')]) === model.aaIntelligenceExact && Number(row[column('AA Engineering Intelligence exact')]) === model.aaEngineeringExact && Number(row[column('Task benchmark cost used (USD)')]) === model.benchmarkCost, 'CSV preserves raw AA provenance and converted task cost');
       assert(Number(row[column('Penalty strength')]) === 3, 'CSV records the selected nondefault penalty strength');
     }
@@ -603,7 +614,7 @@
     assert(ids.length > 0, 'Plans are rated: ' + metric);
   }
   mode('tasks');
-  assert(get('picks-title').textContent.includes('Engineering score ≥45'), 'Picks name the capability they assume');
+  assert(get('picks-title').textContent.includes('Engineering score ≥53'), 'Picks name the capability they assume');
   change('floor','60');
   assert(planRatings().every(plan => plan.configs.every(model => model.engineeringVolume >= 60)), 'Raising the minimum score rates plans on qualifying settings only');
   const showPlan = get('picks').querySelector('[data-plan-provider]');
@@ -677,8 +688,13 @@
   change('search','chatgpt pro','input');
   assert(cardPlans().join('|') === 'ChatGPT Pro $200/mo' && [...get('picks').querySelectorAll('.pick')][0].textContent.includes('GPT-6.2') && selectedTier(models.find(model => model.id === 'sol-6-2-medium'))?.price === 200 && selectedTier(models.find(model => model.id === 'terra-max'))?.price === 200, 'A ChatGPT Pro search rates every ChatGPT model on Pro $200');
   get('reset').click();
+  // Astra 6.3 is worth less per dollar on Pro $500 (25.05x vs 26.55x), so the default ChatGPT Pro card no longer groups Pro $500; Sol alone values both at 22.4x.
+  const defaultProCard = [...get('picks').querySelectorAll('.pick')].find(card => card.querySelector('.pick-name').textContent === 'ChatGPT Pro');
+  assert(!defaultProCard || !defaultProCard.textContent.includes('Same value on Pro $500'), 'Tiers with different curves are not grouped');
+  change('search','GPT-6.2 Sol','input');
   const solCard = [...get('picks').querySelectorAll('.pick')].find(card => card.querySelector('.pick-name').textContent === 'ChatGPT Pro');
   assert(solCard && solCard.querySelector('.pick-price').textContent === '$200/mo' && solCard.textContent.includes('Same value on Pro $500'), 'Grouped equivalent tiers are named on the card');
+  get('reset').click();
   change('floor','0');
   change('search','muse standard power','input');
   assert(get('picks').querySelector('.pick-kind').textContent === 'Only plan shown' && get('picks').textContent.includes('Same value on Maximum'), 'A named plan names its equivalent tier');
@@ -719,6 +735,8 @@
     }
   }
   get('reset').click();
+  // ChatGPT Pro fills every card at any price, all from frontier models, so test the disclosure in the $19-$30 band.
+  change('budget','30');
   change('floor','0');
   get('frontier-only').click();
   const hiddenByTradeoffs = [...get('picks').querySelectorAll('.pick-line')].find(line => !shown.some(model => model.id === line.dataset.pick));
@@ -835,6 +853,7 @@
   crossTier.click();
   assert(selected === crossTier.dataset.pick && selectedTier(models.find(model => model.id === selected)).name === crossTier.dataset.tier && crossValue.startsWith(get('detail').querySelector('.detail-value').textContent), 'A card line opens its setting on that card’s plan');
   get('reset').click();
+  change('budget','30');
   change('floor','0');
   get('frontier-only').click();
   const hiddenLine = [...get('picks').querySelectorAll('.pick-line')].find(line => !shown.some(model => model.id === line.dataset.pick));
@@ -847,6 +866,7 @@
   assert(get('picks').textContent.includes('≥ $') && get('picks').textContent.includes('lower-bound'), 'Cards keep lower-bound bug costs marked');
   get('reset').click();
   const widen = key =>get('filter-note').querySelector('[data-widen="' + key + '"]');
+  change('floor','0');
   for(const [query,provider,tier,price] of [['chatgpt pro $500','ChatGPT','Pro $500',500],['antigravity ultra 5x','Antigravity','Ultra 5x',99.99],['muse standard power','Muse Standard','Power Usage',50]]){
     change('search',query,'input');
     assert(shown.length > 0 && shown.every(model => model.provider === provider && selectedTier(model).name === tier && selectedTier(model).price === price), 'Searching a plan name values matches on that exact plan: ' + query);
@@ -882,9 +902,9 @@
   change('effort-max','Low');
   assert(get('effort-min').value === 'Low' && shown.every(model => model.reasoning === 'Low'), 'Lowering the upper end past the lower one moves both');
   widen('effort').click();
-  assert(get('effort-min').value === 'Low' && get('effort-max').value === 'Max', 'Show all efforts restores the full range');
+  assert(get('effort-min').value === 'Low' && get('effort-max').value === 'Persistent', 'Show all efforts restores the full range');
   change('effort-min','High');get('reset').click();
-  assert(get('effort-min').value === 'Low' && get('effort-max').value === 'Max', 'Reset restores the full effort range');
+  assert(get('effort-min').value === 'Low' && get('effort-max').value === 'Persistent', 'Reset restores the full effort range');
   // Verdicts: each price band names the plan the Overall card names at that price, and selects that price.
   for(const metric of ['tasks','bugs']){
     mode(metric);
@@ -906,9 +926,9 @@
   document.querySelector('[data-open-method]').click();
   assert(get('method').open, 'Method shortcut opens disclosure');
   get('method').open = false;
-  document.querySelector('a[href="#gpt-6-2-launch"]').click();
-  const astraTable = get('gpt-6-2-launch').parentElement.querySelector('table');
-  assert(get('method').open && astraTable.tBodies[0].rows.length === 5, 'Launch shortcut shows all five Astra 6.2 benchmark efforts');
+  document.querySelector('a[href="#gpt-6-3-launch"]').click();
+  const astraTable = get('gpt-6-3-launch').parentElement.querySelector('table');
+  assert(get('method').open && astraTable.tBodies[0].rows.length === 6, 'Launch shortcut shows all six Astra 6.3 benchmark efforts');
   get('method').open = false;
   get('reset').click();
   document.activeElement.blur();
