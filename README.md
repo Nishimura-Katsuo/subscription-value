@@ -56,7 +56,7 @@ The embedded JSON in [docs/index.html](docs/index.html), configuration details, 
 
 The **General / Engineering** selector (**Score type** under **More options**) chooses the score used for task comparisons. General uses `intelligence` (AA Intelligence Index v5.0.2); Engineering uses `engineeringVolume`, a weighted volume (weighted geometric mean, `∏ axis^w`, rounded to one decimal) across AA's five Engineering Index categories — Engineering Knowledge (30%), Science (20%), Reasoning (20%), Agentic Coding (15%), and Agentic Knowledge Work (15%) — so weak categories act as bottlenecks rather than being offset linearly by strong ones. AA's published linear Engineering Index (`engineering` / `aaEngineeringExact`) and exact category scores (`aaEngineeringSubScores`) are retained for provenance and CSV exports. Changing the basis updates task ratings, rating sorting and filters, rankings, Pareto frontiers, details, and CSV exports. Bug ratings come from Bug Hunt fix rates and are the same in both bases.
 
-Engineering is the default. The default task floors are **48 General** and **53 Engineering**: the lowest Medium-effort score among GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon. Opus 5.5 Medium sets both (48 General, 53.3 Engineering floored). Each metric/basis combination remembers its own floor. Bugs mode defaults to **No floor** in both bases. Reset all restores the One thread, one week tab, Engineering, the default floors, the full Low-to-Persistent effort range, penalty strength `0`, and planted-only bug costs.
+Engineering is the default. The default task floors are **48 General** and **53 Engineering**: the lowest Medium-effort score among GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon. Opus 5.5 Medium sets both (48 General, 53.3 Engineering floored). Each metric/basis combination remembers its own floor. Bugs mode defaults to **No floor** in both bases. Reset all restores the Tasks per $1 tab, Engineering, the default floors, the full Low-to-Max effort range, penalty strength `0`, and planted-only bug costs.
 
 **Task throughput always uses AA's General Intelligence Index workload cost**, including when Engineering is selected. The Engineering setting changes the capability comparison; it does not turn that cost into an engineering-specific task cost.
 
@@ -289,23 +289,21 @@ For example, Terra Max's source mean has `40.7` planted fixes, `48` extras, and 
 
 The horizontal rating axis is linear; the vertical cost axis is inverted and logarithmic, so higher points cost less. Bug-floor steps are 5, widening for large penalty strengths while preserving the selected cutoff. Changing the cost range leaves ratings fixed and applies the selected plan multipliers to unit costs.
 
-## One thread, one week mode
+## Drain Illusion mode
 
-**One thread, one week** is the default tab, first of three beside Tasks per $1 and Cost per bug fix. It is a **single-thread** comparison, not "as many parallel agents as the plan allows": it estimates how many General Intelligence tasks **one agent thread** finishes in a week, running one task after another until the plan's weekly allowance or the 7 days run out, then divides by the plan's monthly fee so plans of any price compare. A fast model on a small allowance stops early; a slow one leaves allowance unused that the fee still pays for. The chart (log scale), best-tradeoff line, plan cards, price verdicts, table and CSV all use this per-dollar value, and the table adds **Min / task**, **Tasks / week** and **Stops at**. The detail pane shows the weekly allowance, output tokens, speed and first-token time.
+**Drain Illusion** sits beside the default **Tasks per $1** tab and **Cost per bug fix**. It shows why a fast-draining usage meter does not mean a stingy plan: it plots each plan's total weekly benchmark tasks against how many continuous single-thread hours it takes to empty that weekly quota. A dashed 45° diagonal marks the median speed among visible configurations: models below-right drain quickly only because they run fast while delivering huge weekly work, whereas models above-left last a long time only because they run slowly while delivering less work. A secondary **Slopegraph** toggle ranks the same visible configurations side by side by longest-lasting meter (perception) vs. most weekly tasks delivered (reality). The detail pane includes a rank-shift summary and **40h workweek** / **7d nonstop** quota gauges, and the table adds **Min / task**, **Weekly tasks**, and **Perception vs. reality**.
 
 ```text
 Seconds per task  = aaOutputTokensPerTask / aaOutputSpeed
 Weekly allowance  = plan multiplier × plan fee × share × 7 / 30.4375      (API dollars; Fable's share is 0.5)
-Tasks / week      = min(weekly allowance / benchmarkCost, 7 × 86,400 / seconds per task)
-Value             = tasks / week / (plan fee × share)                      (tasks per week per $1 of monthly fee)
+Weekly tasks      = weekly allowance / benchmarkCost
+Drain time (hrs)  = weekly tasks × seconds per task / 3,600
 ```
 
 - **Speed inputs.** AA's output tokens per task (thinking plus answer) and median output speed on the provider's own API, checked 13 December 2026. They reproduce AA's own `intelligenceIndexTimePerTask`. AA's speed is a rolling median, so it drifts more than scores do.
 - **Time to first token is shown but not added.** For reasoning models AA's figure is mostly hidden thinking: Opus 5.5 waits 4.5 s at Low and 330 s at Max. Those thinking tokens are already in the token count, so adding it would count them twice.
-- **Generation time only.** Tool runs, prompt processing, queueing, harness overhead and any slower subscription serving are left out, so real tasks take longer and the 7-day limit arrives sooner than shown.
-- **Normalized by fee.** When one thread uses the whole allowance, the value is Tasks per $1 × 7 / 30.4375, so it ranks like the Tasks per $1 tab. When the 7 days run out first, the unused allowance still costs money and the value falls. That cap is the whole difference between the two tabs.
-- **Plan choice.** Each configuration uses the plan in range with the most single-thread tasks per week per $1, near-equal values going to the cheaper plan. Usually that is the plan the other tabs use, but a bigger plan one thread cannot use up loses: Luna Low moves to ChatGPT Plus because on Pro it runs out of week. The plan cards rate every plan in range the same way.
-- **Why one thread.** More threads spend the allowance faster, and once every plan is allowance-bound the ranking becomes Tasks per $1. One thread is where speed matters: a slow model can leave a large allowance unused.
+- **Generation time only.** Tool runs, prompt processing, queueing, harness overhead and any slower subscription serving are left out, so real tasks take longer and drain times stretch further than shown.
+- **Plan choice across tier bands.** Because weekly quota and drain time are total plan values (not divided by fee), **Any price (~$200)** compares each provider's flagship ~$200 tier (highest eligible tier ≤ $200) apples-to-apples so a $20 plan is not compared directly against a $200 plan. Drain Illusion splits the top band into separate `$199–$200` and `$500` bands (`$5`, `$8–$15`, `$19–$30`, `$39–$60`, `$99–$100`, `$199–$200`, `$500`) so ChatGPT Pro $500 is never mixed into $200 plans.
 - **Five-hour windows** can delay the day an allowance runs out, but a window allows far more than a week's share, so they do not change the weekly total. The early-reset scenario multiplies ChatGPT's weekly allowance by 7/3.
 
 ## Pareto frontier and graph lines
@@ -315,6 +313,7 @@ A configuration is dominated when another matching configuration is at least as 
 | Mode | Better horizontal value | Better vertical value |
 | --- | --- | --- |
 | Tasks | Higher selected-basis intelligence | More tasks at the same spend |
+| Drain Illusion | More total weekly tasks in plan | Longer single-thread drain time |
 | Bugs | Higher bug-fix rating | Lower subscription cost per bug |
 
 Equal values on both axes do not dominate one another. The frontier normally recalculates within active filters. The `pareto` search term instead includes the frontier within the selected cost range (the full dataset under Best) for the active metric and basis before text/floor filtering. The selected floor still limits displayed points and the solid line without recalculating membership; other search terms combine with it using OR. The early-reset scenario still applies. **Upper-right is better in both graphs.** Solid lines join frontier points; dotted lines join visible efforts in effort order (only for the selected model in bugs mode). Lines do not imply intermediate configurations exist.

@@ -108,7 +108,7 @@ const inputs = [
 const plain = value => JSON.parse(JSON.stringify(value));
 const near = (actual,wanted) => assert.ok(Math.abs(actual - wanted) < 1e-9,`${actual} != ${wanted}`);
 const declaration = name => {const match = code.match(new RegExp('^    const ' + name + ' = .+$','m'));assert.ok(match, name + ' declaration');return match[0];};
-const names = ['intelligenceScore','reliableBugs','hasBugCoverage','fixRate','bugIds','bugCalibration','calibration','bugCredit','bugPenalty','bugScore','countExtras','fixLabel','totalFixes','resetCostFactor','subscriptionTiers','costRanges','multiplierForTier','providerNames','tierNamed','tierPinned','eligibleTiers','weekAxis','planWorth','selectedTier','matchesCostRange','tierMultiplier','tierLabel','effectiveMultiplier','planShare','taskSeconds','weekOnTier','weekPlan','costPerBug','metricValue','rating','bugFloors','defaultBugFloor','bugFloorSteps','defaultIntelligenceFloor','intelligenceFloors','dominates','pareto'];
+const names = ['intelligenceScore','reliableBugs','hasBugCoverage','fixRate','bugIds','bugCalibration','calibration','bugCredit','bugPenalty','bugScore','countExtras','fixLabel','totalFixes','resetCostFactor','subscriptionTiers','costRanges','drainCostRanges','drainAxis','activeCostRanges','multiplierForTier','providerNames','tierNamed','tierPinned','eligibleTiers','planWorth','selectedTier','matchesCostRange','tierMultiplier','tierLabel','effectiveMultiplier','planShare','taskSeconds','drainOnTier','drainPlanWorth','drainPlan','costPerBug','metricValue','rating','bugFloors','defaultBugFloor','bugFloorSteps','defaultIntelligenceFloor','intelligenceFloors','dominates','pareto'];
 const valueCode = names.map(declaration).join('\n');
 const create = (models = data,basis = 'intelligence',strength = 0,extras = false) => {
   const context = {models,calibrationEvidence:models === data ? calibrationEvidence : [],budget:'best',tierQueries:[],planFilter:null,legendNames:{'X Subscription':'X Subscription / Cursor'},penaltyStrength:strength,controls:{metric:{value:'tasks'},'intelligence-basis':{value:basis},'early-resets':{checked:false},'include-extras':{checked:extras}}};
@@ -486,50 +486,71 @@ near(tierAPI.effectiveMultiplier(sol),21.8 * 7 / 3);
 near(tierAPI.costPerBug(sol),lowCost * 9.3 / 21.8 * 3 / 7);
 assert.ok(matchesSearch(grok,'cursor') && matchesSearch(grok,'xai'));
 console.log('Cost range checks passed: Best, strict range eligibility, per-model maxima, ties, within-range maxima, task rounding, bug costs, and reset composition.');
-// One thread, one week: AA output tokens per task at AA output speed, capped by the weekly allowance or 7 days, per $1 of plan fee.
+// Drain Illusion: weekly quota tasks (plan work) vs. single-thread hours until empty, across ~$200 plans (Any price) and every tier band.
 {
-  const week = create(), weekly = (multiplier,price,share = 1) => multiplier * price * share * 7 / 30.4375;
+  const drain = create(), weekly = (multiplier,price,share = 1) => multiplier * price * share * 7 / 30.4375;
   for(const model of data) assert.ok(model.aaOutputSpeed > 0 && model.aaTimeToFirstToken > 0 && model.aaOutputTokensPerTask > 0 && Number.isFinite(model.aaOutputTokensPerTask / model.aaOutputSpeed));
   // The other tabs still choose plans by multiplier.
-  assert.equal(week.selectedTier(byId('luna-low')).price,200);
-  week.context.controls.metric.value = 'week';
-  for(const budget of ['best',...Object.keys(week.costRanges).map(Number)]){
-    week.context.budget = budget;
+  assert.equal(drain.selectedTier(byId('luna-low')).price,200);
+  assert.equal(drain.selectedTier(byId('opus-high')).price,20);
+  drain.context.controls.metric.value = 'drain';
+  for(const budget of ['best',...Object.keys(drain.drainCostRanges).map(Number)]){
+    drain.context.budget = budget;
     for(const model of data){
-      const plan = week.weekPlan(model);
-      assert.equal(plan?.tier,week.selectedTier(model),model.id + ' ' + budget);
-      if(!plan){assert.equal(week.metricValue(model,'week'),null);continue;}
-      assert.equal(week.metricValue(model,'week'),plan.perDollar);
-      assert.ok(week.eligibleTiers(model).every(tier => week.weekOnTier(model,tier).perDollar <= plan.perDollar * (1 + 1e-12)),'No eligible plan is worth more per $1 on one thread: ' + model.id);
+      const plan = drain.drainPlan(model);
+      assert.equal(plan?.tier,drain.selectedTier(model),model.id + ' ' + budget);
+      if(!plan){assert.equal(drain.metricValue(model,'drain'),null);assert.equal(drain.rating(model,'drain'),null);continue;}
+      assert.equal(drain.metricValue(model,'drain'),plan.drainHours);
+      assert.equal(drain.rating(model,'drain'),plan.quotaTasks);
+      assert.ok(drain.eligibleTiers(model).every(tier => drain.drainPlanWorth(model,tier) <= drain.drainPlanWorth(model,plan.tier) * (1 + 1e-12)),'Selected tier maximizes drainPlanWorth: ' + model.id + ' ' + budget);
     }
   }
-  week.context.budget = 'best';
-  const check = (id,price,multiplier,quotaBound,share = 1) => {
-    const model = byId(id), result = week.weekPlan(model), seconds = model.aaOutputTokensPerTask / model.aaOutputSpeed, quota = weekly(multiplier,price,share) / model.benchmarkCost;
+  drain.context.budget = 'best';
+  const check = (id,price,multiplier,share = 1) => {
+    const model = byId(id), result = drain.drainPlan(model), seconds = model.aaOutputTokensPerTask / model.aaOutputSpeed, quota = weekly(multiplier,price,share) / model.benchmarkCost;
     assert.equal(result.tier.price,price,id);
     near(result.allowance,weekly(multiplier,price,share));
-    near(result.tasks,Math.min(quota,7 * 86400 / seconds));
-    near(result.perDollar,result.tasks / (price * share));
-    assert.equal(result.quotaBound,quotaBound,id);
-    if(quotaBound) near(result.quotaDays,quota * seconds / 86400); else assert.equal(result.quotaDays,7);
+    near(result.quotaTasks,quota);
+    near(result.drainHours,quota * seconds / 3600);
+    near(result.burnPerHour,100 / result.drainHours);
     return result;
   };
-  // Pro $200 beats Plus, Pro $100 and Pro $500 per dollar; on Pro $500 one thread could not use the allowance.
-  check('astra-6-3-high',200,26.55,true);
-  check('sol-6-2-medium',200,22.4,true);
-  check('opus-high',20,58.9,true);
-  // Max and Ultra are worth the same per allocated $1, so the cheaper plan wins.
-  check('fable-max',100,24.6,true,.5);
-  // Luna Low uses all of Plus; on Pro one thread runs out of week, which lowers its value per $1.
-  check('luna-low',20,8.35,true);
-  {const pro = week.weekOnTier(byId('luna-low'),week.subscriptionTiers.ChatGPT.find(tier => tier.price === 200));assert.equal(pro.quotaBound,false);assert.ok(pro.perDollar < pro.quotaTasks / 200);}
-  week.context.budget = 30;
-  check('astra-6-3-high',20,11.26,true);
-  assert.equal(week.weekPlan(byId('fable-max')),null);
-  week.context.controls['early-resets'].checked = true;
-  near(week.weekPlan(byId('astra-6-3-high')).allowance,weekly(11.26,20) * 7 / 3);
-  week.context.controls['early-resets'].checked = false;
-  week.context.budget = 'best';
-  week.context.controls.metric.value = 'tasks';
+  // Under Any price, every provider compares at its ~$200 flagship tier so total weekly quota and drain time stay apples-to-apples.
+  check('astra-6-3-high',200,26.55);
+  check('sol-6-2-medium',200,22.4);
+  check('opus-high',200,58.6);
+  check('fable-max',200,24.6,.5);
+  check('antigravity-neon-high',199.99,52.2);
+  check('kiro-ergo',200,.63);
+  check('muse-standard-max',200,11.1);
+  // Every explicit price band selects the highest weekly quota tier in that band.
+  drain.context.budget = 5;
+  check('antigravity-hydrogen-high',4.99,26.1);
+  check('muse-standard-max',5,5.6);
+  drain.context.budget = 15;
+  check('muse-standard-max',15,9.3);
+  drain.context.budget = 30;
+  check('astra-6-3-high',20,11.26);
+  check('opus-high',20,58.9);
+  assert.equal(drain.drainPlan(byId('fable-max')),null);
+  drain.context.budget = 60;
+  check('muse-standard-max',50,11.1);
+  drain.context.budget = 100;
+  check('astra-6-3-high',100,26.4);
+  check('fable-max',100,24.6,.5);
+  drain.context.budget = 200;
+  check('astra-6-3-high',200,26.55);
+  check('opus-high',200,58.6);
+  check('antigravity-neon-high',199.99,52.2);
+  drain.context.budget = 500;
+  check('astra-6-3-high',500,25.05);
+  assert.equal(drain.drainPlan(byId('opus-high')),null);
+  assert.equal(drain.drainPlan(byId('antigravity-neon-high')),null);
+  drain.context.budget = 30;
+  drain.context.controls['early-resets'].checked = true;
+  near(drain.drainPlan(byId('astra-6-3-high')).allowance,weekly(11.26,20) * 7 / 3);
+  drain.context.controls['early-resets'].checked = false;
+  drain.context.budget = 'best';
+  drain.context.controls.metric.value = 'tasks';
 }
-console.log('Single-thread week checks passed: speed inputs, per-dollar plan choice, allowance and clock caps, Fable share, ranges and resets.');
+console.log('Drain Illusion checks passed: speed inputs, ~$200 Any-price baseline, all tier bands, Fable share, and resets.');

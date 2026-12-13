@@ -15,14 +15,17 @@
   const familyMatch = model => /Haiku|Luna|Hydrogen/.test(model.model);
   const museTasks = taskModels.filter(model => model.provider === 'Muse Standard');
   const museBugs = bugModels.filter(model => model.provider === 'Muse Standard');
-  // One thread, one week is the first and default tab, on load and after Reset all.
-  assert(get('metric').value === 'week' && document.querySelector('[data-metric="week"]').getAttribute('aria-pressed') === 'true' && document.querySelector('[data-metric]').dataset.metric === 'week' && get('explorer-title').textContent.startsWith('Single thread'), 'One thread, one week is the first and default tab');
-  assertRows(defaultTasks, 'The default tab shows the default Engineering configurations');
-  assert(shown.every(model => estimate(model) === weekPlan(model).perDollar), 'The default tab plots tasks per week per $1 on one thread');
-  // The rest of this suite starts each section from Tasks per $1, so here Reset all hands back to it after restoring the defaults.
-  let resetToTasks = true;
-  get('reset').addEventListener('click', () => { if (resetToTasks) mode('tasks'); });
-  mode('tasks');
+  // Tasks per $1 is the first and default tab, on load and after Reset all.
+  assert(get('metric').value === 'tasks' && document.querySelector('[data-metric="tasks"]').getAttribute('aria-pressed') === 'true' && document.querySelector('[data-metric]').dataset.metric === 'tasks' && get('explorer-title').textContent === 'Benchmark tasks per $1', 'Tasks per $1 is the first and default tab');
+  assert(get('drain-view-field').hidden && !get('task-scale-field').hidden && get('task-scale').value === 'linear', 'Tasks per $1 hides the Drain view selector and defaults to linear scale');
+  // Log scale option on Tasks per $1 switches the vertical axis to logarithmic and resets back to linear.
+  {
+    const linearY = Number(get('chart').querySelector('.chart-point .point-dot').dataset.cy);
+    change('task-scale','log');
+    const logY = Number(get('chart').querySelector('.chart-point .point-dot').dataset.cy);
+    assert(get('task-scale').value === 'log' && get('chart').querySelector('title').textContent.includes('logarithmic vertical scale') && !/NaN|Infinity/.test(get('chart').innerHTML) && logY !== linearY, 'Tasks per $1 log scale rescales points and updates chart title');
+    change('task-scale','linear');
+  }
   assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '53', 'Engineering and its default floor are selected on load');
   assertRows(defaultTasks, 'Default Engineering task configurations');
   assert(get('budget').options[0].value === 'best' && get('budget').value === 'best' && budget === 'best' && estimate(shown[0]) === metricValue(shown[0],'tasks') / 20, 'Best is the first and default cost option, with values per subscription dollar');
@@ -387,12 +390,9 @@
   change('search', 'no-such-configuration', 'input');
   assert(rowCount() === 0 && get('export').disabled, 'Empty results disable export');
   assert(get('detail').textContent.includes('No matching models'), 'Empty result guidance');
-  resetToTasks = false;
   get('reset').click();
   assertRows(defaultTasks, 'Reset restores default task configurations');
-  assert(get('metric').value === 'week' && document.querySelector('[data-metric="week"]').getAttribute('aria-pressed') === 'true' && get('budget').value === 'best' && budget === 'best', 'Reset restores the default tab and Best cost defaults');
-  resetToTasks = true;
-  mode('tasks');
+  assert(get('metric').value === 'tasks' && document.querySelector('[data-metric="tasks"]').getAttribute('aria-pressed') === 'true' && get('budget').value === 'best' && budget === 'best', 'Reset restores the default tab and Best cost defaults');
   change('search','GPT-5.6 Sol','input');
   assert(rowCount() === 0, 'Configurations without published v5 scores are omitted entirely');
   get('reset').click();
@@ -932,32 +932,55 @@
   get('verdicts').querySelector('[data-band="30"]').click();
   assert(get('budget').value === 'best' && budget === 'best', 'Clicking the selected verdict returns to any price');
   get('reset').click();
-  // One thread, one week: a third tab with the same filters, weekly single-thread tasks per $1 of fee, week-only columns and CSV fields.
-  mode('week');
-  assert(get('metric').value === 'week' && document.querySelector('[data-metric="week"]').getAttribute('aria-pressed') === 'true' && get('budget').value === 'best', 'The week tab selects and keeps the shared price');
-  assertRows(defaultTasks, 'The week tab keeps the default Engineering configurations');
-  assert(shown.every(model => estimate(model) === weekPlan(model).perDollar && weekPlan(model).tier === selectedTier(model)), 'Week values are per $1 on the plan the chart uses');
-  assert(shown.every(model => eligibleTiers(model).every(tier => weekOnTier(model,tier).perDollar <= weekPlan(model).perDollar * (1 + 1e-12))), 'Each configuration uses its best plan per $1 on one thread');
-  assert(shown.every((model,index) => index === 0 || estimate(shown[index - 1]) >= estimate(model)), 'The week tab sorts by value');
-  assert(frontier.length && frontier.every(point => !shown.some(other => dominates(other,point,'week'))), 'The week frontier is undominated');
-  assert(!get('sort-minutes').hidden && !get('sort-weekly').hidden && !get('sort-stops').hidden && get('sort-fixed').hidden && get('task-sort-label').textContent.includes('Tasks / week per $1, 1 thread'), 'Week columns and label show');
-  assert(document.querySelector('[data-metric="week"]').textContent === 'One thread, one week' && get('explorer-title').textContent.startsWith('Single thread') && get('metric-intro').textContent.includes('single agent thread'), 'The tab says it is a single-thread comparison');
-  assert(['Tasks per week, one thread','Weekly allowance','First token (not added)'].every(text => get('detail').textContent.includes(text)) && get('chart').querySelector('title').textContent.includes('in a week'), 'Week detail and chart title');
+  // Drain Illusion: scatter (default) + slopegraph toggle, provider colors preserved, all tier bands, 40h/7d gauges and CSV fields.
+  mode('drain');
+  assert(get('metric').value === 'drain' && document.querySelector('[data-metric="drain"]').getAttribute('aria-pressed') === 'true' && get('budget').value === 'best', 'Drain Illusion tab selects and keeps the shared price');
+  assert(!get('drain-view-field').hidden && get('task-scale-field').hidden && get('drain-view').value === 'scatter', 'Scatter is the default view inside Drain Illusion and task scale hides');
+  assertRows(defaultTasks, 'Drain Illusion keeps the default Engineering configurations');
+  assert(shown.every(model => estimate(model) === drainPlan(model).drainHours && rating(model,'drain') === drainPlan(model).quotaTasks && drainPlan(model).tier === selectedTier(model)), 'Drain values plot hours until empty against weekly quota tasks on the selected tier');
+  assert(shown.every((model,index) => index === 0 || estimate(shown[index - 1]) >= estimate(model)), 'Drain tab sorts by drain time descending');
+  assert(frontier.length && frontier.every(point => !shown.some(other => dominates(other,point,'drain'))), 'Drain frontier is undominated');
+  assert(!get('sort-minutes').hidden && !get('sort-weekly').hidden && !get('sort-stops').hidden && get('sort-fixed').hidden && get('task-sort-label').textContent.includes('Drain time'), 'Drain columns and label show');
+  assert(document.querySelector('[data-metric="drain"]').textContent === 'Drain Illusion' && get('explorer-title').textContent === 'Drain Illusion' && get('metric-intro').textContent.includes('fast-draining'), 'Tab copy matches Drain Illusion');
+  assert(['Rank shift','Speed','40h workweek','7d nonstop'].every(text => get('detail').textContent.includes(text)) && get('chart').querySelector('title').textContent.includes('Weekly quota tasks'), 'Drain detail gauges, rank shift, and chart title');
+  assert(get('chart').querySelector('.point-dot').getAttribute('fill') === colors[shown.find(m => m.id === get('chart').querySelector('.chart-point').dataset.id).provider], 'Scatter preserves existing provider colors');
+  // Every subscription tier band renders cleanly with finite SVG coordinates, with $199-$200 separated from $500.
+  assert(get('verdicts').querySelectorAll('[data-band]').length === 7, 'Drain Illusion separates $199-$200 and $500 into 7 price bands');
+  for(const band of ['5','15','30','60','100','200','500','best']){
+    change('budget',band);
+    assert(!/NaN|Infinity/.test(get('chart').innerHTML), 'Finite scatter coordinates in tier band ' + band);
+  }
+  change('budget','200');
+  assert(shown.every(model => selectedTier(model).price <= 200 && selectedTier(model).price >= 199), '$199-$200 band excludes $500 plans');
+  change('budget','500');
+  assert(shown.length > 0 && shown.every(model => selectedTier(model).price === 500), '$500 band shows only $500 plans');
+  change('budget','best');
+  // Secondary slopegraph view preserves provider colors and interactive selection without overflow.
+  change('drain-view','slope');
+  assert(get('drain-view').value === 'slope' && get('chart').querySelectorAll('.slope-row').length === shown.length, 'Slopegraph renders one row per visible configuration');
+  const firstSlope = get('chart').querySelector('.slope-row');
+  assert(firstSlope.querySelector('.slope-line').getAttribute('stroke') === colors[models.find(m => m.id === firstSlope.dataset.id).provider], 'Slopegraph preserves provider colors');
+  firstSlope.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+  assert(selected === firstSlope.dataset.id && firstSlope.getAttribute('aria-pressed') === 'true', 'Clicking a slopegraph row selects that configuration');
+  assert(document.documentElement.scrollWidth <= innerWidth, 'No horizontal overflow on slopegraph');
+  change('drain-view','scatter');
   get('sort-minutes').querySelector('button').click();
   assert(sortKey === 'minutes' && shown.every((model,index) => index === 0 || taskSeconds(shown[index - 1]) >= taskSeconds(model)), 'Minutes per task sorts');
   {
     const blobs = [], names = [], createURL = URL.createObjectURL, revokeURL = URL.revokeObjectURL, click = HTMLAnchorElement.prototype.click;
     try {
-      URL.createObjectURL = blob => { blobs.push(blob); return 'blob:week-check'; };
+      URL.createObjectURL = blob => { blobs.push(blob); return 'blob:drain-check'; };
       URL.revokeObjectURL = () => {};
       HTMLAnchorElement.prototype.click = function () { names.push(this.download); };
       get('export').click();
     } finally { URL.createObjectURL = createURL; URL.revokeObjectURL = revokeURL; HTMLAnchorElement.prototype.click = click; }
     const header = (await blobs[0].text()).split('\r\n')[0];
-    assert(names[0].includes('tasks-per-week-budget-best') && ['Tasks per week per $1 of fee, one thread','Tasks per week, one thread','Weekly allowance (API USD)','Stopped by','Minutes per task','AA output speed (tokens/s)'].every(name => header.includes('"' + name + '"')), 'Week CSV export names its fields');
+    assert(names[0].includes('drain-illusion-budget-best') && ['Hours until weekly quota empties (1 thread)','Weekly quota tasks','Weekly allowance (API USD)','Drain rank (perception)','Weekly work rank (reality)','Rank shift (drain to work)','Minutes per task','AA output speed (tokens/s)'].every(name => header.includes('"' + name + '"')), 'Drain CSV export names its fields');
   }
+  change('budget','200');
   mode('tasks');
-  assert(get('sort-minutes').hidden && sortKey === 'tasks20' && get('budget').value === 'best', 'Leaving the week tab restores task columns and sort');
+  assert(get('drain-view-field').hidden && get('sort-minutes').hidden && sortKey === 'tasks20' && get('budget').value === '500' && get('verdicts').querySelectorAll('[data-band]').length === 6, 'Leaving Drain Illusion from $199-$200 maps back to $199-$500 and restores 6 price bands');
+  change('budget','best');
   get('reset').click();
   document.querySelector('[data-open-method]').click();
   assert(get('method').open, 'Method shortcut opens disclosure');
