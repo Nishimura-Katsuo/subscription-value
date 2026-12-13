@@ -15,6 +15,14 @@
   const familyMatch = model => /Haiku|Luna|Hydrogen/.test(model.model);
   const museTasks = taskModels.filter(model => model.provider === 'Muse Standard');
   const museBugs = bugModels.filter(model => model.provider === 'Muse Standard');
+  // One thread, one week is the first and default tab, on load and after Reset all.
+  assert(get('metric').value === 'week' && document.querySelector('[data-metric="week"]').getAttribute('aria-pressed') === 'true' && document.querySelector('[data-metric]').dataset.metric === 'week' && get('explorer-title').textContent.startsWith('Single thread'), 'One thread, one week is the first and default tab');
+  assertRows(defaultTasks, 'The default tab shows the default Engineering configurations');
+  assert(shown.every(model => estimate(model) === weekPlan(model).perDollar), 'The default tab plots tasks per week per $1 on one thread');
+  // The rest of this suite starts each section from Tasks per $1, so here Reset all hands back to it after restoring the defaults.
+  let resetToTasks = true;
+  get('reset').addEventListener('click', () => { if (resetToTasks) mode('tasks'); });
+  mode('tasks');
   assert(get('intelligence-basis').value === 'engineering' && get('floor').value === '53', 'Engineering and its default floor are selected on load');
   assertRows(defaultTasks, 'Default Engineering task configurations');
   assert(get('budget').options[0].value === 'best' && get('budget').value === 'best' && budget === 'best' && estimate(shown[0]) === metricValue(shown[0],'tasks') / 20, 'Best is the first and default cost option, with values per subscription dollar');
@@ -379,9 +387,12 @@
   change('search', 'no-such-configuration', 'input');
   assert(rowCount() === 0 && get('export').disabled, 'Empty results disable export');
   assert(get('detail').textContent.includes('No matching models'), 'Empty result guidance');
+  resetToTasks = false;
   get('reset').click();
   assertRows(defaultTasks, 'Reset restores default task configurations');
-  assert(get('metric').value === 'tasks' && get('budget').value === 'best' && budget === 'best', 'Reset restores mode and Best cost defaults');
+  assert(get('metric').value === 'week' && document.querySelector('[data-metric="week"]').getAttribute('aria-pressed') === 'true' && get('budget').value === 'best' && budget === 'best', 'Reset restores the default tab and Best cost defaults');
+  resetToTasks = true;
+  mode('tasks');
   change('search','GPT-5.6 Sol','input');
   assert(rowCount() === 0, 'Configurations without published v5 scores are omitted entirely');
   get('reset').click();
@@ -920,6 +931,33 @@
   assert(get('budget').value === '30' && budget === 30 && get('verdicts').querySelector('[data-band="30"]').getAttribute('aria-pressed') === 'true', 'A verdict selects its price');
   get('verdicts').querySelector('[data-band="30"]').click();
   assert(get('budget').value === 'best' && budget === 'best', 'Clicking the selected verdict returns to any price');
+  get('reset').click();
+  // One thread, one week: a third tab with the same filters, weekly single-thread tasks per $1 of fee, week-only columns and CSV fields.
+  mode('week');
+  assert(get('metric').value === 'week' && document.querySelector('[data-metric="week"]').getAttribute('aria-pressed') === 'true' && get('budget').value === 'best', 'The week tab selects and keeps the shared price');
+  assertRows(defaultTasks, 'The week tab keeps the default Engineering configurations');
+  assert(shown.every(model => estimate(model) === weekPlan(model).perDollar && weekPlan(model).tier === selectedTier(model)), 'Week values are per $1 on the plan the chart uses');
+  assert(shown.every(model => eligibleTiers(model).every(tier => weekOnTier(model,tier).perDollar <= weekPlan(model).perDollar * (1 + 1e-12))), 'Each configuration uses its best plan per $1 on one thread');
+  assert(shown.every((model,index) => index === 0 || estimate(shown[index - 1]) >= estimate(model)), 'The week tab sorts by value');
+  assert(frontier.length && frontier.every(point => !shown.some(other => dominates(other,point,'week'))), 'The week frontier is undominated');
+  assert(!get('sort-minutes').hidden && !get('sort-weekly').hidden && !get('sort-stops').hidden && get('sort-fixed').hidden && get('task-sort-label').textContent.includes('Tasks / week per $1, 1 thread'), 'Week columns and label show');
+  assert(document.querySelector('[data-metric="week"]').textContent === 'One thread, one week' && get('explorer-title').textContent.startsWith('Single thread') && get('metric-intro').textContent.includes('single agent thread'), 'The tab says it is a single-thread comparison');
+  assert(['Tasks per week, one thread','Weekly allowance','First token (not added)'].every(text => get('detail').textContent.includes(text)) && get('chart').querySelector('title').textContent.includes('in a week'), 'Week detail and chart title');
+  get('sort-minutes').querySelector('button').click();
+  assert(sortKey === 'minutes' && shown.every((model,index) => index === 0 || taskSeconds(shown[index - 1]) >= taskSeconds(model)), 'Minutes per task sorts');
+  {
+    const blobs = [], names = [], createURL = URL.createObjectURL, revokeURL = URL.revokeObjectURL, click = HTMLAnchorElement.prototype.click;
+    try {
+      URL.createObjectURL = blob => { blobs.push(blob); return 'blob:week-check'; };
+      URL.revokeObjectURL = () => {};
+      HTMLAnchorElement.prototype.click = function () { names.push(this.download); };
+      get('export').click();
+    } finally { URL.createObjectURL = createURL; URL.revokeObjectURL = revokeURL; HTMLAnchorElement.prototype.click = click; }
+    const header = (await blobs[0].text()).split('\r\n')[0];
+    assert(names[0].includes('tasks-per-week-budget-best') && ['Tasks per week per $1 of fee, one thread','Tasks per week, one thread','Weekly allowance (API USD)','Stopped by','Minutes per task','AA output speed (tokens/s)'].every(name => header.includes('"' + name + '"')), 'Week CSV export names its fields');
+  }
+  mode('tasks');
+  assert(get('sort-minutes').hidden && sortKey === 'tasks20' && get('budget').value === 'best', 'Leaving the week tab restores task columns and sort');
   get('reset').click();
   document.querySelector('[data-open-method]').click();
   assert(get('method').open, 'Method shortcut opens disclosure');
