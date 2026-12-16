@@ -17,14 +17,14 @@ const expected = {
     "intelligence": {
       "defaultFloor": 48,
       "defaultTaskCount": 28,
-      "allTaskFrontier": ["luna-low", "luna-medium", "haiku-low", "luna-high", "terra-low", "muse-ember-1-1-standard-max", "astra-6-3-low", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "astra-6-3-medium", "antigravity-neon-high", "astra-6-3-high", "astra-6-3-xhigh", "astra-6-3-max", "fable-max"],
-      "defaultTaskFrontier": ["sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "astra-6-3-medium", "antigravity-neon-high", "astra-6-3-high", "astra-6-3-xhigh", "astra-6-3-max", "fable-max"]
+      "allTaskFrontier": ["luna-low", "luna-medium", "haiku-low", "luna-high", "terra-low", "muse-ember-1-1-standard-max", "astra-6-3-low", "antigravity-neon-low", "sol-6-2-medium", "astra-6-3-medium", "astra-6-3-high", "astra-6-3-xhigh", "astra-6-3-max", "fable-max"],
+      "defaultTaskFrontier": ["sol-6-2-medium", "astra-6-3-medium", "astra-6-3-high", "astra-6-3-xhigh", "astra-6-3-max", "fable-max"]
     },
     "engineering": {
       "defaultFloor": 53,
       "defaultTaskCount": 28,
-      "allTaskFrontier": ["luna-low", "luna-medium", "haiku-low", "luna-high", "terra-low", "muse-ember-1-1-standard-max", "astra-6-3-low", "antigravity-neon-low", "sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "sol-6-2-max", "antigravity-neon-high", "astra-6-3-xhigh", "antigravity-neon-xhigh", "astra-6-3-max", "fable-high", "fable-xhigh", "fable-max"],
-      "defaultTaskFrontier": ["sol-6-2-medium", "sol-6-2-high", "sol-6-2-xhigh", "antigravity-neon-medium", "sol-6-2-max", "antigravity-neon-high", "astra-6-3-xhigh", "antigravity-neon-xhigh", "astra-6-3-max", "fable-high", "fable-xhigh", "fable-max"]
+      "allTaskFrontier": ["luna-low", "luna-medium", "haiku-low", "luna-high", "terra-low", "muse-ember-1-1-standard-max", "astra-6-3-low", "antigravity-neon-low", "sol-6-2-medium", "astra-6-3-medium", "sol-6-2-xhigh", "antigravity-neon-medium", "astra-6-3-high", "astra-6-3-xhigh", "antigravity-neon-xhigh", "astra-6-3-max", "fable-high", "fable-xhigh", "fable-max"],
+      "defaultTaskFrontier": ["sol-6-2-medium", "astra-6-3-medium", "sol-6-2-xhigh", "antigravity-neon-medium", "astra-6-3-high", "astra-6-3-xhigh", "antigravity-neon-xhigh", "astra-6-3-max", "fable-high", "fable-xhigh", "fable-max"]
     }
   },
   "bugs": {
@@ -34,8 +34,8 @@ const expected = {
     "fieldRates": {"1": 0.0, "2": 0.001996007984031936, "3": 0.003992015968063872, "4": 0.0011976047904191617, "5": 0.0, "6": 0.009980039920159679, "7": 0.0, "8": 0.0, "9": 0.0, "10": 0.0, "11": 0.0, "12": 0.0, "13": 0.5806387225548902, "14": 0.0, "15": 0.00439121756487026, "16": 0.7624750499001995, "17": 0.18246364414029084, "18": 0.0, "19": 0.0, "20": 0.912375249500998, "21": 0.3252922725976618, "22": 0.6431137724550898, "23": 0.26843455945252354, "24": 0.06506986027944112, "25": 0.6602794411177645, "26": 0.32814371257485025, "27": 0.4936127744510978, "28": 0.32629027658967774, "29": 0.6005988023952096, "30": 0.9181636726546907, "31": 0.006387225548902195, "32": 0.1386370116909039, "33": 0.5735386370116909, "34": 0.5707442258340462, "35": 0.1634730538922156, "36": 0.1253493013972056, "37": 0.2749073282007414, "38": 0.10336469917308241, "39": 0.6600798403193613, "40": 0.38431708012546334, "41": 0.31114913031080693, "42": 0.08414599372683206, "43": 0.8005988023952095, "44": 0.4345309381237525, "45": 0.6533219275734246, "46": 0.17884231536926148, "47": 0.6849158825206729, "48": 0.0, "49": 0.696549757627602, "50": 0.7239520958083833, "51": 0.15731394354148845, "52": 0.024807527801539775, "53": 0.05933846592529227, "54": 0.0, "55": 0.11616766467065867, "56": 0.08089535215283718, "57": 0.013572854291417165, "58": 0.0, "59": 0.16909039064727688, "60": 0.5181351582549187, "61": 0.20199600798403194, "62": 0.6005988023952096, "63": 0.0, "64": 0.15489021956087826, "65": 0.004191616766467066, "66": 0.13855146849158825, "67": 0.016167664670658683, "68": 0.1029940119760479, "69": 0.1648987738808098, "70": 0.43992015968063874, "71": 0.6574850299401197, "72": 0.0, "73": 0.05725691474194468, "74": 0.16104932991160537, "75": 0.001996007984031936, "76": 0.9107784431137724, "77": 0.6696606786427145, "78": 0.21120615911035073, "79": 0.22338180781294553, "80": 0.3234673510122612, "81": 0.036555460507556314, "82": 0.4727972626176219, "83": 0.8920159680638723, "84": 0.7920159680638723, "85": 0.02155688622754491, "86": 0.0029940119760479044, "87": 0.048303393213572854, "88": 0.11137724550898205, "89": 0.01437125748502994, "90": 0.025149700598802397, "91": 0.2890219560878243, "92": 0.672797262617622, "93": 0.15868263473053892, "94": 0.14693470202452238, "95": 0.2631879098944967, "96": 0.22931280296549758, "97": 0.6403193612774452, "98": 0.7321357285429142, "99": 0.9401197604790419, "100": 0.7088679783290561, "101": 0.0, "102": 0.5935842600513259, "103": 0.0, "104": 0.0, "105": 0.11497005988023952},
     "scores": {"sonnet-high": 12.919532363843741, "opus-medium": 10.43735386370117, "opus-high": 11.036450907708392, "sonnet-xhigh": 14.081665240946677, "opus-xhigh": 13.56305484269556, "grok-high": 5.751040775591674, "grok-xhigh": 10.807162817222698, "sonnet-low": 5.436137249310902, "sonnet-medium": 7.646621043627031, "sonnet-max": 26.438522954091816, "opus-low": 6.657285429141717, "opus-max": 17.93896017488832, "luna-low": 0.8314418781484648, "luna-medium": 0.598003992015968, "luna-high": 1.807670373538637, "luna-xhigh": 5.741391502708868, "luna-max": 6.059195893926433, "haiku-low": 2.598232107214143, "haiku-medium": 2.814599372683205, "haiku-high": 4.110037068719704, "haiku-xhigh": 5.522117669423059, "haiku-max": 6.666509837467921, "grok-low": 5.240024712479802, "fable-low": 17.615169660678642, "fable-medium": 17.80115483319076, "fable-high": 19.135899629312803, "fable-xhigh": 24.146697082026424, "fable-max": 31.263739188290085, "muse-standard-max": 12.208035357855717, "muse-contributor-max": 12.208035357855717, "muse-wonder-standard-max": 12.112850489497196, "muse-wonder-contributor-max": 12.112850489497196, "terra-low": 1.5200836422393307, "terra-medium": 2.452704115578367, "terra-high": 2.8282387605740897, "terra-xhigh": 3.301520767987834, "terra-max": 19.08788138009695, "antigravity-carbon-high": 30.970867788233058, "antigravity-carbon-low": 21.98927858568577, "antigravity-carbon-medium": 29.47423248740614, "antigravity-neon-low": 10.868054367455565, "antigravity-neon-medium": 19.99899249120806, "antigravity-neon-high": 30.791263187909895, "antigravity-neon-xhigh": 33.1618876532649, "antigravity-hydrogen-low": 2.9497291132021672, "antigravity-hydrogen-medium": 8.356468016348256, "antigravity-hydrogen-high": 10.326879574184963, "antigravity-hydrogen-xhigh": 13.47725501378196, "sol-6-2-low": 16.883794316129645, "sol-6-2-medium": 24.11540728067674, "sol-6-2-high": 25.7196749358426, "sol-6-2-xhigh": 25.35666761714666, "sol-6-2-max": 29.089763330481894, "astra-6-3-low": 26.853321927573425, "astra-6-3-medium": 27.906482273548143, "astra-6-3-high": 34.07232202262142, "astra-6-3-xhigh": 36.617308240661536, "astra-6-3-max": 37.980515160155875, "kiro-ergo": 18.373909324208725, "muse-ember-1-1-standard-max": 13.672865697177075},
     "negativeAtOne": 22,
-    "allBugFrontier": ["luna-high", "antigravity-hydrogen-low", "luna-max", "muse-ember-1-1-standard-max", "sol-6-2-low", "sol-6-2-medium", "sol-6-2-xhigh", "sol-6-2-high", "sol-6-2-max", "antigravity-neon-high", "antigravity-neon-xhigh", "astra-6-3-high", "astra-6-3-xhigh", "astra-6-3-max"],
-    "allBugFrontierWithExtras": ["muse-ember-1-1-standard-max", "sol-6-2-low", "sol-6-2-medium", "sol-6-2-xhigh", "sol-6-2-high", "sol-6-2-max", "astra-6-3-high", "astra-6-3-xhigh", "astra-6-3-max"]
+    "allBugFrontier": ["luna-high", "antigravity-hydrogen-low", "luna-max", "muse-ember-1-1-standard-max", "sol-6-2-low", "sol-6-2-medium", "astra-6-3-low", "astra-6-3-medium", "sol-6-2-max", "astra-6-3-high", "astra-6-3-xhigh", "astra-6-3-max"],
+    "allBugFrontierWithExtras": ["muse-ember-1-1-standard-max", "sol-6-2-low", "sol-6-2-medium", "sol-6-2-xhigh", "astra-6-3-low", "astra-6-3-medium", "sol-6-2-max", "astra-6-3-high", "astra-6-3-xhigh", "astra-6-3-max"]
   }
 };
 // Published v5.0.2 inputs and converted task costs through 13 December 2026.
@@ -97,11 +97,11 @@ const inputs = [
   ["sol-6-2-high",55,59,0.56,800.0,54.8393607736891,58.6676577922078,0.563644652221075,1],
   ["sol-6-2-xhigh",56,60,0.65,690.0,55.6340966236337,59.8421556818182,0.6479676730055945,1],
   ["sol-6-2-max",57,61,1.01,444.0,57.2576209885477,61.164913474026,1.014379970300768,1],
-  ["astra-6-3-low",43,49,0.39,1362,43.2449427404596,48.8431220238095,0.3853994194389304,1],
-  ["astra-6-3-medium",57,60,1.01,526,57.2415063948594,59.6693795454545,1.0135746106825076,1],
-  ["astra-6-3-high",61,65,1.95,272,61.0519718589323,64.8616052489178,1.9509681150025477,1],
-  ["astra-6-3-xhigh",62,66,2.74,194,62.1655488842943,65.8301183441558,2.737131988448035,1],
-  ["astra-6-3-max",64,68,6.13,86,64.0301395661311,68.2962351190476,6.130935592778814,1],
+  ["astra-6-3-low",43,49,0.39,2472,43.2449427404596,48.8431220238095,0.3853994194389304,1],
+  ["astra-6-3-medium",57,60,1.01,954,57.2415063948594,59.6693795454545,1.0135746106825076,1],
+  ["astra-6-3-high",61,65,1.95,494,61.0519718589323,64.8616052489178,1.9509681150025477,1],
+  ["astra-6-3-xhigh",62,66,2.74,352,62.1655488842943,65.8301183441558,2.737131988448035,1],
+  ["astra-6-3-max",64,68,6.13,158,64.0301395661311,68.2962351190476,6.130935592778814,1],
   ["kiro-ergo",38,43,1.67,8.0,38.0205690673569,42.782133982684,1.674554817086041,1],
   ["muse-ember-1-1-standard-max",41,46,0.08,2776,40.76129367865,45.5352876082251,0.07727297309507805,1]
 ];
@@ -198,7 +198,7 @@ for(const [id,fixed,extras,cost,reliable] of [['terra-low',6,5,.30,4],['terra-me
   assert.equal(create().reliableBugs(model).length,reliable);
 }
 // SemiAnalysis's 2 December grid, per plan fee. Fable is per allocated dollar: $2,460 / ($200 × 50%).
-// Haiku's Ultra and Astra's Plus are not in the grid: Haiku carries Max; Astra's Plus applies Sol's measured Plus/Pro $100 ratio to Astra's Pro $100 value.
+// Haiku Ultra carries Max. The historical GPT-6.2 Astra Plus estimate used Sol’s Plus/Pro $100 ratio.
 // Wonder Contributor applies Spark's per-tier Contributor/Standard ratio to the measured Wonder Standard values.
 const semiAnalysis = {
   Claude:{20:{'Claude Opus 5.5':58.9,'Claude Sonnet 5.5':41.9,'Claude Haiku 5.5':46.7},100:{'Claude Opus 5.5':57.3,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.1,'Claude Haiku 5.5':38.4},200:{'Claude Opus 5.5':58.6,'Claude Fable 5.2':24.6,'Claude Sonnet 5.5':42.7,'Claude Haiku 5.5':38.4}},
@@ -219,19 +219,19 @@ for(const model of data){
     assert.equal(model.multiplier,bestMeasured(model.model));
     assert.ok(model.sourceNote.includes('SemiAnalysis') && model.sourceNote.includes('2128294227326926985') && model.sourceNote.includes('anthropic-subscriptions-offer-5x'));
   }
-  else if(model.model === 'GPT-6.3 Astra') assert.equal(model.multiplier,26.55);
+  else if(model.model === 'GPT-6.3 Astra') assert.equal(model.multiplier,48.19);
   else if(model.model === 'GPT-6.1 Terra') assert.equal(model.multiplier,16.5);
   else if(model.model === 'GPT-6 Luna') assert.equal(model.multiplier,20.11);
   else if(model.provider === 'Claude') assert.fail('Every Claude model has a SemiAnalysis value: ' + model.id);
   else if(model.provider === 'ChatGPT') assert.fail('Every ChatGPT model has a multiplier source: ' + model.id);
 }
 assert.ok(byId('haiku-low').sourceNote.includes('unmeasured assumption'));
-// GPT-6.3 Astra measurements disagree: OpenAI claims 3x GPT-6.2 Astra's usage; by user direction the conservative estimate takes half that, 1.5x each measured GPT-6.2 Astra tier.
+// Only the unmeasured Pro $500 tier still uses the launch assumption.
 const astra63 = data.filter(m => m.model === 'GPT-6.3 Astra');
 assert.deepEqual(astra63.map(m => m.reasoning),['Low','Medium','High','XHigh','Max']);
 assert.deepEqual(astra63.map(m => !!m.bugHunt),[true,true,true,true,true]);
-for(const [fee,value] of [[100,26.4],[200,26.55],[500,25.05]]) assert.equal(Math.round(1.5 * semiAnalysis.ChatGPT[fee]['GPT-6.2 Astra'] * 100) / 100,value);
-for(const model of astra63) assert.ok(model.sourceNote.includes('introducing-gpt-6-3-astra') && model.sourceNote.includes('1.5×') && model.sourceNote.includes('(9.3/21.8)') && model.sourceNote.includes('2128294227326926985') && model.sourceNote.includes('2132309660434571639') && model.sourceNote.includes('issues/67942'));
+near(1.5 * semiAnalysis.ChatGPT[500]['GPT-6.2 Astra'],25.05);
+for(const model of astra63) assert.ok(['Local Codex usage','Persistent','Pro $500 remains estimated','1.5×'].every(term => model.sourceNote.includes(term)));
 assert.deepEqual(byId('muse-standard-max').bugHunt,byId('muse-contributor-max').bugHunt);
 const fableRows = data.filter(m => m.model.startsWith('Claude Fable'));
 assert.deepEqual(fableRows.map(m => m.reasoning),['Low','Medium','High','XHigh','Max']);
@@ -401,7 +401,7 @@ const costOptions = [...html.match(/<select[^>]*id="budget"[^>]*>([\s\S]*?)<\/se
 assert.deepEqual(costOptions.map(option => option[1]),['best','5','15','30','60','100','500']);
 assert.equal(costOptions.find(option => option[2])[1],'best');
 assert.deepEqual(costOptions.map(option => option[3]),['Any price','$5','$8–$15','$19–$30','$39–$60','$99–$100','$199–$500']);
-for(const [model,price,multiplier] of [[grok,200,41.4],[standard,50,11.1],[contributor,50,137],[carbon,199.99,17.4],[byId('antigravity-neon-high'),199.99,52.2],[byId('antigravity-hydrogen-low'),199.99,52.2],[fable,100,24.6],[sonnet,200,42.7],[byId('opus-medium'),20,58.9],[byId('haiku-low'),20,46.7],[sol,200,22.4],[byId('astra-6-3-max'),200,26.55],[byId('muse-wonder-standard-max'),50,10.1],[byId('muse-wonder-contributor-max'),50,125]]){
+for(const [model,price,multiplier] of [[grok,200,41.4],[standard,50,11.1],[contributor,50,137],[carbon,199.99,17.4],[byId('antigravity-neon-high'),199.99,52.2],[byId('antigravity-hydrogen-low'),199.99,52.2],[fable,100,24.6],[sonnet,200,42.7],[byId('opus-medium'),20,58.9],[byId('haiku-low'),20,46.7],[sol,200,22.4],[byId('astra-6-3-max'),100,48.19],[byId('muse-wonder-standard-max'),50,10.1],[byId('muse-wonder-contributor-max'),50,125]]){
   assert.equal(tierAPI.selectedTier(model).price,price);
   near(tierAPI.tierMultiplier(model),multiplier);
 }
@@ -412,12 +412,15 @@ assert.equal(tierAPI.matchesCostRange(grok),false);
 const mediumScenario = {...grok,reasoning:'Medium'};
 assert.equal(tierAPI.selectedTier(mediumScenario).price,8);
 near(tierAPI.tierMultiplier(mediumScenario),20.7);
-// GPT-6.2 Sol is measured on every tier; its per-dollar Plus/Pro ratios scale models measured on only one side, both ways.
+// GPT-6.2 Sol is measured on every tier; its per-dollar Plus/Pro ratios scale Terra and Luna from Plus.
 const chatTier = fee => tierAPI.subscriptionTiers.ChatGPT.find(tier => tier.price === fee);
 const solRatio = fee => chatTier(fee).multipliers['GPT-6.2 Sol'] / chatTier(20).multipliers['GPT-6.2 Sol'];
 near(solRatio(100),21.8 / 9.3);
 near(solRatio(200),22.4 / 9.3);
-for(const id of ['astra-6-3-low','astra-6-3-max']) assert.equal(tierAPI.multiplierForTier(byId(id),chatTier(20)),Math.round(26.4 / solRatio(100) * 100) / 100);
+for(const model of astra63) for(const [fee,value] of [[20,24.16],[100,48.19],[200,41.17],[500,25.05]]) {
+  assert.equal(tierAPI.multiplierForTier(model,chatTier(fee)),value);
+  assert.ok(model.sourceNote.includes(value + '×'));
+}
 for(const [id,plus,pro100,pro200] of [['terra-low',6.85,16.06,16.5],['luna-low',8.35,19.57,20.11]]){
   const model = byId(id);
   for(const fee of [20,100,200,500]){
@@ -433,10 +436,10 @@ const neon = byId('antigravity-neon-high'), hydrogen = byId('antigravity-hydroge
 const expectedRanges = [
   [5,[[standard,5,5.6],[contributor,5,68.4],[byId('muse-wonder-standard-max'),5,5.1],[byId('muse-wonder-contributor-max'),5,62.3],[hydrogen,4.99,26.1]]],
   [15,[[standard,15,9.3],[contributor,15,114],[byId('muse-wonder-standard-max'),15,8.1],[byId('muse-wonder-contributor-max'),15,99.3]]],
-  [30,[[sol,20,9.3],[byId('astra-6-3-max'),20,11.26],[byId('terra-max'),20,6.85],[grok,30,22.08],[sonnet,20,41.9],[byId('opus-medium'),20,58.9],[byId('haiku-low'),20,46.7],[neon,19.99,26.1],[hydrogen,19.99,26.1],[carbon,19.99,8.7],[byId('kiro-ergo'),20,.63]]],
+  [30,[[sol,20,9.3],[byId('astra-6-3-max'),20,24.16],[byId('terra-max'),20,6.85],[grok,30,22.08],[sonnet,20,41.9],[byId('opus-medium'),20,58.9],[byId('haiku-low'),20,46.7],[neon,19.99,26.1],[hydrogen,19.99,26.1],[carbon,19.99,8.7],[byId('kiro-ergo'),20,.63]]],
   [60,[[standard,50,11.1],[contributor,50,137],[byId('muse-wonder-standard-max'),50,10.1],[byId('muse-wonder-contributor-max'),50,125],[byId('kiro-ergo'),40,.63]]],
-  [100,[[sol,100,21.8],[byId('astra-6-3-max'),100,26.4],[byId('terra-max'),100,16.06],[grok,100,24.84],[carbon,99.99,8.7],[neon,99.99,26.1],[sonnet,100,42.1],[byId('opus-medium'),100,57.3],[byId('haiku-low'),100,38.4],[fable,100,24.6],[byId('kiro-ergo'),100,.63]]],
-  [500,[[sol,200,22.4],[byId('astra-6-3-max'),200,26.55],[byId('terra-max'),200,16.5],[grok,200,41.4],[standard,200,11.1],[contributor,200,137],[byId('muse-wonder-standard-max'),200,10.1],[sonnet,200,42.7],[byId('opus-medium'),200,58.6],[byId('haiku-low'),200,38.4],[fable,200,24.6],[carbon,199.99,17.4],[neon,199.99,52.2],[byId('kiro-ergo'),200,.63]]]
+  [100,[[sol,100,21.8],[byId('astra-6-3-max'),100,48.19],[byId('terra-max'),100,16.06],[grok,100,24.84],[carbon,99.99,8.7],[neon,99.99,26.1],[sonnet,100,42.1],[byId('opus-medium'),100,57.3],[byId('haiku-low'),100,38.4],[fable,100,24.6],[byId('kiro-ergo'),100,.63]]],
+  [500,[[sol,200,22.4],[byId('astra-6-3-max'),200,41.17],[byId('terra-max'),200,16.5],[grok,200,41.4],[standard,200,11.1],[contributor,200,137],[byId('muse-wonder-standard-max'),200,10.1],[sonnet,200,42.7],[byId('opus-medium'),200,58.6],[byId('haiku-low'),200,38.4],[fable,200,24.6],[carbon,199.99,17.4],[neon,199.99,52.2],[byId('kiro-ergo'),200,.63]]]
 ];
 // Plus admits Hydrogen only; every other Gemini model is unavailable below Pro.
 tierAPI.context.budget = 5;
@@ -516,7 +519,7 @@ console.log('Cost range checks passed: Best, strict range eligibility, per-model
     return result;
   };
   // Under Any price, every provider compares at its ~$200 flagship tier so total weekly quota and drain time stay apples-to-apples.
-  check('astra-6-3-high',200,26.55);
+  check('astra-6-3-high',200,41.17);
   check('sol-6-2-medium',200,22.4);
   check('opus-high',200,58.6);
   check('fable-max',200,24.6,.5);
@@ -530,16 +533,16 @@ console.log('Cost range checks passed: Best, strict range eligibility, per-model
   drain.context.budget = 15;
   check('muse-standard-max',15,9.3);
   drain.context.budget = 30;
-  check('astra-6-3-high',20,11.26);
+  check('astra-6-3-high',20,24.16);
   check('opus-high',20,58.9);
   assert.equal(drain.drainPlan(byId('fable-max')),null);
   drain.context.budget = 60;
   check('muse-standard-max',50,11.1);
   drain.context.budget = 100;
-  check('astra-6-3-high',100,26.4);
+  check('astra-6-3-high',100,48.19);
   check('fable-max',100,24.6,.5);
   drain.context.budget = 200;
-  check('astra-6-3-high',200,26.55);
+  check('astra-6-3-high',200,41.17);
   check('opus-high',200,58.6);
   check('antigravity-neon-high',199.99,52.2);
   drain.context.budget = 500;
@@ -548,7 +551,7 @@ console.log('Cost range checks passed: Best, strict range eligibility, per-model
   assert.equal(drain.drainPlan(byId('antigravity-neon-high')),null);
   drain.context.budget = 30;
   drain.context.controls['early-resets'].checked = true;
-  near(drain.drainPlan(byId('astra-6-3-high')).allowance,weekly(11.26,20) * 7 / 3);
+  near(drain.drainPlan(byId('astra-6-3-high')).allowance,weekly(24.16,20) * 7 / 3);
   drain.context.controls['early-resets'].checked = false;
   drain.context.budget = 'best';
   drain.context.controls.metric.value = 'tasks';

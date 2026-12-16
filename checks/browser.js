@@ -42,7 +42,7 @@
     [models.find(model => model.provider === 'Claude' && model.model.includes('Fable')).id,100,24.6],
     [models.find(model => model.model === 'Claude Opus 5.5').id,20,58.9],
     [models.find(model => model.model === 'GPT-6.2 Sol').id,200,22.4],
-    [models.find(model => model.model === 'GPT-6.3 Astra').id,200,26.55],
+    [models.find(model => model.model === 'GPT-6.3 Astra').id,100,48.19],
     [models.find(model => model.model === 'Muse Wonder Standard').id,50,10.1],
     [models.find(model => model.model === 'Muse Wonder Contributor').id,50,125]
   ];
@@ -126,11 +126,11 @@
   assert(!models.some(model => model.model === 'GPT-6.2 Astra'), 'Superseded GPT-6.2 Astra is off the charts');
   change('search','GPT-6.3 Astra','input');
   const astra63 = taskModels.filter(model => model.model === 'GPT-6.3 Astra');
-  assert(astra63.length === 5 && astra63.every(model => tierMultiplier(model) === 11.26), 'Astra 6.3 uses the ratio-derived Plus estimate at all five efforts');
+  assert(astra63.length === 5 && astra63.every(model => tierMultiplier(model) === 24.16), 'Astra 6.3 uses the measured Plus value at all five efforts');
   assert(!astra63.some(model => model.reasoning === 'Persistent') && ![...get('effort-max').options].some(option => option.value === 'Persistent'), 'Persistent mode is excluded until it can be measured');
   assertRows(astra63, 'Astra 6.3 search shows all five task configurations on Plus');
   change('budget','best');
-  assert(astra63.every(model => tierMultiplier(model) === 26.55 && selectedTier(model).name === 'Pro $200'), 'Astra 6.3 uses the conservative Pro $200 estimate in Best');
+  assert(astra63.every(model => tierMultiplier(model) === 48.19 && selectedTier(model).name === 'Pro $100'), 'Astra 6.3 uses the measured Pro $100 value in Best');
   assertRows(astra63, 'Astra 6.3 search shows all five task configurations in Best');
   mode('bugs');
   assertRows(astra63, 'Astra 6.3 has Bug Hunt results at all five efforts');
@@ -695,11 +695,11 @@
   get('reset').click();
   change('search','chatgpt plus','input');
   assert(![...get('picks').querySelectorAll('[data-plan-provider]')].some(button => button.dataset.planTier === 'Plus'), 'No pin button when the results already show only that plan');
-  // Every ChatGPT model is worth most per dollar on Pro $200 (measured for GPT-6.2, Sol's ratios elsewhere).
+  // Astra and Sol now select different Pro tiers.
   change('search','chatgpt pro','input');
-  assert(cardPlans().join('|') === 'ChatGPT Pro $200/mo' && [...get('picks').querySelectorAll('.pick')][0].textContent.includes('GPT-6.2') && selectedTier(models.find(model => model.id === 'sol-6-2-medium'))?.price === 200 && selectedTier(models.find(model => model.id === 'terra-max'))?.price === 200, 'A ChatGPT Pro search rates every ChatGPT model on Pro $200');
+  assert(cardPlans().includes('ChatGPT Pro $100/mo') && cardPlans().includes('ChatGPT Pro $200/mo') && selectedTier(models.find(model => model.id === 'astra-6-3-max'))?.price === 100 && selectedTier(models.find(model => model.id === 'sol-6-2-medium'))?.price === 200 && selectedTier(models.find(model => model.id === 'terra-max'))?.price === 200, 'ChatGPT Pro picks $100 for Astra and $200 for Sol and Terra');
   get('reset').click();
-  // Astra 6.3 is worth less per dollar on Pro $500 (25.05x vs 26.55x), so the default ChatGPT Pro card no longer groups Pro $500; Sol alone values both at 22.4x.
+  // Astra 6.3 is worth less per dollar on Pro $500 (25.05x vs 41.17x), so the default ChatGPT Pro card no longer groups Pro $500; Sol alone values both at 22.4x.
   const defaultProCard = [...get('picks').querySelectorAll('.pick')].find(card => card.querySelector('.pick-name').textContent === 'ChatGPT Pro');
   assert(!defaultProCard || !defaultProCard.textContent.includes('Same value on Pro $500'), 'Tiers with different curves are not grouped');
   change('search','GPT-6.2 Sol','input');
@@ -781,7 +781,7 @@
   change('search','antigravity ultra 20x,fable','input');
   assert(!get('filter-note').querySelector('[data-widen="broaden"]') && get('filter-note').textContent.includes('Plan'), 'A typed plan whose broadening changes nothing names the plan without a no-op button');
   change('search','chatgpt pro $200,fable','input');
-  assert(!get('filter-note').querySelector('[data-widen="broaden"]'), 'Pro $200 is already the best ChatGPT tier, so broadening it offers no button');
+  assert(get('filter-note').querySelector('[data-widen="broaden"]'), 'Broadening Pro $200 makes Astra available at its best tier');
   change('search','chatgpt pro $100,fable','input');
   get('filter-note').querySelector('[data-widen="broaden"]').click();
   assert(get('search').value === 'chatgpt, fable' && shown.some(model => model.model.includes('Fable')) && shown.some(model => model.provider === 'ChatGPT' && selectedTier(model).name !== 'Pro $100'), 'Show all plans broadens a typed plan to its provider and keeps other terms');
