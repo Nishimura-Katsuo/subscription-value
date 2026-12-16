@@ -31,7 +31,7 @@ def aa_rows(path, pattern):
 
 
 def snapshot(name):
-    html = Path("docs/index.html").read_text()
+    html = Path("docs/index.html").read_text(encoding="utf-8")
     return json.loads(html.split(f'id="{name}" type="application/json">')[1].split("</script>")[0])
 
 
@@ -64,7 +64,11 @@ def audit_aa(models, details, engineering):
         if not row:
             changes[model["id"]] = ["missing slug — verify identity and route"]
             continue
-        values = {"aaIntelligenceExact": row.get("intelligenceIndex"),
+        headline = row.get("headline") or {}
+        values = {"aaOutputSpeed": headline.get("outputSpeed"),
+                  "aaTimeToFirstToken": headline.get("timeToFirstToken"),
+                  "aaOutputTokensPerTask": (row.get("intelligenceIndexOutputTokensPerTask") or {}).get("output"),
+                  "aaIntelligenceExact": row.get("intelligenceIndex"),
                   "aaEngineeringExact": (row.get("capabilities") or {}).get("engineering"),
                   "aaTaskCostExact": ((row.get("intelligenceIndexCostPerTask") or {}).get("cost") or {}).get("total")}
         diff = [k for k, v in values.items() if v is None or not math.isclose(v, model[k], rel_tol=1e-12)]
@@ -85,7 +89,7 @@ def main(folder):
     print(f"Evidence directory: {folder}")
 
     def save(name, data):
-        (folder / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        (folder / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     models = snapshot("comparison-data")
     bugs = json.loads(fetch(BUGS))

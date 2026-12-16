@@ -266,6 +266,8 @@
   get('reset').click();
   assert(!get('early-resets').checked, 'Reset disables early resets');
   change('floor','0');
+  change('search','grok build','input');
+  assert(shown.length === 3 && shown.every(model => model.provider === 'X Subscription'), 'Grok Build search finds the first-party X route');
   change('search','cursor','input');
   assert(shown.length === 3 && shown.every(model => model.provider === 'X Subscription'), 'Cursor search finds the new X Subscription route');
   change('budget','15');
@@ -520,7 +522,7 @@
   assert(shown.filter(model => bugScore(model) < 0).length === bugModels.filter(model => bugScore(model) < 0).length, 'Engineering preserves all negative ratings');
   const engineeringScore = bugScore(probeBasis);
   change('search','haiku','input');
-  assert(bugScore(probeBasis) === engineeringScore && calibration().evidenceSets === 164, 'Calibration uses the full dataset despite search');
+  assert(bugScore(probeBasis) === engineeringScore && calibration().evidenceSets === 167, 'Calibration uses the full dataset despite search');
   change('search','','input');
   change('floor','10');
   mode('tasks');
@@ -559,7 +561,7 @@
       assert(Number(row[column('Bug-fix rating')]) === bugScore(model), 'CSV retains full signed rating precision');
       assert(Number(row[column('Difficulty credit')]) === bugCredit(model) && Number(row[column('Miss penalty')]) === bugPenalty(model), 'CSV rating components agree with calculations');
       assert(Number(row[column('General Intelligence')]) === model.intelligence && Number(row[column('Engineering Index')]) === model.engineering && row[column('Intelligence basis')] === 'Engineering Intelligence' && row[column('AA index version')] === '5.0.2', 'CSV records both scores and active basis');
-      assert(Number(row[column('Calibration evidence sets')]) === 164 && row[column('Extras counted in cost')] === 'No' && Number(row[column('Fixes counted in cost')]) === model.bugHunt.fixed, 'CSV records calibration and the planted-only cost basis');
+      assert(Number(row[column('Calibration evidence sets')]) === 167 && row[column('Extras counted in cost')] === 'No' && Number(row[column('Fixes counted in cost')]) === model.bugHunt.fixed, 'CSV records calibration and the planted-only cost basis');
       assert(Number(row[column('AA General Intelligence exact')]) === model.aaIntelligenceExact && Number(row[column('AA Engineering Intelligence exact')]) === model.aaEngineeringExact && Number(row[column('Task benchmark cost used (USD)')]) === model.benchmarkCost, 'CSV preserves raw AA provenance and converted task cost');
       assert(Number(row[column('Penalty strength')]) === 3, 'CSV records the selected nondefault penalty strength');
     }
