@@ -4,11 +4,13 @@
 
 This project compares model configurations using subscription spending, benchmark task costs, and observed bug-fixing results. The app contains the recorded inputs, calculated results, interactive graphs, and filtered CSV exports. It is a self-contained HTML file hosted through GitHub Pages, with no installation, build step, or external packages.
 
-## Current input snapshot — 16 December 2026
+## Current input snapshot — 18 December 2026
 
-The comparison contains **64 configurations** from OpenAI, Anthropic, Google, Meta, xAI and Amazon subscriptions, each with an **AA Intelligence Index v5.0.2** score and **AA Engineering Index** score matched to its model, effort, and route or fallback. The 29 November refresh rechecks every AA input after AA moved to v5.0.2, which replaced Terminal-Bench 4.0 with 4.1 and regraded FrontierCode-AA 2.0. Most scores moved by under 0.3 points; ten rounded scores and six task costs changed. It also values Antigravity at all four paid tiers, adds Gemini 4 Hydrogen at four efforts, and adds GPT-6.2 Bug Hunt evidence. Muse Wonder Full is excluded because it still has no API task cost. On 30 November the Kimi and OpenCode Go routes (Kimi K3.1 Pro, DeepSeek, GLM, MiMo, Qwen, MiniMax and Step) were dropped from the comparison, and Gemini 4 Argon was retired with its Antigravity retirement the same day. Bug difficulty is now calibrated on every current Bug Hunt result, not only the compared models (see Bugs mode).
+The comparison contains **64 configurations** with matching [AA Intelligence Index v5.1](https://artificialanalysis.ai/leaderboards/models) and [Engineering Index](https://artificialanalysis.ai/indexes/engineering) results. On 18 December we refreshed scores, task costs and timing across all models. Science now averages FrontierPhysics and Terminal-Bench-Science. Spark 1.3 and Ember 1.0 lack complete v5.1 data, so their four configurations leave the comparison. Spark’s Bug Hunt result remains in calibration.
 
-**60 configurations have complete Bug Hunt evidence in this snapshot and 4 are tasks-only:** Muse Wonder High (both modes) and Muse Ember 1.0 Max/XHigh. The inputs use the 16 December check of Bug Hunt's 14 December update. GPT-6.3 Astra uses Codex CLI 0.177.1 means of three, run on launch day, judged by Grok 4.7 at Max and XHigh and by Gemini 4 Neon (High) at High, Medium and Low. GPT-6.2 Sol uses Codex CLI 0.166.0 means of three, judged by Grok 4.7. GPT-6 Luna's September runs were superseded on 8 December by Codex CLI 0.174.0 means of three (Low, Medium) or five (High, XHigh, Max): planted fixes moved from 4 / 4 / 9 / 14 / 18.3 to 4.7 / 3.7 / 8.6 / 19 / 18.6. Neon uses the 1–2 December Antigravity CLI 1.5.20 reruns (means of five at High and XHigh), which supersede the 25 November 1.5.16 and 19 November rows; Medium fell from 48.3 to 44.0 planted fixes and High's run cost rose from $20.33 to $31.71. Ergo and MiniMax M4 joined the calibration evidence on 5 December, and Muse Ember 1.1's six efforts and the removed GPT-6.2 Astra's five means joined it on 12 December. Hydrogen uses means of three judged by Codex gpt-6.1-sol. GPT-6.3 Astra Max has the highest bug-fix rating, 38.0, ahead of Astra 6.3 XHigh (36.6), Astra 6.3 High (34.1) and Neon XHigh (33.2). Every other recorded row still matches. AA input-check dates and original Bug Hunt run dates are stored separately. [Bug Hunt source data](https://bughunt.productcompass.pm/data/benchmark.json)
+**58 configurations have complete Bug Hunt evidence in this snapshot and 6 are tasks-only** — both Muse Wonder High modes and the four [Gemini Helium](https://artificialanalysis.ai/models/gemini-helium) efforts. [Google lists Helium on all Antigravity plans](https://antigravity.google/docs/changelog/). We assume Hydrogen’s quota rate for Helium pending measurements. The XHigh Engineering categories come from AA. For Low through High, we use the AA-Briefcase estimate described below and solve for Engineering Knowledge from AA’s published score.
+
+The inputs use the 18 December check of Bug Hunt's 14 December update. GPT-6.3 Astra uses Codex CLI 0.177.1 means of three, run on launch day, judged by Grok 4.7 at Max and XHigh and by Gemini 4 Neon (High) at High, Medium and Low. GPT-6.2 Sol uses Codex CLI 0.166.0 means of three, judged by Grok 4.7. GPT-6 Luna's September runs were superseded on 8 December by Codex CLI 0.174.0 means of three (Low, Medium) or five (High, XHigh, Max): planted fixes moved from 4 / 4 / 9 / 14 / 18.3 to 4.7 / 3.7 / 8.6 / 19 / 18.6. Neon uses the 1–2 December Antigravity CLI 1.5.20 reruns (means of five at High and XHigh), which supersede the 25 November 1.5.16 and 19 November rows; Medium fell from 48.3 to 44.0 planted fixes and High's run cost rose from $20.33 to $31.71. Ergo and MiniMax M4 joined the calibration evidence on 5 December, and Muse Ember 1.1's six efforts and the removed GPT-6.2 Astra's five means joined it on 12 December. Hydrogen uses means of three judged by Codex gpt-6.1-sol. GPT-6.3 Astra Max has the highest bug-fix rating, 38.0, ahead of Astra 6.3 XHigh (36.6), Astra 6.3 High (34.1) and Neon XHigh (33.2). Every other recorded row still matches. AA input-check dates and original Bug Hunt run dates are stored separately. [Bug Hunt source data](https://bughunt.productcompass.pm/data/benchmark.json)
 
 **16 December 2026 · Daily review.** AA scores and task costs held steady across all 64 configurations. Updated rolling speed and first-token data for Drain Illusion. Bug Hunt added three DeepSeek V4.1 Flash 1214 results for calibration. [Astra 6.3](#gpt-63-astra) now uses a pooled Pro multiplier of 48.10× across all Pro tiers and 24.05× on Plus. [Grok Build](https://docs.grok.com/build/agents-window/help/account-and-billing/pricing) is the new name for [Cursor](https://forum.cursor.com/t/cursor-is-now-grok-build/179623). Plus requires Medium, which lacks an AA Grok 4.7 result. [Muse Wonder Full](https://dev.meta.ai/docs/muse-wonder) remains subscription-only with no API cost.
 
@@ -18,7 +20,7 @@ The comparison contains **64 configurations** from OpenAI, Anthropic, Google, Me
 
 **Subscription checks on 13 December.** [Grok](https://grok.com/pricing) still lists 1 / 4 / 15 / 50 relative usage and [Kiro](https://kiro.dev/pricing/) includes 50 credits per dollar across its paid individual plans. [Claude](https://claude.com/pricing) advertises 5× and 10× weekly usage relative to Pro. Those ratios and [Codex message ranges](https://learn.chatgpt.com/docs/pricing) alone do not measure API dollars per subscription dollar. No change to the existing estimates. We could not verify first-party coding subscription access for [Glimmer](https://dev.meta.ai/docs/muse-glimmer), [Spark Open](https://dev.meta.ai/docs/muse-spark-open), Gemini 3.5 Flash-Lite on [Antigravity](https://antigravity.google/pricing), or the exact non-reasoning Luna and Terra configurations in Codex.
 
-**12 December 2026: GPT-6.3 Astra replaces GPT-6.2 Astra.** OpenAI released GPT-6.3 Astra on 11 December, and AA now lists GPT-6.2 Astra as deprecated in its favour. By user direction GPT-6.2 Astra's five configurations leave both charts, and their Bug Hunt means move to the calibration evidence. GPT-6.3 Astra is added at Low, Medium, High, XHigh and Max. Its new Persistent mode is left out (see [GPT-6.3 Astra](#gpt-63-astra)). Its plan values remain provisional (see [GPT-6.3 Astra](#gpt-63-astra)). The default task floors also moved to **48 General** and **53 Engineering**, the lowest Medium-effort scores among GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon.
+**12 December 2026: GPT-6.3 Astra replaces GPT-6.2 Astra.** OpenAI released GPT-6.3 Astra on 11 December, and AA now lists GPT-6.2 Astra as deprecated in its favour. By user direction GPT-6.2 Astra's five configurations leave both charts, and their Bug Hunt means move to the calibration evidence. GPT-6.3 Astra is added at Low, Medium, High, XHigh and Max. Its new Persistent mode is left out (see [GPT-6.3 Astra](#gpt-63-astra)). Its plan values remain provisional (see [GPT-6.3 Astra](#gpt-63-astra)). The default task floors also moved to **45 General** and **48 Engineering**, the lowest Medium-effort scores among GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon.
 
 **5 December 2026: GPT-6.1 Sol and GPT-6 Astra removed.** GPT-6.2 supersedes both, so by user direction their ten configurations no longer appear on either chart. Their Bug Hunt means moved to the calibration evidence, so bug weights and the remaining ratings are unchanged.
 
@@ -30,13 +32,13 @@ OpenAI released GPT-6.3 Astra on 11 December in ChatGPT Work, Codex and the API 
 
 | Effort | General | Engineering (volume) | AA cost / task | Tasks per $20 on Pro $100 | Bug Hunt planted fixes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Low | 43 | 47.4 | $0.39 | 2,466 | 50.3 |
-| Medium | 57 | 59.2 | $1.01 | 952 | 52.0 |
-| High | 61 | 64.5 | $1.95 | 494 | 59.7 |
-| XHigh | 62 | 65.5 | $2.74 | 352 | 63.3 |
-| Max | 64 | 68.0 | $6.13 | 156 | 64.7 |
+| Low | 39 | 41.5 | $0.41 | 2,346 | 50.3 |
+| Medium | 54 | 55.2 | $1.20 | 802 | 52.0 |
+| High | 58 | 60.3 | $2.39 | 402 | 59.7 |
+| XHigh | 59 | 61.4 | $3.37 | 286 | 63.3 |
+| Max | 61 | 64.4 | $8.06 | 120 | 64.7 |
 
-**Persistent is excluded for now.** It replaces the effort budget with a deadline of up to 24 hours: the model checks a clock, makes repeated attempts and verifies its own progress until it succeeds or time runs out ([OpenAI guide](https://developers.openai.com/api/docs/guides/persistent-reasoning)). Given more time it can keep improving, so a single per-task score and cost do not describe it; it needs a way to measure results against time or spend first. For reference, AA measured it at 63 General and 66.4 Engineering volume for $18.53 a task (Max: 64, 68.0, $6.13), while OpenAI reports gains on hard tasks it can check itself, such as 67.3% to 78.5% on open maths problems at about 18 times Max's wall-clock time. Codex also offers an Ultra setting (automatic task delegation) that AA has not benchmarked.
+**Persistent is excluded for now.** It replaces the effort budget with a deadline of up to 24 hours: the model checks a clock, makes repeated attempts and verifies its own progress until it succeeds or time runs out ([OpenAI guide](https://developers.openai.com/api/docs/guides/persistent-reasoning)). Given more time it can keep improving, so a single per-task score and cost do not describe it; it needs a way to measure results against time or spend first. OpenAI reports gains on hard tasks it can check itself, such as 67.3% to 78.5% on open maths problems at about 18 times Max's wall-clock time. Codex also offers an Ultra setting (automatic task delegation) that AA has not benchmarked.
 
 **Astra 6.3 plan values.** All three Pro tiers use **48.10×** per subscription dollar. Plus uses **24.05×**, half the Pro rate. Best selects Pro $100 as the cheapest tied tier. Drain Illusion uses the selected plan’s full monthly price to estimate its weekly allowance.
 
@@ -67,13 +69,13 @@ GPT-6.2 Sol uses **9.3× on Plus, 21.8× on Pro $100 and 22.4× on Pro $200 and 
 
 GPT-6.2 Astra, removed on 12 December, was measured at **17.6× on Pro $100, 17.7× on Pro $200 and 16.7× on Pro $500**. SemiAnalysis reported no Plus value, so Plus was estimated at **7.51×**: Astra's Pro $100 value times GPT-6.2 Sol's measured Plus-to-Pro $100 ratio, `17.6 × 9.3 / 21.8`. ChatGPT models share one plan allowance, so the ratio is assumed to carry across models (see [Plus and Pro tier scaling](#plus-and-pro-tier-scaling)). That replaced the earlier 9.15× message-proxy estimate, which scaled GPT-6 Astra's community figure. [GPT-6.2 Astra benchmark results](https://artificialanalysis.ai/models/gpt-6-2-astra/)
 
-The embedded JSON in [docs/index.html](docs/index.html), configuration details, and CSV exports are the current value record. Each configuration links its exact AA source. Scores are rounded to whole numbers. Task costs are rounded to cents, except subcent costs retain four decimals: Luna Low uses `$0.0056` from AA's exact `$0.005570110…`. Exact source scores and task costs are retained separately for provenance.
+The embedded JSON in [docs/index.html](docs/index.html), configuration details, and CSV exports are the current value record. Each configuration links its exact AA source. Scores are rounded to whole numbers. Task costs are rounded to cents, except subcent costs retain four decimals: Luna Low uses `$0.0048` from AA's exact `$0.004834024…`. Exact source scores and task costs are retained separately for provenance.
 
 ## General and Engineering intelligence
 
-The **General / Engineering** selector (**Score type** under **More options**) chooses the score used for task comparisons. General uses `intelligence` (AA Intelligence Index v5.0.2); Engineering uses `engineeringVolume`, a weighted volume (weighted geometric mean, `∏ axis^w`, rounded to one decimal) across AA's five Engineering Index categories — Engineering Knowledge (30%), Science (20%), Reasoning (20%), Agentic Coding (15%), and Agentic Knowledge Work (15%) — so weak categories act as bottlenecks rather than being offset linearly by strong ones. AA's published linear Engineering Index (`engineering` / `aaEngineeringExact`) and exact category scores (`aaEngineeringSubScores`) are retained for provenance and CSV exports. Changing the basis updates task ratings, rating sorting and filters, rankings, Pareto frontiers, details, and CSV exports. Bug ratings come from Bug Hunt fix rates and are the same in both bases.
+The **General / Engineering** selector (**Score type** under **More options**) chooses the score used for task comparisons. General uses `intelligence` (AA Intelligence Index v5.1); Engineering uses `engineeringVolume`, a weighted volume (weighted geometric mean, `∏ axis^w`, rounded to one decimal) across AA's five Engineering Index categories — Engineering Knowledge (30%), Science (20%), Reasoning (20%), Agentic Coding (15%), and Agentic Knowledge Work (15%) — so weak categories act as bottlenecks rather than being offset linearly by strong ones. AA's published linear Engineering Index (`engineering` / `aaEngineeringExact`) and exact category scores (`aaEngineeringSubScores`) are retained for provenance and CSV exports. Changing the basis updates task ratings, rating sorting and filters, rankings, Pareto frontiers, details, and CSV exports. Bug ratings come from Bug Hunt fix rates and are the same in both bases.
 
-Engineering is the default. The default task floors are **48 General** and **53 Engineering**: the lowest Medium-effort score among GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon. Opus 5.5 Medium sets both (48 General, 53.3 Engineering floored). Each metric/basis combination remembers its own floor. Bugs mode defaults to **No floor** in both bases. Reset all restores the Tasks per $1 tab, Engineering, the default floors, the full Low-to-Max effort range, penalty strength `0`, and planted-only bug costs.
+Engineering is the default. The default task floors are **45 General** and **48 Engineering**: the lowest Medium-effort score among GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon. Opus 5.5 Medium sets both (45 General, 48.2 Engineering floored). Each metric/basis combination remembers its own floor. Bugs mode defaults to **No floor** in both bases. Reset all restores the Tasks per $1 tab, Engineering, the default floors, the full Low-to-Max effort range, penalty strength `0`, and planted-only bug costs.
 
 **Task throughput always uses AA's General Intelligence Index workload cost**, including when Engineering is selected. The Engineering setting changes the capability comparison; it does not turn that cost into an engineering-specific task cost.
 
@@ -129,10 +131,10 @@ For a verified model sub-limit with spending allocation fraction `f`, use the sa
 
 All four paid Antigravity tiers draw one shared weekly Gemini pool. Neon and Hydrogen draw it at their API price, Carbon at three times its API price. **Ultra 5x is measured; Pro is measured with a 23 November correction; Ultra 20x and Plus are interpolated.** Only weekly usage enters each monthly estimate (`weekly × 30.4375 / 7`); five-hour windows are excluded.
 
-| Tier | Monthly fee | Gemini 4 models | Weekly pool at API price | Neon / Hydrogen | Carbon | Basis |
+| Tier | Monthly fee | Gemini models | Weekly pool at API price | Neon / Hydrogen / Helium | Carbon | Basis |
 | --- | ---: | --- | ---: | ---: | ---: | --- |
-| Plus | $4.99 | Hydrogen only | about $30 | 26.1× | — | Interpolated linearly by price from Pro; Google publishes only a "meaningful quota" shared with Free |
-| Pro | $19.99 | Neon, Carbon, Hydrogen | about $120 | 26.1× | 8.7× | 19 November measurement ($105 Gemini + $15 Argon) merged on 23 November; a 27 November A/B agrees; Carbon's 3× rate measured 3 December |
+| Plus | $4.99 | Hydrogen and Helium | about $30 | 26.1× | — | Interpolated linearly by price from Pro; Google publishes only a "meaningful quota" shared with Free |
+| Pro | $19.99 | Neon, Carbon, Hydrogen, Helium | about $120 | 26.1× | 8.7× | 19 November measurement ($105 Gemini + $15 Argon) merged on 23 November; a 27 November A/B agrees; Carbon's 3× rate measured 3 December |
 | Ultra 5x | $99.99 | All | $600 | 26.1× | 8.7× | 19 November per-call measurement |
 | Ultra 20x | $199.99 | All | about $2,400 | 52.2× | 17.4× | Interpolated at 4× Ultra 5x from Google's 5×/20× labels |
 
@@ -148,19 +150,23 @@ Recorded `tasks20` values use the Ultra 5x multiplier; Best doubles Gemini throu
 
 | Configuration | General / Engineering | Task cost | Recorded tasks20 | Bug Hunt fixes / extras / cost | Fixed in every run |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Carbon Low | 54 / 60 | $7.19 | 24 | 46 / 18 / $7.67 | 35 |
-| Carbon Medium | 58 / 64 | $6.59 | 26 | 56 / 46.7 / $24.95 | 48 |
-| Carbon High | 60 / 65 | $7.76 | 22 | 57.3 / 25 / $31.32 | 47 |
-| Neon Low | 44 / 52 | $0.88 | 594 | 29.7 / 6.7 / $4.36 | 26 |
-| Neon Medium | 55 / 61 | $1.90 | 274 | 48.3 / 20.7 / $11.10 | 43 |
-| Neon High | 60 / 65 | $3.74 | 140 | 56 / 36.3 / $20.33 | 48 |
-| Neon XHigh | 62 / 67 | $6.44 | 82 | 61 / 42 / $34.42 | 54 |
-| Hydrogen Low | 27 / 36 | $0.37 | 1,410 | 10.3 / 6 / $0.43 | 5 |
-| Hydrogen Medium | 41 / 49 | $0.80 | 652 | 24.7 / 17.7 / $2.10 | 16 |
-| Hydrogen High | 51 / 57 | $1.87 | 280 | 28.3 / 12.7 / $4.42 | 19 |
-| Hydrogen XHigh | 54 / 60 | $3.16 | 166 | 32.7 / 34.3 / $7.07 | 24 |
+| Carbon Low | 50 / 55 | $8.01 | 22 | 46 / 18 / $7.67 | 35 |
+| Carbon Medium | 53 / 59 | $7.53 | 24 | 56 / 46.7 / $24.95 | 48 |
+| Carbon High | 55 / 60 | $8.80 | 20 | 57.3 / 25 / $31.32 | 47 |
+| Neon Low | 39 / 46 | $1.02 | 512 | 29.7 / 6.7 / $4.36 | 26 |
+| Neon Medium | 51 / 56 | $2.18 | 240 | 48.3 / 20.7 / $11.10 | 43 |
+| Neon High | 57 / 61 | $4.39 | 118 | 56 / 36.3 / $20.33 | 48 |
+| Neon XHigh | 59 / 63 | $7.52 | 70 | 61 / 42 / $34.42 | 54 |
+| Hydrogen Low | 22 / 32 | $0.41 | 1,274 | 10.3 / 6 / $0.43 | 5 |
+| Hydrogen Medium | 36 / 44 | $0.90 | 580 | 24.7 / 17.7 / $2.10 | 16 |
+| Hydrogen High | 47 / 52 | $2.17 | 240 | 28.3 / 12.7 / $4.42 | 19 |
+| Hydrogen XHigh | 50 / 55 | $3.61 | 144 | 32.7 / 34.3 / $7.07 | 24 |
+| Helium Low | 25 / 34 | $0.21 | 2,486 | — | — |
+| Helium Medium | 40 / 47 | $0.91 | 574 | — | — |
+| Helium High | 50 / 55 | $2.28 | 228 | — | — |
+| Helium XHigh | 55 / 59 | $3.80 | 138 | — | — |
 
-Neon Low's AA task cost rose from `$0.75` to `$0.88` in v5.0.2. Carbon Medium and High ran through the API-key gateway on Linux cloud machines with Grok 4.7 as judge; Carbon Low ran on an Ultra sign-in judged by Codex gpt-6.1-sol. Neon's 1.5.20 reruns ran on an Ultra sign-in on Linux cloud machines, judged by Grok 4.7; XHigh's run 3 was cancelled early and rerun from scratch. Hydrogen ran on CLI 1.5.8 with a subscription sign-in, judged by Codex gpt-6.1-sol; XHigh's first run was on Pro and scored 43, the other two on Ultra scored 27 and 28. Sign-in costs price the CLI's own token counts, sub-agents included, which read 10–38% below Google's per-call usage on Argon, so they may read low.
+Carbon Medium and High ran through the API-key gateway on Linux cloud machines with Grok 4.7 as judge; Carbon Low ran on an Ultra sign-in judged by Codex gpt-6.1-sol. Neon's 1.5.20 reruns ran on an Ultra sign-in on Linux cloud machines, judged by Grok 4.7; XHigh's run 3 was cancelled early and rerun from scratch. Hydrogen ran on CLI 1.5.8 with a subscription sign-in, judged by Codex gpt-6.1-sol; XHigh's first run was on Pro and scored 43, the other two on Ultra scored 27 and 28. Sign-in costs price the CLI's own token counts, sub-agents included, which read 10–38% below Google's per-call usage on Argon, so they may read low.
 
 ### Amazon Kiro — added 5 December 2026
 
@@ -174,15 +180,14 @@ Neon Low's AA task cost rose from `$0.75` to `$0.88` in v5.0.2. Carbon Medium an
 
 ### Muse Standard and Contributor
 
-Only Muse Spark 1.3 **Max** has matching v5.0.1 evidence in the recorded comparison. AA marks Spark deprecated in favor of Muse Wonder; this alone does not establish subscription unavailability. Standard and Contributor share its AA scores, Standard API task cost, and Bug Hunt evidence. Contributor performance transfers from Standard by assumption, including availability; these are not independent benchmark runs.
+Spark 1.3 no longer has complete AA v5.1 evidence. Its measurements still inform Ember and Wonder plan estimates, and its Max result remains in Bug Hunt calibration.
 
-**Muse Wonder and Muse Ember 1.0** use AA's [Wonder Max](https://artificialanalysis.ai/models/muse-wonder) / [High](https://artificialanalysis.ai/models/muse-wonder-high) and [Ember Max](https://artificialanalysis.ai/models/muse-ember) / [XHigh](https://artificialanalysis.ai/models/muse-ember-xhigh) configurations, the only published efforts. [Meta's plan terms](https://dev.meta.ai/docs/muse-code/subscriptions) include both on every Muse Code plan. **Wonder** uses [SemiAnalysis’s 2 December limit tests](https://x.com/SemiAnalysis_/status/2128294233232585031) in Standard mode: **5.1× / 8.1× / 10.1×** on Everyday / High / Power, with Maximum carrying Power’s 10.1× under Meta’s quota ratios. **Ember** has no measured multiplier, so Spark's tier values transfer to it **by inference**:
+**Muse Wonder** uses [AA Max](https://artificialanalysis.ai/models/muse-wonder) and [High](https://artificialanalysis.ai/models/muse-wonder-high) in both modes. [Ember 1.1](https://artificialanalysis.ai/models/muse-ember-1-1) has matching Max data for Standard.
 
 - **Standard mode.** Meta does not publish per-model usage weights. Its [Ember page](https://dev.meta.ai/docs/muse-ember) says a subscription request over 200K input tokens "uses your plan's usage faster", which matches Ember's 3× long-context API price tier. That points to Standard-mode usage metered at API-price weight, so a plan buys about the same API-dollar value whichever model spends it. Spark's 5.6 / 9.3 / 11.1 / 11.1× Standard values therefore apply to Ember. Wonder's measured 10.1× on Power sits about 9% below Spark's 11.1×, close to price-weighted metering. If Meta meters requests or tokens without price weighting, Ember may be overstated.
 - **Contributor mode.** Meta confirms [Wonder in both modes](https://dev.meta.ai/docs/muse-wonder) on every plan, but does not state the Contributor uplift, and Wonder has no Contributor API price. Wonder Contributor applies Spark's measured uplift at each tier (`137 / 11.1 ≈ 12.3×` on Power) to Wonder's measured Standard values, giving 62.3 / 99.3 / 125 / 125×. The uplift is an assumption. Ember runs in Standard mode only, on Model API and in Muse Code, so it has no Contributor row.
-- **Bug Hunt.** Wonder Max uses Bug Hunt's [three-run Muse Code mean](https://bughunt.productcompass.pm/data/benchmark.json), `31.7 / 13.3 / $27.87`, a list estimate at Wonder's published rates. Its subscription runs record both Standard and Contributor model IDs, so both rows duplicate the same evidence. Its Max effort is first-party, not magnitude-probed. Wonder High and Ember 1.0 have no runs and are tasks-only.
+- **Bug Hunt.** Wonder Max uses Bug Hunt's [three-run Muse Code mean](https://bughunt.productcompass.pm/data/benchmark.json), `31.7 / 13.3 / $27.87`, a list estimate at Wonder's published rates. Its subscription runs record both Standard and Contributor model IDs, so both rows duplicate the same evidence. Its Max effort is first-party, not magnitude-probed. Wonder High has no runs and is tasks-only.
 
-Ember 1.0 Max / XHigh score 36 / 34 General and 42 / 41 Engineering, below both default floors; reduce the floor to compare them.
 
 The recorded baseline is the **$50/month Power** plan. The [original experiment](https://github.com/phuryn/experiments/tree/main/subscription-multipliers/04-muse-code) measured High ($15) on 1 October 2026. Current [official plans](https://dev.meta.ai/products/muse-code) list Everyday / High / Power / Maximum at $5 / $15 / $50 / $200 with allowance ratios 1 / 5 / 20 / 80. Only High was measured; the other tiers are derived from its measurement, using `High multiplier × (tier quota / 5) × (15 / tier fee)`. The recorded Power values retain the experiment's rounding from its less-rounded measurements.
 
@@ -213,7 +218,7 @@ tasks20 = 20 × round(recorded baseline multiplier / benchmarkCost, 1 decimal)
 
 **Best is the default monthly cost option**, followed by **$5, $8–$15, $19–$30, $39–$60, $99–$100, and $199–$500**. Best uses the highest recorded multiplier for each model/subscription configuration across its known price points. When values tie, the cheapest plan wins. Muse uses Power $50; ChatGPT uses Pro $200 for GPT-6.2 and Pro $100 for earlier models; Claude uses Pro $20 for Opus and Haiku, Ultra $200 for Sonnet and Max $100 for Fable; Antigravity uses the interpolated Ultra 20x $199.99; Kiro uses Pro $20, since its tiers tie.
 
-A specific range shows **only configurations with a recorded plan price inside that range**, using the highest multiplier among matching price points. Thus $19–$30 includes Claude Pro $20, ChatGPT Plus $20, and X Premium $30; $39–$60 includes Muse Power $50. Antigravity Plus $4.99 (Hydrogen only) falls in $5, Pro $19.99 in $19–$30, Ultra 5x $99.99 in $99–$100, and Ultra 20x $199.99 in $199–$500. Claude’s $20/$100/$200 plans use SemiAnalysis's per-plan values for each model, including Fable’s separate allocation-normalized value on Max/Ultra only.
+A specific range shows **only configurations with a recorded plan price inside that range**, using the highest multiplier among matching price points. Thus $19–$30 includes Claude Pro $20, ChatGPT Plus $20, and X Premium $30; $39–$60 includes Muse Power $50. Antigravity Plus $4.99 (Hydrogen and Helium) falls in $5, Pro $19.99 in $19–$30, Ultra 5x $99.99 in $99–$100, and Ultra 20x $199.99 in $199–$500. Claude’s $20/$100/$200 plans use SemiAnalysis's per-plan values for each model, including Fable’s separate allocation-normalized value on Max/Ultra only.
 
 The control applies to both metrics, search (including `pareto`), charts, tables, details, and exports. The Pareto search uses the frontier within the selected price range before text and floor filtering. Task values stay per **$1**, and bug values remain subscription dollars per fix.
 
@@ -317,7 +322,7 @@ Weekly tasks      = weekly allowance / benchmarkCost
 Drain time (hrs)  = weekly tasks × seconds per task / 3,600
 ```
 
-- **Speed inputs.** AA's output tokens per task (thinking plus answer) and median output speed on the provider's own API, checked 16 December 2026. They reproduce AA's own `intelligenceIndexTimePerTask`. AA's speed is a rolling median, so it drifts more than scores do.
+- **Speed inputs.** AA's output tokens per task (thinking plus answer) and median output speed on the provider's own API, checked 18 December 2026. They reproduce AA's own `intelligenceIndexTimePerTask`. AA's speed is a rolling median, so it drifts more than scores do.
 - **Time to first token is shown but not added.** For reasoning models AA's figure is mostly hidden thinking: Opus 5.5 waits 4.5 s at Low and 330 s at Max. Those thinking tokens are already in the token count, so adding it would count them twice.
 - **Generation time only.** Tool runs, prompt processing, queueing, harness overhead and any slower subscription serving are left out, so real tasks take longer and drain times stretch further than shown.
 - **Plan choice across tier bands.** Because weekly quota and drain time are total plan values (not divided by fee), **Any price (~$200)** compares each provider's flagship ~$200 tier (highest eligible tier ≤ $200) apples-to-apples so a $20 plan is not compared directly against a $200 plan. Drain Illusion splits the top band into separate `$199–$200` and `$500` bands (`$5`, `$8–$15`, `$19–$30`, `$39–$60`, `$99–$100`, `$199–$200`, `$500`) so ChatGPT Pro $500 is never mixed into $200 plans.
@@ -347,7 +352,7 @@ Equal values on both axes do not dominate one another. The frontier normally rec
 
 - [Community Plus allowance measurements](https://www.reddit.com/r/codex/comments/1xhhrxs/allowance_table_update_for_gpt_competitors_and/) for the provisional Terra and Luna Plus estimates.
 - [Artificial Analysis intelligence methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking) and [Engineering Index](https://artificialanalysis.ai/indexes/engineering); each embedded `aaSource` links the exact configuration used.
-- [Bug Hunt Bench](https://bughunt.productcompass.pm/), [source JSON](https://bughunt.productcompass.pm/data/benchmark.json), and [method](https://bughunt.productcompass.pm/method); 14 December source update checked on 16 December 2026. It adds three DeepSeek Harness means to calibration. The 11 December update added GPT-6.3 Astra, Muse Ember 1.1 and GPT-6 Luna's 8 December means (the 4 December update added Neon 1.5.20 reruns, Amazon Ergo and MiniMax M4; the 25 November update added Hydrogen and GPT-6.2).
+- [Bug Hunt Bench](https://bughunt.productcompass.pm/), [source JSON](https://bughunt.productcompass.pm/data/benchmark.json), and [method](https://bughunt.productcompass.pm/method); 14 December source update checked on 18 December 2026. It adds three DeepSeek Harness means to calibration. The 11 December update added GPT-6.3 Astra, Muse Ember 1.1 and GPT-6 Luna's 8 December means (the 4 December update added Neon 1.5.20 reruns, Amazon Ergo and MiniMax M4; the 25 November update added Hydrogen and GPT-6.2).
 - [Coding Plan Index Ultra 5x quota measurement](https://subvalue.app/plans/google-ai-ultra-5x/) and its [per-call CSV](https://subvalue.app/data/google-ai-ultra-5x-quota-2026-11-19.csv), measured 19 November and checked 29 November 2026, for the shared $600/week Gemini pool, plus its [Pro measurement](https://subvalue.app/plans/google-ai-pro/) and the [27 November Pro A/B](https://discuss.ai.google.dev/t/205982) after Google merged the Argon bucket.
 - [Meta Muse subscriptions](https://dev.meta.ai/docs/muse-code/subscriptions).
 - [Kiro pricing](https://kiro.dev/pricing/), [models and multipliers](https://kiro.dev/docs/models/available-models/), [Ergo announcement](https://kiro.dev/blog/ergo/), [measured credit rates](https://github.com/kirodotdev/Kiro/issues/12082) and [Ergo AA evidence](https://artificialanalysis.ai/models/amazon-ergo), checked 5 December 2026.
@@ -366,11 +371,11 @@ The dataset is JSON inside `<script id="comparison-data">` in [docs/index.html](
 | `provider` | Subscription used for normalization | Grok uses the provisional X Subscription route through Grok Build (formerly Cursor); duplicate subscription scenarios can share benchmark evidence. |
 | `country` | Model developer's country | Origin remains the developer's even through another subscription; full names support filtering. |
 | `reasoning` | Recorded effort | Default, Low, Medium, High, XHigh, or Max. Default preserves an unnamed AA configuration. Document inferred effort mappings. |
-| `intelligence`, `engineering` | Rounded AA General v5.0.2 and Engineering scores | Match version, exact effort, and routing/fallback definition. |
-| `aaIndexVersion` | `5.0.2` | Configurations without matching v5.0.2 evidence are excluded. |
+| `intelligence`, `engineering` | Rounded AA General v5.1 and Engineering scores | Match version, exact effort, and routing/fallback definition. |
+| `aaIndexVersion` | `5.1` | Configurations without matching v5.1 evidence are excluded. |
 | `aaIntelligenceExact`, `aaEngineeringExact` | Unrounded source scores | Provenance; calculations use the rounded active score. |
 | `aaTaskCostExact` | Unrounded AA General workload cost | Before any launch-price conversion. |
-| `aaOutputSpeed`, `aaTimeToFirstToken`, `aaOutputTokensPerTask` | AA headline output speed (tokens/s), time to first token (s) and General workload output tokens per task | Drain Illusion only, checked 16 December 2026; first token is shown, not used. |
+| `aaOutputSpeed`, `aaTimeToFirstToken`, `aaOutputTokensPerTask` | AA headline output speed (tokens/s), time to first token (s) and General workload output tokens per task | Drain Illusion only, checked 18 December 2026; first token is shown, not used. |
 | `taskPriceFactor` | General workload token-price conversion | Provenance; `benchmarkCost` already includes it. Defaults to 1. |
 | `benchmarkCost` | Rounded matched General workload cost per task | USD per task, not token price or total index cost; cents except four decimals below one cent. |
 | `multiplier` | Recorded baseline assumption above | Apply across reasoning levels; Fable is per allocated subscription dollar. |
@@ -390,7 +395,7 @@ The dataset is JSON inside `<script id="comparison-data">` in [docs/index.html](
 2. **Select current Bug Hunt rows.** Omit nonempty `superseded` rows. Use the published current exact-configuration mean when available, without also counting its component runs or selecting the best run. Resolve differing routes/conditions explicitly.
 3. **Keep evidence together.** Fix counts, extras, cost, run count, date, and coverage must come from the same selected row. Retain published precision and historical cost basis.
 4. **Validate coverage.** Require complete per-bug coverage, `coverage_runs == n_runs`, and integer hits between zero and `n_runs`. A mean row's `fixed_bugs` list need not be the intersection. For a single run, verify unique `fixed_bugs` IDs match its planted count, then set `coverage_runs = 1` and each hit to `1`; retain its repeatability warning.
-5. **Do not guess missing evidence.** No v5.0.2 score means exclusion from this snapshot. Missing coverage, cost, extras, or a matching run prevents a bug result until verified. Validate finite positive costs and multipliers and finite nonnegative fix counts.
+5. **Do not guess missing evidence.** No v5.1 score means exclusion from this snapshot. Missing coverage, cost, extras, or a matching run prevents a bug result until verified. Validate finite positive costs and multipliers and finite nonnegative fix counts.
 6. **Keep bug IDs consistent.** The implementation assumes the source's 105 planted bugs. A changed bug set requires updating the weighting range and checks as well as the data.
 
 ## Reproducing a recorded table
@@ -405,7 +410,7 @@ The dataset is JSON inside `<script id="comparison-data">` in [docs/index.html](
 
 The [daily review guide](checks/DAILY.md) covers source collection, subscription research and publication. Run `python3 checks/daily-sources.py "$(mktemp -d)"` for a read-only benchmark comparison.
 
-1. Collect exact-configuration AA v5.0.2 and Engineering evidence, task-cost price basis, and Bug Hunt dates, superseded status, cost kinds, and complete coverage. Verify allowance assumptions separately from performance evidence.
+1. Collect exact-configuration AA v5.1 and Engineering evidence, task-cost price basis, and Bug Hunt dates, superseded status, cost kinds, and complete coverage. Verify allowance assumptions separately from performance evidence.
 2. Update embedded data in [docs/index.html](docs/index.html). Its `calibration-evidence` block holds every other current Bug Hunt result with complete per-bug coverage; rebuild it from the source JSON on each Bug Hunt refresh, skipping superseded rows and rows already compared. Update exact provenance, rounded costs/scores, and `tasks20`. Do not apply `taskPriceFactor` twice. Preserve aggregate fixes versus per-bug coverage and run dates versus check dates.
 3. Run `node checks/report.mjs`. Preserve method checks for identities, rounding, eligibility, field fix rates, penalty identities, axes, ties, empty sets, and dominance. Independently recalculate snapshot expectations for counts, frontiers, source values, and derived throughput when inputs change.
 4. Run `node checks/run-browser.mjs` to execute [checks/browser.js](checks/browser.js) against the page in headless Chrome or Edge (set `CHROME` to override the path). Then preview both metrics and both intelligence bases, defaults, remembered floors, penalty input, the extras toggle, search, configuration details, early-reset scenario, and CSV exports. Calculation checks do not fully test the browser or downloaded source accuracy.
